@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.dvc/config.local
+/artifacts/geometry/
+/artifacts/hybrid/
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep

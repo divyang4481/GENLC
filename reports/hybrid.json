@@ -1,0 +1,27 @@
+{
+  "full": {
+    "max_p3": 0.7169883893915349,
+    "residual": 4.243659822162457e-16,
+    "orthogonality_error": 7.15359847104852e-16
+  },
+  "uncoupled": {
+    "max_p3": 0.0,
+    "residual": 0.0,
+    "orthogonality_error": 0.0
+  },
+  "en_only": {
+    "max_p3": 0.0,
+    "residual": 2.2887833992611187e-16,
+    "orthogonality_error": 1.613543848620097e-16
+  },
+  "ep_only": {
+    "max_p3": 0.0,
+    "residual": 0.0,
+    "orthogonality_error": 1.1142337765124078e-16
+  },
+  "np_only": {
+    "max_p3": 0.0,
+    "residual": 1.9229626863835638e-16,
+    "orthogonality_error": 2.229533588311824e-16
+  }
+}

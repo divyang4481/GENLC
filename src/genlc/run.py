@@ -1,0 +1,172 @@
+"""Configuration-driven experiment entry point."""
+import argparse
+import json
+from pathlib import Path
+import yaml
+from genlc.coupling import run_g03_suite
+from genlc.geometry import spectrum
+from genlc.hybrid import eigenmodes
+from genlc.manybody import run_g04_suite
+
+
+def write(path, data):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def _flatten_cases(obj):
+    if isinstance(obj, dict):
+        if "hermiticity_error" in obj:
+            yield obj
+        else:
+            for val in obj.values():
+                yield from _flatten_cases(val)
+
+
+def _summarize_coupling(data: dict) -> dict:
+    all_cases = list(_flatten_cases(data))
+    strain_cases = [c for c in all_cases if c["kernel"] == "strain"]
+    invariants = {
+        "max_hermiticity_error": max(c["hermiticity_error"] for c in all_cases),
+        "max_residual": max(c["residual"] for c in all_cases),
+        "max_orthogonality_error": max(c["orthogonality_error"] for c in all_cases),
+        "max_c_norm_error": max(c["c_norm_error"] for c in all_cases),
+        "max_strain_zero_mode": max((c["g_ep_zero_mode"] for c in strain_cases), default=0.0),
+    }
+
+    def compact(c):
+        return {
+            "omega_p_eff": c["omega_p_eff"],
+            "g_e_eff": c["g_e_eff"],
+            "g_n_eff": c["g_n_eff"],
+            "sigma_bath": c["sigma_bath"],
+            "sigma_over_ge": c["sigma_over_ge"],
+            "max_p3_full": c["max_p3_full"],
+            "max_p3_3eff": c["max_p3_3eff"],
+            "p3_mapping_diff": c["p3_mapping_diff"],
+            "bright_eig_max_diff": c["bright_eig_max_diff"],
+            "delta_g_en_sw": c["delta_g_en_sw"],
+            "delta_g_en_exact": c["delta_g_en_exact"],
+        }
+
+    disp_top = data["dispersive_sweep"][max(data["dispersive_sweep"], key=float)]
+    disp_torus_sw = disp_top["torus"]["delta_g_en_sw"]
+    disp_rand_sw = disp_top["random_4reg"]["delta_g_en_sw"]
+    disp_sw_rel_diff = (
+        abs(disp_torus_sw - disp_rand_sw) / (0.5 * (abs(disp_torus_sw) + abs(disp_rand_sw)))
+        if disp_torus_sw is not None and disp_rand_sw is not None and (abs(disp_torus_sw) + abs(disp_rand_sw)) > 0
+        else 0.0
+    )
+
+    matched_spread = {}
+    for kernel, geom_map in data["arm_c2_c3"].items():
+        p3_vals = [d["max_p3_full"] for d in geom_map.values()]
+        mean_p3 = sum(p3_vals) / len(p3_vals)
+        torus_p3 = geom_map["torus"]["max_p3_full"]
+        rand_p3 = geom_map["random_4reg"]["max_p3_full"]
+        matched_spread[kernel] = {
+            "all_geometries_rel_spread_p3": (max(p3_vals) - min(p3_vals)) / mean_p3 if mean_p3 else 0.0,
+            "torus_vs_random_4reg_rel_diff_p3": abs(torus_p3 - rand_p3) / (0.5 * (torus_p3 + rand_p3)),
+        }
+    matched_spread["dispersive_torus_vs_random_4reg_rel_diff_sw"] = disp_sw_rel_diff
+
+    return {
+        "invariants": invariants,
+        "arm_u": {k: {g: compact(v) for g, v in m.items()} for k, m in data["arm_u"].items()},
+        "arm_c1": {k: {g: compact(v) for g, v in m.items()} for k, m in data["arm_c1"].items()},
+        "arm_c2_c3": {k: {g: compact(v) for g, v in m.items()} for k, m in data["arm_c2_c3"].items()},
+        "square_roles": {
+            role: {arm: {k: compact(v) for k, v in km.items()} for arm, km in arms.items()}
+            for role, arms in data["square_roles"].items()
+        },
+        "arm_c4": {name: compact(v) for name, v in data["arm_c4"].items()},
+        "stiffness_sweep": {k: {ker: compact(v) for ker, v in km.items()} for k, km in data["stiffness_sweep"].items()},
+        "dispersive_sweep": {p: {g: compact(v) for g, v in gm.items()} for p, gm in data["dispersive_sweep"].items()},
+        "scaling_c2_c3": {g: compact(v) for g, v in data["scaling_c2_c3"].items()},
+        "matched_spread": matched_spread,
+    }
+
+
+def _summarize_manybody(data: dict) -> dict:
+    all_cases = list(_flatten_cases(data))
+    invariants = {
+        "max_hermiticity_error": max(c["hermiticity_error"] for c in all_cases),
+        "max_residual": max(c["residual"] for c in all_cases),
+        "max_trace_error": max(c["max_trace_error"] for c in all_cases),
+    }
+
+    def rel_spread(group: dict, key: str) -> float:
+        vals = [v[key] for v in group.values()]
+        mean = sum(vals) / len(vals)
+        return (max(vals) - min(vals)) / mean if mean > 1e-12 else 0.0
+
+    def rel_pair_diff(group: dict, key: str) -> float:
+        a = group["torus"][key]
+        b = group["random_4reg"][key]
+        avg = 0.5 * (abs(a) + abs(b))
+        return abs(a - b) / avg if avg > 1e-12 else 0.0
+
+    summary = {
+        "invariants": invariants,
+        "fock_convergence": data["fock_convergence"],
+        "mode_convergence": data["mode_convergence"],
+        "separated_mode_convergence": data["separated_mode_convergence"],
+        "ablations": data["ablations"],
+        "colocated_rabi": data["colocated_rabi"],
+        "colocated_rwa": data["colocated_rwa"],
+        "baseline_3mode_rabi": data["baseline_3mode_rabi"],
+        "separated_d1": data["separated_d1"],
+        "separated_d2": data["separated_d2"],
+        "spread_metrics": {
+            "colocated_rabi_rel_spread_c_gs": rel_spread(data["colocated_rabi"], "c_gs"),
+            "colocated_rabi_rel_spread_c_quench_max": rel_spread(data["colocated_rabi"], "c_quench_max"),
+            "colocated_rabi_rel_spread_s_en_gs": rel_spread(data["colocated_rabi"], "s_en_gs"),
+            "colocated_rwa_rel_spread_c_quench_max": rel_spread(data["colocated_rwa"], "c_quench_max"),
+            "separated_d1_rel_spread_s_en_gs": rel_spread(data["separated_d1"], "s_en_gs"),
+            "separated_d1_torus_vs_rand4_s_en_gs": rel_pair_diff(data["separated_d1"], "s_en_gs"),
+            "separated_d1_rel_spread_c_quench_max_unconverged": rel_spread(data["separated_d1"], "c_quench_max"),
+            "separated_d2_rel_spread_s_en_gs": rel_spread(data["separated_d2"], "s_en_gs"),
+            "separated_d2_torus_vs_rand4_s_en_gs": rel_pair_diff(data["separated_d2"], "s_en_gs"),
+            "separated_d2_rel_spread_c_quench_max_unconverged": rel_spread(data["separated_d2"], "c_quench_max"),
+        },
+    }
+    return summary
+
+
+def run(params, stage):
+    if stage in ("geometry", "all"):
+        side = int(params["geometry"]["grid_side"])
+        data = {kind: spectrum(kind, side) for kind in ("line", "ring", "square")}
+        write("artifacts/geometry/spectra.json", data)
+        write("reports/geometry.json", {kind: {k: v for k, v in d.items() if k != "eigenvalues"} for kind, d in data.items()})
+    if stage in ("hybrid", "all"):
+        cfg = params["hybrid"]
+        f, g = cfg["frequencies"], cfg["couplings"]
+        arms = {"full": g, "uncoupled": [0, 0, 0], "en_only": [g[0], 0, 0],
+                "ep_only": [0, g[1], 0], "np_only": [0, 0, g[2]]}
+        data = {name: eigenmodes(f, c) for name, c in arms.items()}
+        write("artifacts/hybrid/modes.json", data)
+        write("reports/hybrid.json", {k: {"max_p3": max(v["p3"]), "residual": v["residual"],
+              "orthogonality_error": v["orthogonality_error"]} for k, v in data.items()})
+    if stage in ("coupling", "all"):
+        data = run_g03_suite(params["coupling"])
+        write("artifacts/coupling/effective_models.json", data)
+        write("reports/coupling.json", _summarize_coupling(data))
+    if stage in ("manybody", "all"):
+        data = run_g04_suite(params["manybody"])
+        write("artifacts/manybody/manybody_results.json", data)
+        write("reports/manybody.json", _summarize_manybody(data))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--params", default="params.yaml")
+    parser.add_argument("--stage", choices=["geometry", "hybrid", "coupling", "manybody", "all"], default="all")
+    args = parser.parse_args()
+    with open(args.params, encoding="utf-8") as stream:
+        run(yaml.safe_load(stream), args.stage)
+
+
+if __name__ == "__main__":
+    main()

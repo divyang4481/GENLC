@@ -1,0 +1,45 @@
+stages:
+  geometry:
+    cmd: python -m genlc.run --stage geometry --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - geometry
+    outs:
+      - artifacts/geometry
+    metrics:
+      - reports/geometry.json:
+          cache: false
+  hybrid:
+    cmd: python -m genlc.run --stage hybrid --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - hybrid
+    outs:
+      - artifacts/hybrid
+    metrics:
+      - reports/hybrid.json:
+          cache: false
+  coupling:
+    cmd: python -m genlc.run --stage coupling --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - coupling
+    outs:
+      - artifacts/coupling
+    metrics:
+      - reports/coupling.json:
+          cache: false
+  manybody:
+    cmd: python -m genlc.run --stage manybody --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - manybody
+    outs:
+      - artifacts/manybody
+    metrics:
+      - reports/manybody.json:
+          cache: false
