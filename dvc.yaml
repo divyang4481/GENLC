@@ -54,3 +54,14 @@ stages:
     metrics:
       - reports/open.json:
           cache: false
+  g05b:
+    cmd: python -m genlc.run --stage g05b --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g05b
+    outs:
+      - artifacts/g05b
+    metrics:
+      - reports/g05b_validation.json:
+          cache: false

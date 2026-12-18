@@ -8,23 +8,23 @@ version = "0.1.0"
 description = "Reproducible nonradioactive effective quantum material research starter"
 requires-python = ">=3.11"
 dependencies = [
-  "numpy>=1.26,<3",
+  "numpy>=2.0,<3",
   "PyYAML>=6,<7",
 ]
 
 [project.optional-dependencies]
 quantum = [
   "qutip>=5,<6",
-  "scipy>=1.11,<2",
+  "scipy>=1.13,<2",
   "sympy>=1.12,<2",
   "networkx>=3,<4",
-  "numba>=0.59,<1",
+  "numba>=0.60,<1",
 ]
 plotting = [
-  "matplotlib>=3.8,<4",
+  "matplotlib>=3.9,<4",
   "seaborn>=0.13,<1",
   "plotly>=5,<7",
-  "pandas>=2,<4",
+  "pandas>=2.2.2,<4",
 ]
 materials = [
   "ase>=3.23,<4",
@@ -33,6 +33,7 @@ materials = [
 dev = [
   "pytest>=8,<10",
   "dvc>=3,<4",
+  "psutil>=5.9,<8",
   "jupyterlab>=4,<5",
   "ipykernel>=6,<8",
   "nbconvert>=7,<8",

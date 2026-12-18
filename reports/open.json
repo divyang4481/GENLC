@@ -1753,9 +1753,9 @@
     "clean_open_torus_vs_rand4_tau_e": 0.014824015857664874,
     "clean_open_rel_spread_backflow_e": 0.4907223567102993,
     "strong_disorder_rel_spread_tau_e": 0.23154340571712595,
-    "strong_disorder_rel_spread_bright_ipr": 0.1068292475406161,
+    "strong_disorder_rel_spread_bright_ipr": 0.10682924754061611,
     "manybody_open_rel_spread_bell_c_mean": 0.19735892129984575,
     "manybody_open_torus_vs_rand4_bell_c_mean": 0.045737949160189396,
-    "manybody_open_rel_spread_quench_c_max": 0.09904606803449063
+    "manybody_open_rel_spread_quench_c_max": 0.09904606803449062
   }
 }

@@ -11,6 +11,10 @@ __pycache__/
 .dvc/config.local
 /artifacts/geometry/
 /artifacts/hybrid/
+/artifacts/coupling/
+/artifacts/manybody/
+/artifacts/open/
+/artifacts/g05b/
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*

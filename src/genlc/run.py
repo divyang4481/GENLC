@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import yaml
 from genlc.coupling import run_g03_suite
+from genlc.g05b import run_g05b_suite, summarize_g05b
 from genlc.geometry import spectrum
 from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
@@ -197,7 +198,7 @@ def _summarize_open(data: dict) -> dict:
     }
 
 
-def run(params, stage):
+def run(params, stage, profile=None):
     if stage in ("geometry", "all"):
         side = int(params["geometry"]["grid_side"])
         data = {kind: spectrum(kind, side) for kind in ("line", "ring", "square")}
@@ -224,15 +225,29 @@ def run(params, stage):
         data = run_g05_suite(params["open"])
         write("artifacts/open/open_results.json", data)
         write("reports/open.json", _summarize_open(data))
+    if stage in ("g05b", "all"):
+        data = run_g05b_suite(params["g05b"], profile_override=profile)
+        write("artifacts/g05b/g05b_results.json", data)
+        write("reports/g05b_validation.json", summarize_g05b(data))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--params", default="params.yaml")
-    parser.add_argument("--stage", choices=["geometry", "hybrid", "coupling", "manybody", "open", "all"], default="all")
+    parser.add_argument(
+        "--stage",
+        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "all"],
+        default="all",
+    )
+    parser.add_argument(
+        "--profile",
+        choices=["smoke", "standard", "extended"],
+        default=None,
+        help="Optional profile override for g05b.",
+    )
     args = parser.parse_args()
     with open(args.params, encoding="utf-8") as stream:
-        run(yaml.safe_load(stream), args.stage)
+        run(yaml.safe_load(stream), args.stage, profile=args.profile)
 
 
 if __name__ == "__main__":

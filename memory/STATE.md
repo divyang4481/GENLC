@@ -1,7 +1,7 @@
 # Shared research state
 - Hypothesis: geometry can alter hybrid electron-spin, nuclear-spin and phonon modes.
-- Current milestone: G01–G05 synthetic gates passed; matched 4-regular controls (`torus` vs `random_4reg`) show no intrinsic topology enhancement even under static disorder and Lindblad dissipation, whereas multi-mode bath dispersion $\sigma_{\text{bath}}$ strongly alters relaxation, backflow, and Bell entanglement relative to the $M=1$ Markovian 3-mode baseline.
-- Implemented: `geometry` (G01), `hybrid` (G02), `coupling` (G03), Krylov-Fock `manybody` (G04), open-system/disorder `open` (G05, `src/genlc/open_systems.py`), and cross-platform Antigravity/Claude/Copilot customization sync (`GEMINI.md`, `.agents/`, `scripts/sync_agent_skills.py`).
-- Not established: long-time separated quench convergence beyond $M=5$ (G04) and doubly-excited open quench convergence beyond $N_{\text{ph,max}}=3$ (G05), real-material calibration (G06), literature novelty (G07), or energy storage benefit.
-- Next: plan/run G06 (real-material calibration via ASE, Quantum ESPRESSO, and Phonopy with documented physical units and inputs).
-- Remote storage: unconfigured (`dvc.lock` not generated locally; CI executes `dvc repro --force`).
+- Current milestone: G01–G05 and G05B validation gates complete on branch `g05b-validation`; QuTiP `mesolve` cross-check, multi-graph-seed TOST equivalence (`torus` vs `random_4reg`), thermodynamic audit, spectral-density regression ($R^2 = 0.958$ for $\tau_e$, $0.917$ for `bell_c_mean`), and G05 open Fock convergence ($N_{\text{ph,max}} \ge 4$) all pass.
+- Implemented: `geometry` (G01), `hybrid` (G02), `coupling` (G03), `manybody` (G04), `open` (G05), and `g05b` validation suite (`convergence`, `solver_validation`, `statistics`, `thermodynamics`, `spectral`, `g05b`), plus CI `.[sim]` + sync check, 6 clean-kernel notebooks, and genuine `dvc.lock`.
+- Not established (unresolved): G04 separated ($d=1$) long-time quench ($t \le 30$) across Krylov modes $M \le 7$ (short-time $t \le 10$ and ground state converge), G05 open many-body excitation-population convergence across Krylov modes $M \le 3$, real-material calibration (G06), literature novelty (G07), or energy storage benefit.
+- Next: review/merge `g05b-validation` upon user approval, then plan/run G06 (real-material calibration via ASE, Quantum ESPRESSO, and Phonopy with documented physical units and inputs).
+- Remote storage: unconfigured; `dvc.lock` generated locally across all 6 stages (`geometry`, `hybrid`, `coupling`, `manybody`, `open`, `g05b`).

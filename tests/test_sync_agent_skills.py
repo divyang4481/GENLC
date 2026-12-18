@@ -18,8 +18,27 @@ class TestSyncAgentSkills(unittest.TestCase):
         self.assertTrue((REPO_ROOT / "GEMINI.md").is_file())
         self.assertTrue((REPO_ROOT / ".agents" / "rules" / "physics.md").is_file())
         self.assertTrue((REPO_ROOT / ".agents" / "rules" / "reproducibility.md").is_file())
-        for skill in ("plan-experiment", "run-experiment", "review-physics", "update-memory", "literature-review", "status"):
+        for skill in (
+            "plan-experiment",
+            "run-experiment",
+            "review-physics",
+            "update-memory",
+            "literature-review",
+            "status",
+            "convergence-testing",
+            "solver-validation",
+            "statistical-review",
+            "experiment-reproducibility",
+        ):
             self.assertTrue((REPO_ROOT / ".agents" / "skills" / skill / "SKILL.md").is_file())
+        for agent in (
+            "physics-researcher",
+            "reproducibility-reviewer",
+            "research-librarian",
+            "simulation-engineer",
+        ):
+            self.assertTrue((REPO_ROOT / ".agents" / "agents" / f"{agent}.md").is_file())
+            self.assertTrue((REPO_ROOT / ".github" / "agents" / f"{agent}.agent.md").is_file())
 
 
 if __name__ == "__main__":
