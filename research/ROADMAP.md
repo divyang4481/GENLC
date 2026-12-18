@@ -9,4 +9,4 @@
 | G06 | Real-material calibration | ASE, Quantum ESPRESSO, Phonopy; documented inputs |
 | G07 | Literature comparison | externally sourced benchmark and honest novelty assessment |
 
-G01/G02 initial code is supplied; all later gates are pending. No experiment assumes nuclear energy generation.
+G01–G05 synthetic gates are implemented and passed; G06–G07 are pending. No experiment assumes nuclear energy generation.

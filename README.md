@@ -22,7 +22,7 @@ python -m unittest discover -s tests -v
 python -m genlc.run --params params.yaml --stage all
 ```
 Linux/macOS: activate with `source .venv/bin/activate`.
-Available stages for `--stage`: `geometry` (G01), `hybrid` (G02), `coupling` (G03), `manybody` (G04), or `all`.
+Available stages for `--stage`: `geometry` (G01), `hybrid` (G02), `coupling` (G03), `manybody` (G04), `open` (G05), or `all`.
 Use the direct runner to reproduce without DVC. Outputs are synthetic model results, not material measurements.
 
 ### DVC
@@ -46,13 +46,14 @@ Windows example: use "D:/genlc-dvc-storage". For cloud storage install the relev
 Run `jupyter lab` from the repo root; select the environment as kernel. Notebook 01 calls the package and Notebook 02 analyzes the effective hybrid model. Notebooks are exploration/presentation; package code and tests are canonical.
 
 ## Agents
-- Claude Code: root CLAUDE.md, .claude/agents, .claude/rules and .claude/skills.
-- Copilot: .github/copilot-instructions.md, instructions, agents and prompts; shared skills in .claude/skills (supported Copilot surfaces).
-- Other agents: AGENTS.md plus documented shared memory.
-- Claude slash skills: /plan-experiment, /run-experiment, /review-physics, /update-memory.
+- Claude Code: root `CLAUDE.md`, `.claude/agents`, `.claude/rules` and `.claude/skills`.
+- Antigravity: root `GEMINI.md`, `.agents/rules` and `.agents/skills` (synchronized from `.claude/` via `python scripts/sync_agent_skills.py`).
+- Copilot: `.github/copilot-instructions.md`, instructions, agents and prompts; shared skills in `.claude/skills` (supported Copilot surfaces).
+- Other agents: `AGENTS.md` plus documented shared memory.
+- Claude slash skills: `/plan-experiment`, `/run-experiment`, `/review-physics`, `/update-memory`, `/literature-review`.
 - Copilot prompt files implement equivalent workflows on supported clients; these are not shell commands.
 - No external API or automatic autonomous agent runner is required. Agent clients require their own installation/account.
 - Agent instructions are guidance, not access control. Execute with least privileges.
 
 ## Status
-G01–G04 synthetic gates passed (`geometry`, `hybrid`, `coupling`, `manybody`); G05+ research gates are planned only. DVC remote and GitHub publication are not configured. See [docs/agent-workflow.md](docs/agent-workflow.md), [memory/STATE.md](memory/STATE.md), and [memory/EXPERIMENTS.md](memory/EXPERIMENTS.md).
+G01–G05 synthetic gates passed (`geometry`, `hybrid`, `coupling`, `manybody`, `open`); G06+ research gates are planned only. DVC remote and GitHub publication are not configured. See [docs/agent-workflow.md](docs/agent-workflow.md), [memory/STATE.md](memory/STATE.md), and [memory/EXPERIMENTS.md](memory/EXPERIMENTS.md).

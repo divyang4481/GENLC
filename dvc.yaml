@@ -43,3 +43,14 @@ stages:
     metrics:
       - reports/manybody.json:
           cache: false
+  open:
+    cmd: python -m genlc.run --stage open --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - open
+    outs:
+      - artifacts/open
+    metrics:
+      - reports/open.json:
+          cache: false

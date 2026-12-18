@@ -7,6 +7,7 @@ from genlc.coupling import run_g03_suite
 from genlc.geometry import spectrum
 from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
+from genlc.open_systems import run_g05_suite
 
 
 def write(path, data):
@@ -134,6 +135,68 @@ def _summarize_manybody(data: dict) -> dict:
     return summary
 
 
+def _flatten_open_cases(obj):
+    if isinstance(obj, dict):
+        if "max_trace_error" in obj:
+            yield obj
+        else:
+            for val in obj.values():
+                yield from _flatten_open_cases(val)
+
+
+def _summarize_open(data: dict) -> dict:
+    all_cases = list(_flatten_open_cases(data))
+    invariants = {
+        "max_trace_error": max(c["max_trace_error"] for c in all_cases),
+        "max_hermiticity_error": max(c["max_hermiticity_error"] for c in all_cases),
+        "min_density_eigenvalue": min(c["min_density_eigenvalue"] for c in all_cases),
+    }
+
+    def rel_spread_vals(vals: list[float]) -> float:
+        mean = sum(vals) / len(vals)
+        return (max(vals) - min(vals)) / mean if abs(mean) > 1e-12 else 0.0
+
+    def rel_pair(a: float, b: float) -> float:
+        avg = 0.5 * (abs(a) + abs(b))
+        return abs(a - b) / avg if avg > 1e-12 else 0.0
+
+    geoms = ["line", "ring", "square", "torus", "random_4reg"]
+    clean_d0 = data["disorder_ensembles"]["0.0"]
+    strong_dw = data["disorder_ensembles"][max(data["disorder_ensembles"], key=float)]
+    mb_geom = {g: data["manybody_matched"][g] for g in geoms}
+
+    spread_metrics = {
+        "clean_open_rel_spread_tau_e": rel_spread_vals([clean_d0[g]["stats"]["tau_e"]["mean"] for g in geoms]),
+        "clean_open_torus_vs_rand4_tau_e": rel_pair(
+            clean_d0["torus"]["stats"]["tau_e"]["mean"], clean_d0["random_4reg"]["stats"]["tau_e"]["mean"]
+        ),
+        "clean_open_rel_spread_backflow_e": rel_spread_vals(
+            [clean_d0[g]["stats"]["backflow_e"]["mean"] for g in geoms]
+        ),
+        "strong_disorder_rel_spread_tau_e": rel_spread_vals([strong_dw[g]["stats"]["tau_e"]["mean"] for g in geoms]),
+        "strong_disorder_rel_spread_bright_ipr": rel_spread_vals(
+            [strong_dw[g]["stats"]["bright_ipr"]["mean"] for g in geoms]
+        ),
+        "manybody_open_rel_spread_bell_c_mean": rel_spread_vals([mb_geom[g]["bell_c_mean"] for g in geoms]),
+        "manybody_open_torus_vs_rand4_bell_c_mean": rel_pair(
+            mb_geom["torus"]["bell_c_mean"], mb_geom["random_4reg"]["bell_c_mean"]
+        ),
+        "manybody_open_rel_spread_quench_c_max": rel_spread_vals([mb_geom[g]["quench_c_max"] for g in geoms]),
+    }
+
+    return {
+        "invariants": invariants,
+        "ablations": data["ablations"],
+        "damping_sweep": data["damping_sweep"],
+        "disorder_ensembles": data["disorder_ensembles"],
+        "narrow_band_disorder": data["narrow_band_disorder"],
+        "manybody_convergence": data["manybody_convergence"],
+        "manybody_matched": data["manybody_matched"],
+        "manybody_thermal": data["manybody_thermal"],
+        "spread_metrics": spread_metrics,
+    }
+
+
 def run(params, stage):
     if stage in ("geometry", "all"):
         side = int(params["geometry"]["grid_side"])
@@ -157,12 +220,16 @@ def run(params, stage):
         data = run_g04_suite(params["manybody"])
         write("artifacts/manybody/manybody_results.json", data)
         write("reports/manybody.json", _summarize_manybody(data))
+    if stage in ("open", "all"):
+        data = run_g05_suite(params["open"])
+        write("artifacts/open/open_results.json", data)
+        write("reports/open.json", _summarize_open(data))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--params", default="params.yaml")
-    parser.add_argument("--stage", choices=["geometry", "hybrid", "coupling", "manybody", "all"], default="all")
+    parser.add_argument("--stage", choices=["geometry", "hybrid", "coupling", "manybody", "open", "all"], default="all")
     args = parser.parse_args()
     with open(args.params, encoding="utf-8") as stream:
         run(yaml.safe_load(stream), args.stage)

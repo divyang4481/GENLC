@@ -38,3 +38,25 @@ manybody:
   n_modes_sweep: [1, 2, 3, 4]
   separated_n_modes_sweep: [3, 4, 5]
   n_ph_sweep: [2, 3, 4, 5]
+open:
+  grid_side: 4
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.0
+  g_en: 0.25
+  kappa_ref: 0.35
+  kappa_narrow: 0.08
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph_default: 0.05
+  gamma_phi_default: 0.02
+  gamma_ph_sweep: [0.0, 0.05, 0.20]
+  disorder_sweep: [0.0, 0.15, 0.40]
+  n_ensemble: 20
+  n_th_warm: 0.5
+  t_max: 30.0
+  n_times: 61
+  manybody_n_modes: 2
+  manybody_n_ph_max: 3
+  geometries: ["line", "ring", "square", "torus", "random_4reg"]
