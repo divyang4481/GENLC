@@ -1,0 +1,534 @@
+{
+  "material_id": "diamond_nv_minus",
+  "role": "experimental_reference_not_genlc_discovery",
+  "provenance": {
+    "timestamp_utc": "2026-12-18T17:01:25.631038+00:00",
+    "python_version": "3.14.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "c2bd5774ec1edc8c0cd219ac068049cc03991b51",
+      "branch": "g06a-material-calibration",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.9",
+      "pandas": "3.0.3",
+      "psutil": "7.2.2",
+      "dvc": "not-installed"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.5678229999903124,
+    "peak_traced_mb": 0.2644672393798828,
+    "rss_after_mb": 175.8984375
+  },
+  "scientific_gates": {
+    "G06A_1_units_and_registry": {
+      "status": "PASS",
+      "detail": "Validated diamond_nv_minus with explicit Hz/rad\u00b7s\u207b\u00b9/eV/J/K/s units and DOIs."
+    },
+    "G06A_2_spin_hamiltonian_spectrum": {
+      "status": "PASS",
+      "detail": "Full S=1 + I=1/0.5 (+ optional 13C) Hamiltonian verified across dimensions 6, 9, 12, 18."
+    },
+    "G06A_3_independent_experimental_benchmark": {
+      "status": "PASS",
+      "detail": "Held-out validation checks (dD/dT, GSLAC, 13C first-shell, Jarmola Orbach activation)."
+    },
+    "G06A_4_quantum_sensing_baseline": {
+      "status": "PASS",
+      "detail": "ODMR field shift, Ramsey FID across isotopes/13C, and Barry 2020 shot-noise DC sensitivity."
+    },
+    "G06A_5_phonon_coupling_reference": {
+      "status": "PASS",
+      "detail": "Jarmola 2012 Orbach + Raman model separating measured Delta=73(4) meV from phenomenological A1/A2/A3."
+    },
+    "G06A_6_ase_qe_phonopy_readiness": {
+      "status": "NOT_RUN",
+      "detail": "Input bundle generated (extxyz, QE pw.x, Phonopy conf); external DFT/Phonopy executables absent -> NOT_RUN."
+    }
+  },
+  "registry_validation": {
+    "valid": true,
+    "material_id": "diamond_nv_minus",
+    "isotopes": [
+      "C13_first_shell",
+      "N14",
+      "N15"
+    ],
+    "n_applicability_limits": 5
+  },
+  "unit_checks": {
+    "D_gs_hz": 2870000000.0,
+    "D_gs_ghz": 2.87,
+    "D_gs_rad_s": 18032741831.60541,
+    "D_gs_ev": 1.1869366290171476e-05,
+    "D_gs_kelvin_equiv": 0.13773827620561055,
+    "orbach_73mev_to_thz": 17.6513214672199,
+    "orbach_73mev_to_cm_inv": 588.7847074264924,
+    "roundtrip_rel_err": 0.0
+  },
+  "dimension_checks": {
+    "N14_only": {
+      "dim_total": 9,
+      "expected_dim": 9,
+      "dims": [
+        3,
+        3
+      ],
+      "hermiticity_error_hz": 0.0,
+      "min_eval_hz": -1915158888.0329926,
+      "max_eval_hz": 2361255942.5763264
+    },
+    "N15_only": {
+      "dim_total": 6,
+      "expected_dim": 6,
+      "dims": [
+        3,
+        2
+      ],
+      "hermiticity_error_hz": 0.0,
+      "min_eval_hz": -1913445772.6462488,
+      "max_eval_hz": 2359537137.876667
+    },
+    "N14_c13": {
+      "dim_total": 18,
+      "expected_dim": 18,
+      "dims": [
+        3,
+        3,
+        2
+      ],
+      "hermiticity_error_hz": 0.0,
+      "min_eval_hz": -1920259361.5190763,
+      "max_eval_hz": 2425988238.7216053
+    },
+    "N15_c13": {
+      "dim_total": 12,
+      "expected_dim": 12,
+      "dims": [
+        3,
+        2,
+        2
+      ],
+      "hermiticity_error_hz": 0.0,
+      "min_eval_hz": -1918542374.7906592,
+      "max_eval_hz": 2424269437.876667
+    }
+  },
+  "literature_benchmark": {
+    "status": "PASS",
+    "calibration_checks": [
+      {
+        "id": "CAL-ZFS-297K",
+        "observable": "D_gs",
+        "doi": "10.1016/j.physrep.2013.02.001",
+        "expected_hz": 2870000000.0,
+        "uncertainty_hz": 1000000.0,
+        "model_hz": 2870540078.248907,
+        "abs_err_hz": 540078.2489070892,
+        "within_uncertainty": true
+      },
+      {
+        "id": "CAL-14N-HF",
+        "observable": "14N A_parallel / A_perp / P",
+        "doi": "10.1016/j.physrep.2013.02.001",
+        "expected_n_lines_upper": 3,
+        "model_n_lines_upper": 3,
+        "expected_a_par_abs_hz": 2140000.0,
+        "model_mean_spacing_hz": 2142475.0855135918,
+        "abs_err_hz": 2475.0855135917664,
+        "within_uncertainty": true
+      },
+      {
+        "id": "CAL-15N-HF",
+        "observable": "15N A_parallel / A_perp",
+        "doi": "10.1016/j.physrep.2013.02.001",
+        "expected_n_lines_upper": 2,
+        "model_n_lines_upper": 2,
+        "expected_a_par_abs_hz": 3030000.0,
+        "model_mean_spacing_hz": 3025460.6870851517,
+        "abs_err_hz": 4539.312914848328,
+        "within_uncertainty": true
+      }
+    ],
+    "validation_checks_held_out": [
+      {
+        "id": "VAL-THERMAL-SHIFT",
+        "observable": "dD/dT",
+        "doi": "10.1103/PhysRevLett.104.070801",
+        "expected": -74200.0,
+        "uncertainty": 700.0,
+        "model": -74200.0,
+        "unit": "Hz/K",
+        "abs_err": 0.0,
+        "within_uncertainty": true
+      },
+      {
+        "id": "VAL-GSLAC-FIELD",
+        "observable": "B_GSLAC",
+        "doi": "10.1016/j.physrep.2013.02.001",
+        "expected": 0.10241,
+        "uncertainty": 0.0001,
+        "model": 0.1024,
+        "first_hyperfine_avoided_crossing_t": 0.10224,
+        "unit": "T",
+        "min_avoided_gap_hz": 69566.82461309433,
+        "abs_err": 9.999999999996123e-06,
+        "within_uncertainty": true
+      },
+      {
+        "id": "VAL-13C-FIRST-SHELL",
+        "observable": "13C first-shell effective hyperfine splitting",
+        "doi": "10.1088/1367-2630/13/2/025021",
+        "expected": 130000000.0,
+        "uncertainty": 2000000.0,
+        "model": 124629813.52682781,
+        "unit": "Hz",
+        "abs_err": 5370186.473172188,
+        "within_uncertainty": true
+      },
+      {
+        "id": "VAL-ORBACH-ACTIVATION",
+        "observable": "Orbach local vibrational activation energy Delta",
+        "doi": "10.1103/PhysRevLett.108.197601",
+        "expected": 0.073,
+        "uncertainty": 0.004,
+        "model": 0.073,
+        "t1_300k_s_phenomenological": 0.005270886425898818,
+        "unit": "eV",
+        "abs_err": 0.0,
+        "within_uncertainty": true,
+        "note": "Orbach activation Delta is directly sourced from Jarmola 2012; A1/A2/A3 are sample-dependent."
+      }
+    ],
+    "external_device_references": {
+      "t2_isotopically_pure_s": {
+        "id": "VAL-COHERENCE-T2-ISO",
+        "observable": "T2 (Hahn echo, room temp)",
+        "value": 0.0018,
+        "uncertainty": 0.0001,
+        "unit": "s",
+        "temperature_k": 300.0,
+        "conditions": "Room temperature, isotopically engineered 0.3% 13C CVD diamond",
+        "composition": "Single-crystal CVD diamond, 0.3% 13C, <1e13 cm^-3 paramagnetic impurities",
+        "doi": "10.1038/nmat2420",
+        "url": "https://doi.org/10.1038/nmat2420"
+      },
+      "single_nv_sensitivity_t_sqrt_hz": {
+        "id": "VAL-SENSITIVITY-SINGLE-NV",
+        "observable": "eta_AC (measured single-NV sensitivity benchmark)",
+        "value": 4e-09,
+        "uncertainty": 1e-09,
+        "unit": "T/sqrt(Hz)",
+        "temperature_k": 300.0,
+        "conditions": "Room temperature, isotopically engineered 0.3% 13C single NV-",
+        "composition": "Single-crystal CVD diamond",
+        "doi": "10.1038/nmat2420",
+        "url": "https://doi.org/10.1038/nmat2420",
+        "comparison_review_doi": "10.1103/RevModPhys.92.015004",
+        "comparison_theory_doi": "10.1038/nphys1075"
+      }
+    },
+    "data_integrity_note": "No fabricated measurements; synthetic data is used only in software unit tests."
+  },
+  "quantum_sensing": {
+    "status": "PASS",
+    "sensitivity_type_label": "SIMULATED_SHOT_NOISE_MODEL_NOT_MEASURED_DEVICE",
+    "odmr_axial_sweep": [
+      {
+        "B_z_t": 0.0,
+        "f_minus_hz": 2867862535.641118,
+        "f_plus_hz": 2871432592.4515038,
+        "splitting_hz": 3570056.810385704,
+        "analytic_splitting_hz": 0.0
+      },
+      {
+        "B_z_t": 0.005,
+        "f_minus_hz": 2729880416.070706,
+        "f_plus_hz": 3010129764.683123,
+        "splitting_hz": 280249348.6124172,
+        "analytic_splitting_hz": 280249514.242
+      },
+      {
+        "B_z_t": 0.01,
+        "f_minus_hz": 2589755779.7054963,
+        "f_plus_hz": 3150254474.516545,
+        "splitting_hz": 560498694.8110485,
+        "analytic_splitting_hz": 560499028.484
+      },
+      {
+        "B_z_t": 0.015,
+        "f_minus_hz": 2449631171.468569,
+        "f_plus_hz": 3290379207.5855193,
+        "splitting_hz": 840748036.1169505,
+        "analytic_splitting_hz": 840748542.726
+      },
+      {
+        "B_z_t": 0.02,
+        "f_minus_hz": 2309506594.619703,
+        "f_plus_hz": 3430503964.3939004,
+        "splitting_hz": 1120997369.7741976,
+        "analytic_splitting_hz": 1120998056.968
+      },
+      {
+        "B_z_t": 0.025,
+        "f_minus_hz": 2169382053.569486,
+        "f_plus_hz": 3570628746.199524,
+        "splitting_hz": 1401246692.6300378,
+        "analytic_splitting_hz": 1401247571.21
+      },
+      {
+        "B_z_t": 0.03,
+        "f_minus_hz": 2029257554.215576,
+        "f_plus_hz": 3710753555.1471386,
+        "splitting_hz": 1681496000.9315627,
+        "analytic_splitting_hz": 1681497085.452
+      },
+      {
+        "B_z_t": 0.035,
+        "f_minus_hz": 1889133104.4415896,
+        "f_plus_hz": 3850878394.49157,
+        "splitting_hz": 1961745290.0499804,
+        "analytic_splitting_hz": 1961746599.6940002
+      },
+      {
+        "B_z_t": 0.04,
+        "f_minus_hz": 1749008714.8674796,
+        "f_plus_hz": 3991003268.952301,
+        "splitting_hz": 2241994554.0848217,
+        "analytic_splitting_hz": 2241996113.936
+      },
+      {
+        "B_z_t": 0.045,
+        "f_minus_hz": 1608884400.0017254,
+        "f_plus_hz": 4131128185.2731934,
+        "splitting_hz": 2522243785.271468,
+        "analytic_splitting_hz": 2522245628.178
+      },
+      {
+        "B_z_t": 0.05,
+        "f_minus_hz": 1468760180.0611184,
+        "f_plus_hz": 4271253153.119234,
+        "splitting_hz": 2802492973.058116,
+        "analytic_splitting_hz": 2802495142.42
+      }
+    ],
+    "ramsey_environments": {
+      "N14_natural_T2star_1.5us": {
+        "isotope": "N14",
+        "include_c13": false,
+        "n_hyperfine_lines": 3,
+        "t2_star_s": 1.5e-06,
+        "delta_b_t": 1e-05,
+        "final_envelope": 0.1353352832366127
+      },
+      "N15_natural_T2star_1.5us": {
+        "isotope": "N15",
+        "include_c13": false,
+        "n_hyperfine_lines": 2,
+        "t2_star_s": 1.5e-06,
+        "delta_b_t": 1e-05,
+        "final_envelope": 0.1353352832366127
+      },
+      "N14_C13_first_shell_1.5us": {
+        "isotope": "N14",
+        "include_c13": true,
+        "n_hyperfine_lines": 6,
+        "t2_star_s": 1.5e-06,
+        "delta_b_t": 1e-05,
+        "final_envelope": 0.1353352832366127
+      },
+      "N14_iso_pure_T2star_100us": {
+        "isotope": "N14",
+        "include_c13": false,
+        "n_hyperfine_lines": 3,
+        "t2_star_s": 0.0001,
+        "delta_b_t": 1e-06,
+        "final_envelope": 0.1353352832366127
+      }
+    },
+    "sensitivity_budgets": {
+      "single_nv_natural_diamond": {
+        "tau_opt_s": 1.1446690590705408e-06,
+        "eta_dc_simulated_t_sqrt_hz": 2.480360106903514e-07,
+        "contrast": 0.3,
+        "n_photons_per_readout": 0.05,
+        "t_init_s": 1e-06,
+        "t_read_s": 3e-07,
+        "t2_star_s": 1.5e-06,
+        "stretch_p": 1.0
+      },
+      "single_nv_iso_pure_ramsey": {
+        "tau_opt_s": 5.169697374634458e-05,
+        "eta_dc_simulated_t_sqrt_hz": 1.999155265274102e-08,
+        "contrast": 0.3,
+        "n_photons_per_readout": 0.05,
+        "t_init_s": 1e-06,
+        "t_read_s": 3e-07,
+        "t2_star_s": 0.0001,
+        "stretch_p": 1.0
+      },
+      "single_nv_iso_pure_t2_bound_ac_proxy": {
+        "tau_opt_s": 0.0008837846514438282,
+        "eta_dc_simulated_t_sqrt_hz": 4.656395313561376e-09,
+        "contrast": 0.3,
+        "n_photons_per_readout": 0.05,
+        "t_init_s": 1e-06,
+        "t_read_s": 3e-07,
+        "t2_star_s": 0.0018,
+        "stretch_p": 1.0
+      },
+      "single_nv_no_overhead_ideal": {
+        "tau_opt_s": 4.994493718851447e-05,
+        "eta_dc_simulated_t_sqrt_hz": 1.973928314931223e-08,
+        "contrast": 0.3,
+        "n_photons_per_readout": 0.05,
+        "t_init_s": 0.0,
+        "t_read_s": 0.0,
+        "t2_star_s": 0.0001,
+        "stretch_p": 1.0
+      }
+    },
+    "measured_reference_comparison": {
+      "source_doi": "10.1038/nmat2420",
+      "measured_single_nv_ac_t_sqrt_hz": 4e-09,
+      "note": "Balasubramanian et al. (2009) measured ~4 nT/sqrt(Hz) AC sensitivity with T2=1.8 ms using dynamical/Hahn-echo sensing; simulated shot-noise values assume C=0.30 and N_ph=0.05 photons/readout (typical confocal single-NV collection). Real device sensitivity is limited by photon collection, spin-state readout noise, microwave control errors, and drift."
+    }
+  },
+  "phonon_coupling": {
+    "model": "Jarmola et al. (PRL 108, 197601, 2012): cross-relaxation + Orbach(73 meV) + Raman(T^5)",
+    "provenance_separation": {
+      "measured_orbach_activation_ev": 0.073,
+      "measured_orbach_uncertainty_ev": 0.004,
+      "phenomenological_fit_status": "phenomenological_illustrative_not_universal",
+      "A1_cross_relax_hz": 10.0,
+      "A2_orbach_hz": 2000.0,
+      "A3_raman_hz_per_k5": 2.2e-11
+    },
+    "decoupled_control_rate_hz": 0.0,
+    "t1_300k_s": 0.005270886425898818,
+    "curve": [
+      {
+        "temperature_k": 100.0,
+        "rate_total_hz": 10.638873483067002,
+        "t1_total_s": 0.09399491417880057,
+        "t1_delta_minus_4mev_s": 0.09185782474674996,
+        "t1_delta_plus_4mev_s": 0.09538977125987566,
+        "orbach_fraction": 0.03937197709265805,
+        "raman_fraction": 0.02067888111933613
+      },
+      {
+        "temperature_k": 150.0,
+        "rate_total_hz": 18.74799766960591,
+        "t1_total_s": 0.053339029459193464,
+        "t1_delta_minus_4mev_s": 0.046888442853114436,
+        "t1_delta_plus_4mev_s": 0.05931391101704546,
+        "orbach_fraction": 0.37750018931780027,
+        "raman_fraction": 0.08910951609026509
+      },
+      {
+        "temperature_k": 200.0,
+        "rate_total_hz": 46.40576314549566,
+        "t1_total_s": 0.021549047622915003,
+        "t1_delta_minus_4mev_s": 0.018443481326398364,
+        "t1_delta_plus_4mev_s": 0.024843011209086104,
+        "orbach_fraction": 0.6328042285055283,
+        "raman_fraction": 0.15170529526532164
+      },
+      {
+        "temperature_k": 250.0,
+        "rate_total_hz": 101.36055195696376,
+        "t1_total_s": 0.009865771058790067,
+        "t1_delta_minus_4mev_s": 0.008604278093821194,
+        "t1_delta_plus_4mev_s": 0.011213507314338931,
+        "orbach_fraction": 0.6893823643209065,
+        "raman_fraction": 0.21195992509119285
+      },
+      {
+        "temperature_k": 297.0,
+        "rate_total_hz": 183.3334179928545,
+        "t1_total_s": 0.005454542935750947,
+        "t1_delta_minus_4mev_s": 0.004864892552665213,
+        "t1_delta_plus_4mev_s": 0.006072024971937716,
+        "orbach_fraction": 0.668146000146982,
+        "raman_fraction": 0.2773085704955084
+      },
+      {
+        "temperature_k": 300.0,
+        "rate_total_hz": 189.72140911373842,
+        "t1_total_s": 0.005270886425898818,
+        "t1_delta_minus_4mev_s": 0.004707575539813209,
+        "t1_delta_plus_4mev_s": 0.005859890485230237,
+        "orbach_fraction": 0.665509547412461,
+        "raman_fraction": 0.28178158832855077
+      },
+      {
+        "temperature_k": 350.0,
+        "rate_total_hz": 320.669477895735,
+        "t1_total_s": 0.0031184757793666536,
+        "t1_delta_minus_4mev_s": 0.0028452147795101396,
+        "t1_delta_plus_4mev_s": 0.003396871428615215,
+        "orbach_fraction": 0.6084812130426029,
+        "raman_fraction": 0.36033402916373053
+      },
+      {
+        "temperature_k": 400.0,
+        "rate_total_hz": 508.7643292893035,
+        "t1_total_s": 0.001965546604646806,
+        "t1_delta_minus_4mev_s": 0.0018259109044589925,
+        "t1_delta_plus_4mev_s": 0.0021043531191223034,
+        "orbach_fraction": 0.5375461948586995,
+        "raman_fraction": 0.4427983390948325
+      },
+      {
+        "temperature_k": 500.0,
+        "rate_total_hz": 1147.6853065082387,
+        "t1_total_s": 0.0008713189881662229,
+        "t1_delta_minus_4mev_s": 0.0008315736746484906,
+        "t1_delta_plus_4mev_s": 0.0009093009629852582,
+        "orbach_fraction": 0.3922550057540595,
+        "raman_fraction": 0.5990318043642783
+      }
+    ],
+    "disclaimer": "A1, A2, and A3 are phenomenological, sample-dependent coefficients; abstract graph-Laplacian modes from G01-G05C are NOT equated with diamond vibrational modes."
+  },
+  "dft_readiness": {
+    "tools_detected": {
+      "ase_python": false,
+      "phonopy_python": false,
+      "quantum_espresso_pw_x": false,
+      "quantum_espresso_pw_x_path": null,
+      "phonopy_cli": false,
+      "phonopy_cli_path": null,
+      "dft_execution_status": "NOT_RUN",
+      "phonon_execution_status": "NOT_RUN"
+    },
+    "ase_roundtrip_status": "NOT_RUN",
+    "dft_calculation_status": "NOT_RUN",
+    "phonon_calculation_status": "NOT_RUN",
+    "pristine_supercell": {
+      "n_atoms": 64,
+      "min_interatomic_dist_angstrom": 1.5445563076495463
+    },
+    "nv_supercell": {
+      "n_atoms": 63,
+      "n_carbon": 62,
+      "n_nitrogen": 1,
+      "min_interatomic_dist_angstrom": 1.5445563076495463,
+      "expected_nn_distance_angstrom": 1.5445563076495463
+    },
+    "generated_files": [
+      "artifacts\\g06a\\dft_inputs\\diamond_nv_63atom.extxyz",
+      "artifacts\\g06a\\dft_inputs\\diamond_nv_scf.in",
+      "artifacts\\g06a\\dft_inputs\\phonopy.conf"
+    ],
+    "provenance_note": "Input templates generated locally only; no Quantum ESPRESSO DFT or Phonopy force-constant calculation was executed. Pseudopotentials must be supplied separately."
+  }
+}

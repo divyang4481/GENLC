@@ -6,6 +6,7 @@ import yaml
 from genlc.coupling import run_g03_suite
 from genlc.g05b import run_g05b_suite, summarize_g05b
 from genlc.g05c import run_g05c_suite, summarize_g05c
+from genlc.g06a import run_g06a_suite, summarize_g06a
 from genlc.geometry import spectrum
 from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
@@ -234,6 +235,10 @@ def run(params, stage, profile=None):
         data = run_g05c_suite(params["g05c"], profile_override=profile)
         write("artifacts/g05c/g05c_results.json", data)
         write("reports/g05c_closure.json", summarize_g05c(data))
+    if stage in ("g06a", "all"):
+        data = run_g06a_suite(params.get("g06a", {}))
+        write("artifacts/g06a/g06a_results.json", data)
+        write("reports/g06a_nv_calibration.json", summarize_g06a(data))
 
 
 def main():
@@ -241,7 +246,7 @@ def main():
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument(
         "--stage",
-        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "all"],
+        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "all"],
         default="all",
     )
     parser.add_argument(

@@ -1,0 +1,95 @@
+calibration_set:
+  - id: CAL-ZFS-297K
+    observable: "D_gs"
+    value: 2.870e9
+    uncertainty: 1.0e6
+    unit: "Hz"
+    temperature_k: 297.0
+    conditions: "Room temperature, zero magnetic field, low strain"
+    composition: "NV- in single-crystal diamond"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+  - id: CAL-14N-HF
+    observable: "14N A_parallel / A_perp / P"
+    value: [-2.14e6, -2.70e6, -5.01e6]
+    uncertainty: [2.0e4, 2.0e4, 7.0e4]
+    unit: "Hz"
+    temperature_k: 297.0
+    conditions: "Room temperature, axial 14NV- ground state"
+    composition: "14N-containing single-crystal diamond"
+    doi: "10.1016/j.physrep.2013.02.001"
+    cross_check_doi: "10.1103/PhysRevB.79.075203"
+    url: "https://doi.org/10.1103/PhysRevB.79.075203"
+  - id: CAL-15N-HF
+    observable: "15N A_parallel / A_perp"
+    value: [3.03e6, 3.65e6]
+    uncertainty: [3.0e4, 3.0e4]
+    unit: "Hz"
+    temperature_k: 297.0
+    conditions: "Room temperature, axial 15NV- ground state (P=0)"
+    composition: "15N-enriched diamond"
+    doi: "10.1016/j.physrep.2013.02.001"
+    cross_check_doi: "10.1103/PhysRevB.79.075203"
+    url: "https://doi.org/10.1103/PhysRevB.79.075203"
+
+validation_set_held_out:
+  - id: VAL-THERMAL-SHIFT
+    observable: "dD/dT"
+    value: -7.42e4
+    uncertainty: 7.0e2
+    unit: "Hz/K"
+    temperature_range_k: [280.0, 330.0]
+    conditions: "Four NV- ensemble samples (10 ppb to 15 ppm)"
+    composition: "Type Ib and IIa diamond"
+    doi: "10.1103/PhysRevLett.104.070801"
+    url: "https://doi.org/10.1103/PhysRevLett.104.070801"
+  - id: VAL-GSLAC-FIELD
+    observable: "B_GSLAC"
+    value: 0.10241
+    uncertainty: 0.00010
+    unit: "T"
+    conditions: "Axial magnetic field B || NV axis, ms=0 / ms=-1 crossing"
+    composition: "NV- in diamond (derived independently from D_gs / gamma_e)"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+  - id: VAL-13C-FIRST-SHELL
+    observable: "13C first-shell effective hyperfine splitting"
+    value: 130.0e6
+    uncertainty: 2.0e6
+    unit: "Hz"
+    conditions: "Room temperature, nearest-neighbor 13C to vacancy"
+    composition: "Natural-abundance 1.1% 13C diamond"
+    doi: "10.1088/1367-2630/13/2/025021"
+    url: "https://doi.org/10.1088/1367-2630/13/2/025021"
+  - id: VAL-COHERENCE-T2-ISO
+    observable: "T2 (Hahn echo, room temp)"
+    value: 1.8e-3
+    uncertainty: 1.0e-4
+    unit: "s"
+    temperature_k: 300.0
+    conditions: "Room temperature, isotopically engineered 0.3% 13C CVD diamond"
+    composition: "Single-crystal CVD diamond, 0.3% 13C, <1e13 cm^-3 paramagnetic impurities"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+  - id: VAL-SENSITIVITY-SINGLE-NV
+    observable: "eta_AC (measured single-NV sensitivity benchmark)"
+    value: 4.0e-9
+    uncertainty: 1.0e-9
+    unit: "T/sqrt(Hz)"
+    temperature_k: 300.0
+    conditions: "Room temperature, isotopically engineered 0.3% 13C single NV-"
+    composition: "Single-crystal CVD diamond"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+    comparison_review_doi: "10.1103/RevModPhys.92.015004"
+    comparison_theory_doi: "10.1038/nphys1075"
+  - id: VAL-ORBACH-ACTIVATION
+    observable: "Orbach local vibrational activation energy Delta"
+    value: 0.073
+    uncertainty: 0.004
+    unit: "eV"
+    temperature_range_k: [100.0, 300.0]
+    conditions: "NV- ensemble longitudinal spin relaxation T1(T)"
+    composition: "Diamond NV- ensembles"
+    doi: "10.1103/PhysRevLett.108.197601"
+    url: "https://doi.org/10.1103/PhysRevLett.108.197601"

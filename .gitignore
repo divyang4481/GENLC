@@ -16,6 +16,7 @@ __pycache__/
 /artifacts/open/
 /artifacts/g05b/
 /artifacts/g05c/
+/artifacts/g06a/
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*

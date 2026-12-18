@@ -253,3 +253,7 @@ g05c:
       max_est_open_mb: 2500.0
       spectral_kappa_grid: [0.02, 0.08, 0.20, 0.35, 0.60, 1.00]
       n_test_graph_seeds: 10
+g06a:
+  registry_path: "configs/materials/diamond_nv_registry.yaml"
+  benchmarks_path: "configs/materials/diamond_nv_benchmarks.yaml"
+  dft_output_dir: "artifacts/g06a/dft_inputs"

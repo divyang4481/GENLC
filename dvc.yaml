@@ -76,3 +76,15 @@ stages:
     metrics:
       - reports/g05c_closure.json:
           cache: false
+  g06a:
+    cmd: python -m genlc.run --stage g06a --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials
+    params:
+      - g06a
+    outs:
+      - artifacts/g06a
+    metrics:
+      - reports/g06a_nv_calibration.json:
+          cache: false
