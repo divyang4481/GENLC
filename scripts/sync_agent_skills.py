@@ -4,7 +4,7 @@ Canonical sources live under `.claude/`:
 - `.claude/rules/*.md` -> `.agents/rules/*.md`
 - `.claude/skills/<name>/SKILL.md` -> `.agents/skills/<name>/SKILL.md` and `.github/prompts/<name>.prompt.md`
 - `.claude/commands/<name>.md` -> `.agents/skills/<name>/SKILL.md` (when no matching skill exists)
-- `.claude/agents/<name>.md` -> `.github/agents/<name>.agent.md`
+- `.claude/agents/<name>.md` -> `.agents/agents/<name>.md` and `.github/agents/<name>.agent.md`
 """
 from __future__ import annotations
 
@@ -76,9 +76,9 @@ def build_expected_files(root: Path = REPO_ROOT) -> dict[Path, str]:
     agents_dir = claude_dir / "agents"
     if agents_dir.is_dir():
         for agent_file in sorted(agents_dir.glob("*.md")):
-            expected[root / ".github" / "agents" / f"{agent_file.stem}.agent.md"] = agent_file.read_text(
-                encoding="utf-8"
-            )
+            agent_text = agent_file.read_text(encoding="utf-8")
+            expected[root / ".agents" / "agents" / agent_file.name] = agent_text
+            expected[root / ".github" / "agents" / f"{agent_file.stem}.agent.md"] = agent_text
 
     return expected
 

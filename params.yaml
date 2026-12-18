@@ -60,3 +60,132 @@ open:
   manybody_n_modes: 2
   manybody_n_ph_max: 3
   geometries: ["line", "ring", "square", "torus", "random_4reg"]
+g05b:
+  active_profile: standard
+  convergence:
+    grid_side: 4
+    seed: 42
+    omega_e: 1.15
+    omega_n: 1.00
+    g_en: 0.25
+    kappa_0: 0.08
+    kappa_ref: 0.35
+    target_omega_p: 1.10
+    g_e: 0.40
+    g_n: 0.12
+    g_n_symmetric: 0.40
+    gamma_ph: 0.05
+    gamma_phi: 0.02
+    n_th_warm: 0.5
+    t_max: 30.0
+    short_t_max: 10.0
+    tol_e_gs: 0.001
+    tol_c_gs: 0.001
+    tol_c_quench: 0.01
+    tol_pop: 0.01
+  solver_validation:
+    grid_side: 3
+    seed: 42
+    t_max: 20.0
+    n_times: 41
+  statistics:
+    grid_side: 4
+    seed: 42
+    omega_e: 1.15
+    omega_n: 1.00
+    g_en: 0.25
+    kappa_ref: 0.35
+    target_omega_p: 1.10
+    g_e: 0.40
+    g_n: 0.12
+    gamma_ph: 0.05
+    gamma_phi: 0.02
+    disorder_width: 0.40
+    t_max: 30.0
+    n_times: 121
+    eq_margin_rel: 0.05
+  thermodynamics:
+    seed: 42
+    gamma_ph: 0.05
+    gamma_phi: 0.02
+    t_max: 30.0
+    n_times: 121
+  spectral:
+    grid_side: 4
+    seed: 42
+    omega_e: 1.15
+    omega_n: 1.00
+    g_en: 0.25
+    kappa_ref: 0.35
+    target_omega_p: 1.10
+    g_e: 0.40
+    g_n: 0.12
+    gamma_ph: 0.05
+    gamma_phi: 0.02
+    t_max: 30.0
+    n_times: 121
+    geometries: ["line", "ring", "square", "torus", "random_4reg"]
+  profiles:
+    smoke:
+      convergence:
+        n_ph_sweep: [2, 3, 4]
+        n_modes_closed_colocated: [1, 2, 3]
+        n_modes_closed_separated: [1, 2, 3, 4]
+        n_modes_open: [1, 2]
+        time_grid_sweep: [31, 61]
+        max_dim_closed: 300
+        max_dim_open: 80
+        t_max: 12.0
+        short_t_max: 6.0
+      solver_validation:
+        t_max: 10.0
+        n_times: 21
+      statistics:
+        n_graph_seeds: 3
+        n_disorder_per_graph: 2
+        n_sites_sample: 2
+        n_bootstrap: 300
+        size_sweep: [4, 5]
+        t_max: 12.0
+        n_times: 25
+      thermodynamics:
+        t_max: 12.0
+        n_times: 41
+      spectral:
+        kappa_grid: [0.08, 0.35]
+        t_max: 12.0
+        n_times: 25
+    standard:
+      convergence:
+        n_ph_sweep: [2, 3, 4, 5, 6]
+        n_modes_closed_colocated: [1, 2, 3, 4]
+        n_modes_closed_separated: [1, 2, 3, 4, 5, 6, 7]
+        n_modes_open: [1, 2, 3]
+        time_grid_sweep: [61, 121, 241]
+        max_dim_closed: 1400
+        max_dim_open: 160
+      statistics:
+        n_graph_seeds: 10
+        n_disorder_per_graph: 5
+        n_sites_sample: 4
+        n_bootstrap: 2000
+        size_sweep: [4, 5, 6]
+      spectral:
+        kappa_grid: [0.08, 0.20, 0.35, 0.60]
+    extended:
+      convergence:
+        n_ph_sweep: [2, 3, 4, 5, 6]
+        n_modes_closed_colocated: [1, 2, 3, 4]
+        n_modes_closed_separated: [1, 2, 3, 4, 5, 6, 7]
+        n_modes_open: [1, 2, 3, 4]
+        time_grid_sweep: [61, 121, 241]
+        max_dim_closed: 1500
+        max_dim_open: 300
+      statistics:
+        n_graph_seeds: 20
+        n_disorder_per_graph: 10
+        n_sites_sample: 8
+        n_bootstrap: 5000
+        size_sweep: [4, 5, 6]
+      spectral:
+        kappa_grid: [0.02, 0.08, 0.15, 0.25, 0.35, 0.60, 1.00]

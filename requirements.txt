@@ -4,27 +4,28 @@
 #   python -m pip install -e . --no-build-isolation
 
 # Core numerical and configuration stack
-numpy>=1.26,<3
+numpy>=2.0,<3
 PyYAML>=6,<7
 
 # Quantum many-body, open-system, sparse linear algebra, symbolic, and JIT tools
-scipy>=1.11,<2
+scipy>=1.13,<2
 qutip>=5,<6
 sympy>=1.12,<2
 networkx>=3,<4
-numba>=0.59,<1
+numba>=0.60,<1
 
 # Data analysis and plotting libraries
-pandas>=2,<4
-matplotlib>=3.8,<4
+pandas>=2.2.2,<4
+matplotlib>=3.9,<4
 seaborn>=0.13,<1
 plotly>=5,<7
 
-# Notebooks and testing
+# Notebooks, profiling, and testing
 jupyterlab>=4,<5
 ipykernel>=6,<8
 nbconvert>=7,<8
 pytest>=8,<10
+psutil>=5.9,<8
 
 # Optional pipeline tracking & real-material DFT/phonon tools (uncomment when needed for G06 / DVC)
 # dvc>=3,<4

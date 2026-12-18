@@ -1,0 +1,446 @@
+schema: '2.0'
+stages:
+  geometry:
+    cmd: python -m genlc.run --stage geometry --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        geometry:
+          grid_side: 4
+    outs:
+    - path: artifacts/geometry
+      hash: md5
+      md5: 0b05a1214490c8f083bbdafa75317037.dir
+      size: 1682
+      nfiles: 1
+    - path: reports/geometry.json
+      hash: md5
+      md5: 8c7a0688dbe8373f05c0c7ecd1ddff30
+      size: 317
+  hybrid:
+    cmd: python -m genlc.run --stage hybrid --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        hybrid:
+          frequencies:
+          - 1.15
+          - 1.0
+          - 1.1
+          couplings:
+          - 0.25
+          - 0.4
+          - 0.12
+    outs:
+    - path: artifacts/hybrid
+      hash: md5
+      md5: 3549313cfacede5a012097f7bbf562ef.dir
+      size: 2646
+      nfiles: 1
+    - path: reports/hybrid.json
+      hash: md5
+      md5: 2328f52f5e918c7721f4ad4670ce6c84
+      size: 627
+  coupling:
+    cmd: python -m genlc.run --stage coupling --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        coupling:
+          grid_side: 4
+          scaling_side: 6
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          omega_pin: 1.05
+          kappa_0: 0.08
+          g_e_loc: 0.4
+          g_n_loc: 0.12
+          target_omega_p: 1.1
+          geometries:
+          - line
+          - ring
+          - square
+          - torus
+          - random_4reg
+          kernels:
+          - displacement
+          - strain
+          kappa_sweep:
+          - 0.0
+          - 0.02
+          - 0.08
+          - 0.3
+          - 1.2
+          dispersive_omega_pin_sweep:
+          - 1.05
+          - 2.5
+          - 6.0
+    outs:
+    - path: artifacts/coupling
+      hash: md5
+      md5: 19485dd3e96af1213561b1fe2a12b2c7.dir
+      size: 81720
+      nfiles: 1
+    - path: reports/coupling.json
+      hash: md5
+      md5: 13dff1f272ee791ffa1a4312d4e5a4aa
+      size: 36628
+  manybody:
+    cmd: python -m genlc.run --stage manybody --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        manybody:
+          grid_side: 4
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_0: 0.08
+          kappa_separated: 0.35
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          g_n_symmetric: 0.4
+          geometries:
+          - line
+          - ring
+          - square
+          - torus
+          - random_4reg
+          default_n_modes: 3
+          separated_n_modes: 4
+          default_n_ph_max: 4
+          n_modes_sweep:
+          - 1
+          - 2
+          - 3
+          - 4
+          separated_n_modes_sweep:
+          - 3
+          - 4
+          - 5
+          n_ph_sweep:
+          - 2
+          - 3
+          - 4
+          - 5
+    outs:
+    - path: artifacts/manybody
+      hash: md5
+      md5: 57c1c051f901a4b57ea2bd12b89e1275.dir
+      size: 27954
+      nfiles: 1
+    - path: reports/manybody.json
+      hash: md5
+      md5: 22c226698c8b3096d24083afa4eb13bb
+      size: 28792
+  open:
+    cmd: python -m genlc.run --stage open --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        open:
+          grid_side: 4
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_ref: 0.35
+          kappa_narrow: 0.08
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          gamma_ph_default: 0.05
+          gamma_phi_default: 0.02
+          gamma_ph_sweep:
+          - 0.0
+          - 0.05
+          - 0.2
+          disorder_sweep:
+          - 0.0
+          - 0.15
+          - 0.4
+          n_ensemble: 20
+          n_th_warm: 0.5
+          t_max: 30.0
+          n_times: 61
+          manybody_n_modes: 2
+          manybody_n_ph_max: 3
+          geometries:
+          - line
+          - ring
+          - square
+          - torus
+          - random_4reg
+    outs:
+    - path: artifacts/open
+      hash: md5
+      md5: 058b8dd0c30cca132e9b55f708d46947.dir
+      size: 57412
+      nfiles: 1
+    - path: reports/open.json
+      hash: md5
+      md5: 36d8b5e2cab8617d585b9e4799c787d4
+      size: 58134
+  g05b:
+    cmd: python -m genlc.run --stage g05b --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: 1c7cbfdf9e49def9faeed37454faa39f.dir
+      size: 748807
+      nfiles: 39
+    params:
+      params.yaml:
+        g05b:
+          active_profile: standard
+          convergence:
+            grid_side: 4
+            seed: 42
+            omega_e: 1.15
+            omega_n: 1.0
+            g_en: 0.25
+            kappa_0: 0.08
+            kappa_ref: 0.35
+            target_omega_p: 1.1
+            g_e: 0.4
+            g_n: 0.12
+            g_n_symmetric: 0.4
+            gamma_ph: 0.05
+            gamma_phi: 0.02
+            n_th_warm: 0.5
+            t_max: 30.0
+            short_t_max: 10.0
+            tol_e_gs: 0.001
+            tol_c_gs: 0.001
+            tol_c_quench: 0.01
+            tol_pop: 0.01
+          solver_validation:
+            grid_side: 3
+            seed: 42
+            t_max: 20.0
+            n_times: 41
+          statistics:
+            grid_side: 4
+            seed: 42
+            omega_e: 1.15
+            omega_n: 1.0
+            g_en: 0.25
+            kappa_ref: 0.35
+            target_omega_p: 1.1
+            g_e: 0.4
+            g_n: 0.12
+            gamma_ph: 0.05
+            gamma_phi: 0.02
+            disorder_width: 0.4
+            t_max: 30.0
+            n_times: 121
+            eq_margin_rel: 0.05
+          thermodynamics:
+            seed: 42
+            gamma_ph: 0.05
+            gamma_phi: 0.02
+            t_max: 30.0
+            n_times: 121
+          spectral:
+            grid_side: 4
+            seed: 42
+            omega_e: 1.15
+            omega_n: 1.0
+            g_en: 0.25
+            kappa_ref: 0.35
+            target_omega_p: 1.1
+            g_e: 0.4
+            g_n: 0.12
+            gamma_ph: 0.05
+            gamma_phi: 0.02
+            t_max: 30.0
+            n_times: 121
+            geometries:
+            - line
+            - ring
+            - square
+            - torus
+            - random_4reg
+          profiles:
+            smoke:
+              convergence:
+                n_ph_sweep:
+                - 2
+                - 3
+                - 4
+                n_modes_closed_colocated:
+                - 1
+                - 2
+                - 3
+                n_modes_closed_separated:
+                - 1
+                - 2
+                - 3
+                - 4
+                n_modes_open:
+                - 1
+                - 2
+                time_grid_sweep:
+                - 31
+                - 61
+                max_dim_closed: 300
+                max_dim_open: 80
+                t_max: 12.0
+                short_t_max: 6.0
+              solver_validation:
+                t_max: 10.0
+                n_times: 21
+              statistics:
+                n_graph_seeds: 3
+                n_disorder_per_graph: 2
+                n_sites_sample: 2
+                n_bootstrap: 300
+                size_sweep:
+                - 4
+                - 5
+                t_max: 12.0
+                n_times: 25
+              thermodynamics:
+                t_max: 12.0
+                n_times: 41
+              spectral:
+                kappa_grid:
+                - 0.08
+                - 0.35
+                t_max: 12.0
+                n_times: 25
+            standard:
+              convergence:
+                n_ph_sweep:
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
+                n_modes_closed_colocated:
+                - 1
+                - 2
+                - 3
+                - 4
+                n_modes_closed_separated:
+                - 1
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
+                - 7
+                n_modes_open:
+                - 1
+                - 2
+                - 3
+                time_grid_sweep:
+                - 61
+                - 121
+                - 241
+                max_dim_closed: 1400
+                max_dim_open: 160
+              statistics:
+                n_graph_seeds: 10
+                n_disorder_per_graph: 5
+                n_sites_sample: 4
+                n_bootstrap: 2000
+                size_sweep:
+                - 4
+                - 5
+                - 6
+              spectral:
+                kappa_grid:
+                - 0.08
+                - 0.2
+                - 0.35
+                - 0.6
+            extended:
+              convergence:
+                n_ph_sweep:
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
+                n_modes_closed_colocated:
+                - 1
+                - 2
+                - 3
+                - 4
+                n_modes_closed_separated:
+                - 1
+                - 2
+                - 3
+                - 4
+                - 5
+                - 6
+                - 7
+                n_modes_open:
+                - 1
+                - 2
+                - 3
+                - 4
+                time_grid_sweep:
+                - 61
+                - 121
+                - 241
+                max_dim_closed: 1500
+                max_dim_open: 300
+              statistics:
+                n_graph_seeds: 20
+                n_disorder_per_graph: 10
+                n_sites_sample: 8
+                n_bootstrap: 5000
+                size_sweep:
+                - 4
+                - 5
+                - 6
+              spectral:
+                kappa_grid:
+                - 0.02
+                - 0.08
+                - 0.15
+                - 0.25
+                - 0.35
+                - 0.6
+                - 1.0
+    outs:
+    - path: artifacts/g05b
+      hash: md5
+      md5: 8326638b486f752b0afb44138abed732.dir
+      size: 440501
+      nfiles: 1
+    - path: reports/g05b_validation.json
+      hash: md5
+      md5: afd242b8b0b1915099df4937f780f446
+      size: 165149
