@@ -31,3 +31,8 @@ Record date, experiment ID, commit (or uncommitted snapshot), config, command, e
 - Convergence: Co-located ($d=0$) converges (`N_ph_max = 4->5`: `|dE_gs| = 7.06e-7`, `|dC_gs| = 5.46e-8`, `|dC_quench_max| = 0.00757`; `M = 3->4`: `|dE_gs| = 1.88e-11`). Separated (`torus`, $d=1$) ground state converges (`M = 4->5`: `|dE_gs| = 4.62e-6`, `|dS_en_gs| = 4.18e-5`), but separated `c_quench_max` fails convergence (`0.0736 -> 0.1873 -> 1.74e-16`).
 - Physics result (null beyond matched parameters/boundary): Co-located `colocated_rabi` collapses across all 5 geometries (`c_gs` spread `2.82e-5`, `c_quench_max` spread `0.154%`, `s_en_gs` spread `0.091%`). Separated $d=1,2$ yields `c_gs = 0.0`, `torus` vs `random_4reg` `s_en_gs` diff `0.131%` ($d=1$) and `0.015%` ($d=2$); `5.84%` overall $d=2$ spread comes from `square` boundary site `site 2`.
 - Metrics & artifacts: `reports/manybody.json` and `artifacts/manybody/manybody_results.json`. Status: passed (with unconverged separated long-time quench documented honestly).
+
+## Conda `ml` environment verification — 2026-12-18
+- Runtime: Conda env `ml` (`C:\Users\dpanc\miniconda3\envs\ml`), numpy 2.3.5, scipy 1.17.1, qutip 5.3.0, sympy 1.13.1, networkx 3.6.1, numba 0.63.1, pandas 2.3.3, matplotlib 3.10.8, seaborn 0.13.2, plotly 6.5.0, pytest 8.4.2.
+- Commands: `pip install -r requirements.txt`; `pip install -e . --no-build-isolation`; `python -m unittest discover -s tests -v`; `python -m genlc.run --params params.yaml --stage all`; `python -m genlc.run --params params.yaml --stage manybody`.
+- Outcome: 18/18 unit tests passed (`6.371s`); `all` and `manybody` stages exited `0`. Updated `README.md`.

@@ -4,15 +4,25 @@ GHQM is the working hypothesis: geometry-dependent collective electron-spin, nuc
 ## Start here
 Read AGENTS.md, memory/STATE.md and research/ROADMAP.md.
 
-### Setup (Python 3.11–3.12; CPU baseline)
+### Setup (Conda `ml` env or Python 3.11+ venv; CPU baseline)
+Using an existing conda environment (recommended for simulation & plotting):
+```powershell
+conda activate ml
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-build-isolation
+python -m unittest discover -s tests -v
+python -m genlc.run --params params.yaml --stage all
+```
+Or using a fresh `venv` with `pyproject.toml` extras (`quantum`, `plotting`, `dev`, or `sim`):
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[sim]"
 python -m unittest discover -s tests -v
 python -m genlc.run --params params.yaml --stage all
 ```
 Linux/macOS: activate with `source .venv/bin/activate`.
+Available stages for `--stage`: `geometry` (G01), `hybrid` (G02), `coupling` (G03), `manybody` (G04), or `all`.
 Use the direct runner to reproduce without DVC. Outputs are synthetic model results, not material measurements.
 
 ### DVC
@@ -45,4 +55,4 @@ Run `jupyter lab` from the repo root; select the environment as kernel. Notebook
 - Agent instructions are guidance, not access control. Execute with least privileges.
 
 ## Status
-G01/G02 synthetic starter implementations; later research gates are planned only. DVC remote and GitHub publication are not configured. See docs/agent-workflow.md and memory/STATE.md.
+G01–G04 synthetic gates passed (`geometry`, `hybrid`, `coupling`, `manybody`); G05+ research gates are planned only. DVC remote and GitHub publication are not configured. See [docs/agent-workflow.md](docs/agent-workflow.md), [memory/STATE.md](memory/STATE.md), and [memory/EXPERIMENTS.md](memory/EXPERIMENTS.md).
