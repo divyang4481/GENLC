@@ -1,0 +1,184 @@
+material_id: diamond_nv_minus
+display_name: "Negatively charged nitrogen-vacancy centre (NV-) in diamond"
+role: "experimental_reference_not_genlc_discovery"
+crystal:
+  host: "diamond (carbon, cubic)"
+  space_group: "Fd-3m (No. 227)"
+  defect_symmetry: "C3v"
+  lattice_constant_angstrom:
+    value: 3.567
+    uncertainty: 0.001
+    unit: "angstrom"
+    status: "literature_reference"
+    source: "Standard room-temperature diamond lattice constant (300 K)"
+    doi: "10.1016/j.physrep.2013.02.001"
+electron_spin:
+  manifold: "3A2 ground state"
+  S: 1
+  g_e:
+    value: 2.0028
+    uncertainty: 0.0003
+    unit: "dimensionless"
+    provenance: "calibration"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+  gamma_e_hz_per_t:
+    value: 2.80249514242e10
+    uncertainty: 4.2e6
+    unit: "Hz/T"
+    provenance: "calibration"
+    notes: "g_e * mu_B / h using CODATA electron free-spin reference (~28.025 GHz/T; NV g_e=2.0028 gives ~28.033 GHz/T)"
+    doi: "10.1016/j.physrep.2013.02.001"
+zero_field_splitting:
+  D_gs_hz:
+    value: 2.870e9
+    uncertainty: 1.0e6
+    unit: "Hz"
+    temperature_k: 297.0
+    provenance: "calibration"
+    conditions: "Room temperature (297-300 K), low-strain single/ensemble NV-"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+  E_strain_hz:
+    value: 0.0
+    uncertainty: 1.0e5
+    unit: "Hz"
+    provenance: "model_assumption_low_strain"
+    notes: "Set to 0 Hz for ideal C3v symmetry; typical natural samples exhibit 0.1-11 MHz transverse strain splitting."
+  dD_dT_hz_per_k:
+    value: -7.42e4
+    uncertainty: 7.0e2
+    unit: "Hz/K"
+    temperature_range_k: [280.0, 330.0]
+    provenance: "validation_held_out"
+    conditions: "Four NV- ensemble diamond samples (10 ppb to 15 ppm), 280-330 K"
+    doi: "10.1103/PhysRevLett.104.070801"
+    url: "https://doi.org/10.1103/PhysRevLett.104.070801"
+    applicability: "Linear approximation valid only over 280-330 K; nonlinear below 280 K and above 330 K."
+nuclear_isotopes:
+  N14:
+    symbol: "14N"
+    I: 1.0
+    gamma_hz_per_t:
+      value: 3.077e6
+      uncertainty: 1.0e3
+      unit: "Hz/T"
+      sign_convention: "H_nZ/h = -gamma_N * B . I"
+      provenance: "calibration"
+      doi: "10.1016/j.physrep.2013.02.001"
+    A_parallel_hz:
+      value: -2.14e6
+      uncertainty: 2.0e4
+      unit: "Hz"
+      provenance: "calibration"
+      conditions: "Room temperature (297 K), axial NV- symmetry"
+      doi: "10.1016/j.physrep.2013.02.001"
+      cross_check_doi: "10.1103/PhysRevB.79.075203"
+    A_perp_hz:
+      value: -2.70e6
+      uncertainty: 2.0e4
+      unit: "Hz"
+      provenance: "calibration"
+      conditions: "Room temperature (297 K), axial NV- symmetry"
+      doi: "10.1016/j.physrep.2013.02.001"
+      cross_check_doi: "10.1103/PhysRevB.79.075203"
+    P_quadrupole_hz:
+      value: -5.01e6
+      uncertainty: 7.0e4
+      unit: "Hz"
+      provenance: "calibration"
+      conditions: "Room temperature compiled value (-4.945 MHz in Felton 2009 to -5.01 MHz in Doherty 2013)"
+      doi: "10.1016/j.physrep.2013.02.001"
+      cross_check_doi: "10.1103/PhysRevB.79.075203"
+  N15:
+    symbol: "15N"
+    I: 0.5
+    gamma_hz_per_t:
+      value: -4.316e6
+      uncertainty: 1.0e3
+      unit: "Hz/T"
+      sign_convention: "H_nZ/h = -gamma_N * B . I (negative gamma flips Zeeman sign vs 14N)"
+      provenance: "calibration"
+      doi: "10.1016/j.physrep.2013.02.001"
+    A_parallel_hz:
+      value: 3.03e6
+      uncertainty: 3.0e4
+      unit: "Hz"
+      provenance: "calibration"
+      doi: "10.1016/j.physrep.2013.02.001"
+      cross_check_doi: "10.1103/PhysRevB.79.075203"
+    A_perp_hz:
+      value: 3.65e6
+      uncertainty: 3.0e4
+      unit: "Hz"
+      provenance: "calibration"
+      doi: "10.1016/j.physrep.2013.02.001"
+      cross_check_doi: "10.1103/PhysRevB.79.075203"
+    P_quadrupole_hz:
+      value: 0.0
+      uncertainty: 0.0
+      unit: "Hz"
+      notes: "Exact zero for spin-1/2 nucleus (no electric quadrupole moment)."
+  C13_first_shell:
+    symbol: "13C"
+    I: 0.5
+    gamma_hz_per_t:
+      value: 10.708e6
+      uncertainty: 2.0e3
+      unit: "Hz/T"
+      sign_convention: "H_nZ/h = -gamma_N * B . I"
+      provenance: "calibration"
+      doi: "10.1088/1367-2630/13/2/025021"
+    A_parallel_hz:
+      value: 130.0e6
+      uncertainty: 2.0e6
+      unit: "Hz"
+      provenance: "validation_held_out"
+      notes: "Order-of-magnitude axial effective first-shell 13C splitting (~130 MHz); full tensor is non-axial along C-N/C-V bond."
+      doi: "10.1088/1367-2630/13/2/025021"
+    A_perp_hz:
+      value: 123.0e6
+      uncertainty: 5.0e6
+      unit: "Hz"
+      provenance: "illustrative_first_shell_proxy"
+      notes: "Simplified axial approximation for qualitative 13C bath comparison; not a full bond-frame tensor."
+      doi: "10.1088/1367-2630/13/2/025021"
+    P_quadrupole_hz:
+      value: 0.0
+      uncertainty: 0.0
+      unit: "Hz"
+magnetic_field_default:
+  B_vec_tesla: [0.0, 0.0, 0.05]
+  unit: "T"
+  notes: "50 mT axial bias field aligned along NV symmetry axis (z)."
+temperature_default:
+  value: 297.0
+  unit: "K"
+phonon_spin_lattice:
+  orbach_activation_ev:
+    value: 0.073
+    uncertainty: 0.004
+    unit: "eV"
+    provenance: "literature_measured"
+    conditions: "Local vibrational mode mediating two-phonon Orbach T1 relaxation (100-300 K)"
+    doi: "10.1103/PhysRevLett.108.197601"
+    url: "https://doi.org/10.1103/PhysRevLett.108.197601"
+  phenomenological_fit_params:
+    status: "phenomenological_illustrative_not_universal"
+    notes: "Sample-dependent coefficients producing T1 ~ 5-6 ms at 300 K for low-impurity CVD diamond; must be refit per sample."
+    A1_cross_relax_hz: 10.0
+    A2_orbach_hz: 2.0e3
+    A3_raman_hz_per_k5: 2.2e-11
+coherence_defaults_s:
+  natural_diamond_t2_star_s: 1.5e-6
+  isotopically_pure_t2_star_s: 1.0e-4
+  isotopically_pure_t2_hahn_s: 1.8e-3
+  room_temp_t1_s: 6.0e-3
+  provenance: "representative_literature_benchmarks"
+  doi: "10.1038/nmat2420"
+applicability_limits:
+  - "Ground-state 3A2 manifold only; excited 3E state and singlet shelving are not modeled."
+  - "Axial C3v symmetry assumes E=0 unless strain is explicitly supplied."
+  - "13C first-shell axial proxy omits full bond-axis tilt and distant dipolar spin bath."
+  - "Linear dD/dT valid only for 280-330 K."
+  - "Jarmola A1, A2, A3 coefficients are phenomenological sample-dependent parameters, not universal constants."
