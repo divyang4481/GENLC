@@ -1,0 +1,16 @@
+flowchart TD
+    A["Physical Material Geometry (ASE / Crystal)"] --> B["Quantum ESPRESSO DFT (pw.x / dos.x)"]
+    B --> C["Electronic States, Bands & DOS"]
+    B --> D["Hellmann-Feynman Atomic Forces"]
+    D --> E["Phonopy Force Constants Phi_ij"]
+    E --> F["Dynamical Matrix D(q) & Phonon Modes"]
+    C --> G["Effective Spin Hamiltonian (S=1, I_N, 13C)"]
+    F --> H["Local Vibrational Modes & LDOS"]
+    G --> I["Physical Coupling Model (H_en, H_ep, H_np)"]
+    H --> I
+    I --> J["GENLC Open-System Solver (Matrix-Free / MCWF)"]
+    J --> K["Coherence, Relaxation & Sensing Response"]
+    K --> L{"Independent Validation (1-sigma)"}
+    L -->|"PASS"| M["Material Inverse Design (G08)"]
+    L -->|"FAIL / UNRESOLVED / DATA_UNAVAILABLE"| N["Model & Numerical Refinement"]
+    N --> B

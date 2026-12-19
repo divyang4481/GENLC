@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" role="img" aria-labelledby="t4 d4">
+  <title id="t4">Hybrid Quantum Hamiltonian Coupling Graph</title>
+  <desc id="d4">Conceptual triangle of coupled electronic spin, nuclear spin, and lattice phonon subsystems showing H_en, H_ep, and H_np terms.</desc>
+  <rect width="880" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Coupled Hybrid Quantum Hamiltonian (Conceptual)</text>
+  <text x="440" y="54" text-anchor="middle" font-family="monospace" font-size="12.5" fill="#334155">H = H_e + H_n + H_p + H_en + H_ep + H_np</text>
+  <!-- Coupling edges -->
+  <line x1="250" y1="226" x2="630" y2="226" stroke="#0f766e" stroke-width="3"/>
+  <line x1="250" y1="226" x2="440" y2="112" stroke="#1d4ed8" stroke-width="3"/>
+  <line x1="630" y1="226" x2="440" y2="112" stroke="#b45309" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <!-- Nodes -->
+  <circle cx="440" cy="112" r="46" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="440" y="108" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Phonons</text>
+  <text x="440" y="126" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#334155">H_p (b, b†)</text>
+
+  <circle cx="230" cy="236" r="48" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+  <text x="230" y="232" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="700" fill="#115e59">Electron Spin</text>
+  <text x="230" y="250" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#334155">H_e (S=1 NV-)</text>
+
+  <circle cx="650" cy="236" r="48" fill="#fffbeb" stroke="#b45309" stroke-width="2.2"/>
+  <text x="650" y="232" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="700" fill="#92400e">Nuclear Spin</text>
+  <text x="650" y="250" text-anchor="middle" font-family="monospace" font-size="11.5" fill="#334155">H_n (14N, 13C)</text>
+
+  <!-- Edge labels -->
+  <rect x="355" y="242" width="170" height="44" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="440" y="261" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">H_en = S^T A I</text>
+  <text x="440" y="277" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="10" fill="#475569">Implemented (3x3 tensor)</text>
+
+  <rect x="175" y="128" width="172" height="44" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.2"/>
+  <text x="261" y="147" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#1d4ed8">H_ep (dD/dQ)</text>
+  <text x="261" y="163" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="10" fill="#475569">Synthetic / Phenom. T1</text>
+
+  <rect x="532" y="128" width="172" height="44" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.2"/>
+  <text x="618" y="147" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#b45309">H_np (dA/dQ, dP/dQ)</text>
+  <text x="618" y="163" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="10" fill="#475569">Proposed (ab initio pending)</text>
+
+  <text x="440" y="325" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#64748b">Figure 4 (Conceptual): Solid lines denote implemented physical or effective terms; dashed line denotes pending ab initio coupling.</text>
+</svg>

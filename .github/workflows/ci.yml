@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  smoke:
+  lightweight-ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,12 +17,16 @@ jobs:
       - run: python -m pip install -e ".[sim]"
       - name: Check agent synchronization
         run: python scripts/sync_agent_skills.py --check
-      - name: Run unit tests
+      - name: Validate documentation, links, SVGs, Mermaid & BibTeX
+        run: python scripts/validate_documentation.py
+      - name: Run lightweight unit tests (no external pw.x/UPF required)
         run: python -m unittest discover -s tests -v
-      - name: DVC pipeline
+      - name: Verify DVC syntax & non-DFT stages
         run: |
           if [ ! -d .dvc ]; then dvc init; fi
-          dvc repro --force
           dvc metrics show
-      - name: Execute notebooks
+          python -m genlc.run --params params.yaml --stage geometry
+          python -m genlc.run --params params.yaml --stage hybrid
+          python -m genlc.run --params params.yaml --stage g06a
+      - name: Execute notebooks cleanly (report-backed, no DFT binary required)
         run: jupyter nbconvert --to notebook --execute notebooks/*.ipynb --output-dir /tmp/genlc-notebooks

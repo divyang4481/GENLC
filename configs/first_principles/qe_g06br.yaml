@@ -1,0 +1,93 @@
+# Quantum ESPRESSO + Phonopy convergence settings for G06B-R (bulk diamond)
+runner:
+  executable: "pw.x"
+  dos_executable: "dos.x"
+  use_wsl_on_windows: true
+  wsl_distro: "Ubuntu"
+  n_threads: 4
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_file: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06br/qe_work"
+
+convergence:
+  energy_tol_mev_per_atom: 1.0
+  pressure_tol_gpa: 0.5
+  ecutwfc_sweep_ry: [40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0]
+  ecutrho_multipliers: [6.0, 8.0, 10.0, 12.0]
+  ecutrho_ref_ecutwfc_ry: 100.0
+  k_mesh_sweep: [[4, 4, 4], [6, 6, 6], [8, 8, 8], [10, 10, 10], [12, 12, 12], [14, 14, 14]]
+  k_sweep_ref_ecutwfc_ry: 90.0
+  conv_thr: 1.0e-10
+  # Joint refinement pairs tested in sequence if individual sweeps select (ecut_sel, k_sel)
+  default_ecut_selected_ry: 100.0
+  default_ecutrho_mult: 8.0
+  default_k_selected: [10, 10, 10]
+
+eos:
+  lattice_scales: [0.97, 0.985, 0.995, 1.0, 1.005, 1.015, 1.03]
+
+bands:
+  n_points_per_segment: 20
+  n_bands: 8
+  path_labels: ["Gamma", "X", "W", "K", "Gamma", "L"]
+  path_coords:
+    - [0.0, 0.0, 0.0]
+    - [0.5, 0.0, 0.5]
+    - [0.5, 0.25, 0.75]
+    - [0.375, 0.375, 0.75]
+    - [0.0, 0.0, 0.0]
+    - [0.5, 0.5, 0.5]
+
+dos:
+  k_mesh_nscf: [16, 16, 16]
+  degauss_ry: 0.01
+  delta_e_ev: 0.05
+
+phonons:
+  displacement_sweep_angstrom: [0.005, 0.01, 0.02]
+  supercell_16:
+    dim: [2, 2, 2]
+    k_mesh_supercell: [3, 3, 3]
+    ecutwfc_ry: 70.0
+  supercell_16_refined:
+    dim: [2, 2, 2]
+    k_mesh_supercell: [4, 4, 4]
+    ecutwfc_ry: 90.0
+  supercell_54:
+    dim: [3, 3, 3]
+    k_mesh_supercell: [2, 2, 2]
+    ecutwfc_ry: 60.0
+    timeout_s: 360
+  dos_mesh: [20, 20, 20]
+  band_n_points: 41
+  stability_min_freq_thz: -0.15
+  asr_acoustic_tol_thz: 0.5
+
+profiles:
+  smoke:
+    ecutwfc_sweep_ry: [40.0, 50.0, 60.0]
+    ecutrho_multipliers: [6.0, 8.0]
+    k_mesh_sweep: [[4, 4, 4], [6, 6, 6]]
+    lattice_scales: [0.985, 1.0, 1.015]
+    n_points_per_segment: 8
+    dos_k_mesh: [6, 6, 6]
+    run_54_atom: false
+    displacement_sweep_angstrom: [0.01]
+  standard:
+    ecutwfc_sweep_ry: [40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0]
+    ecutrho_multipliers: [6.0, 8.0, 10.0, 12.0]
+    k_mesh_sweep: [[4, 4, 4], [6, 6, 6], [8, 8, 8], [10, 10, 10], [12, 12, 12], [14, 14, 14]]
+    lattice_scales: [0.97, 0.985, 0.995, 1.0, 1.005, 1.015, 1.03]
+    n_points_per_segment: 20
+    dos_k_mesh: [16, 16, 16]
+    run_54_atom: true
+    displacement_sweep_angstrom: [0.005, 0.01, 0.02]
+  extended:
+    ecutwfc_sweep_ry: [40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0]
+    ecutrho_multipliers: [6.0, 8.0, 10.0, 12.0]
+    k_mesh_sweep: [[4, 4, 4], [6, 6, 6], [8, 8, 8], [10, 10, 10], [12, 12, 12], [14, 14, 14], [16, 16, 16]]
+    lattice_scales: [0.96, 0.975, 0.985, 0.995, 1.0, 1.005, 1.015, 1.025, 1.04]
+    n_points_per_segment: 24
+    dos_k_mesh: [20, 20, 20]
+    run_54_atom: true
+    displacement_sweep_angstrom: [0.005, 0.01, 0.02]

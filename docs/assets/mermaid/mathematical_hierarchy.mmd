@@ -1,0 +1,12 @@
+flowchart LR
+    A["Atomic Geometry & Masses"] --> B["Force-Constant Tensor Phi_ij"]
+    B --> C["Dynamical Matrix D(q)"]
+    C --> D["Normal Modes & omega_qv"]
+    A --> E["Kohn-Sham DFT Orbitals"]
+    E --> F["Electronic & Defect States"]
+    D --> G["Hybrid Hamiltonian H"]
+    F --> G
+    H["Nuclear Spin & Hyperfine A_NV"] --> G
+    G --> I["GKSL Master Equation rho(t)"]
+    I --> J["Reduced States Tr_p(rho)"]
+    J --> K["Physical Observables (ODMR, C, eta)"]

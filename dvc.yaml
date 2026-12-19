@@ -125,3 +125,38 @@ stages:
     metrics:
       - reports/g06b_material.json:
           cache: false
+  g06br:
+    cmd: python -m genlc.run --stage g06br --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials/bulk_diamond.yaml
+      - configs/first_principles/qe_g06br.yaml
+    params:
+      - g06br
+    outs:
+      - artifacts/g06br
+    metrics:
+      - reports/g06br_convergence.json:
+          cache: false
+  g05dr:
+    cmd: python -m genlc.run --stage g05dr --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g05dr
+    outs:
+      - artifacts/g05dr
+    metrics:
+      - reports/g05dr_joint_convergence.json:
+          cache: false
+  g06c:
+    cmd: python -m genlc.run --stage g06c --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g06c
+    outs:
+      - artifacts/g06c
+    metrics:
+      - reports/g06c_defect_material.json:
+          cache: false

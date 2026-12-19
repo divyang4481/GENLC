@@ -1,0 +1,26 @@
+# GENLC Scientific Evidence Matrix
+
+Status taxonomy:
+- **ESTABLISHED_PHYSICS** — well-verified textbook/peer-reviewed physics independent of GENLC.
+- **IMPLEMENTED_VERIFIED** — coded in `src/genlc/`, covered by unit tests and reproducible reports.
+- **NULL_RESULT** — tested with matched controls; hypothesis not supported beyond baseline parameters.
+- **UNRESOLVED** — numerical convergence or computational bounds not yet closed.
+- **DATA_UNAVAILABLE / NOT_RUN** — missing external datasets, executables, or future milestones.
+
+![Research Evidence Overview](../docs/assets/svg/research_evidence.svg)
+
+| Scientific Claim | Mathematical Model | Supporting Code | Experiment / Report | External Reference | Key Assumptions | Status | Limitations | Required Next Validation |
+|---|---|---|---|---|---|---|---|---|
+| Spin–lattice interactions are electromagnetic (neV–meV), not nuclear-binding (MeV) | Dimensional scale analysis | — | `docs/theory/00_physical_foundations.md` | Doherty 2013 | Nonradioactive ground-state nuclei | ESTABLISHED_PHYSICS | None within scope | N/A |
+| Lattice topology alone improves coherence beyond matched spectral variance | Single-exc. $(2+N)$ + many-body Krylov-Fock | `coupling.py`, `g05b.py`, `g05c.py` | `reports/g05b_validation.json`, `reports/g05c_closure.json` | — | Dimensionless $\hbar=1$, matched $\sigma_{\text{bath}}$ | **NULL_RESULT** (TOST ±5% equiv.) | Synthetic model, no real defect coupling | Test real defect/isotope spectral engineering (G06C–G07) |
+| Matrix-free Lindblad & MCWF match QuTiP `mesolve` | GKSL master eq. & quantum jumps | `matrix_free_solver.py`, `quantum_trajectories.py` | `reports/g05d_convergence.json` | Lindblad 1976; DCM 1992 | Sparse CSR $H, L_k$, $d\le 80$ check | IMPLEMENTED_VERIFIED (`1.14e-9`) | GPU slower than CPU BLAS for $d\le 80$ | Larger-scale benchmark if GPU needed |
+| Open-system Krylov model jointly converged in $(M, N_{\text{ph}})$ | 2D `(M, N_ph)` sweep, tol `0.01` | `g05dr.py` | `reports/g05dr_joint_convergence.json` | — | Local uniform bath, $T=0$ | **UNRESOLVED** (see G05D-R report) | G05D `M=5` $N_{\text{ph}}=2\to 3$ diff `0.02945 > 0.01` | Higher `(M, N_ph)` with larger RAM or TT/MPS |
+| Secular GKSL satisfies Gibbs detailed balance; local Lindblad does not | Eigenbasis vs local jump ops | `thermodynamics.py`, `g05d.py`, `g05dr.py` | `reports/g05d_convergence.json` | Breuer & Petruccione 2002 | Weak coupling, secular approx. | IMPLEMENTED_VERIFIED (`5.01e-16`) | Secular $O(d^3)$ eigendecomp | Non-secular Redfield / HEOM comparison |
+| Non-axial 3×3 $^{13}\text{C}$ tensor reproduces axial NV ODMR splitting | $A_{\text{NV}} = R A_{\text{PAS}} R^T$ | `hyperfine_tensor.py`, `g06ar.py` | `reports/g06ar_validation.json` | Felton 2009; Smeltzer 2011 | Ground-state $^3A_2$, literature PAS input | IMPLEMENTED_VERIFIED (`131.35±1.25` vs `129±3 MHz`, $z=0.78$) | Off-axis digitized ODMR table unavailable | Curate raw off-axis ODMR dataset (G07) |
+| $^{14}\text{N}$ quadrupole shifts first GSLAC avoided crossing | Full $S=1, I=1$ diag. | `nv_center.py`, `g06ar.py` | `reports/g06ar_validation.json` | Doherty 2013 | Ideal $E=0$ | IMPLEMENTED_VERIFIED (`-0.16` vs `-0.17±0.03 mT`, $z=0.33$) | Low-strain single NV | Compare strained ensembles |
+| Protocol-separated shot-noise magnetometry matches order of magnitude | Barry 2020 formulas | `g06ar.py` | `reports/g06ar_validation.json` | Barry 2020; Balasubramanian 2009 | Supplied $T_2^*, T_2, C, N_{\text{ph}}$ | IMPLEMENTED_VERIFIED (AC `7.31` vs `4.0±1.0 nT/√Hz`) | $T_2, T_2^*$ are inputs, NOT predicted | Predict $T_2$ from ab initio spin bath |
+| Bulk diamond DFT EOS & optical phonon match experiment (G06B) | QE v7.6 PBE + Phonopy 2.21.2 | `first_principles/`, `g06b.py` | `reports/g06b_material.json` | Occelli 2003; Solin 1970 | PBE GGA, 16-atom supercell | IMPLEMENTED_VERIFIED ($a_0$ +0.17%, $B_0$ -1.87%, $\omega_\Gamma$ -3.16%) | G06B `G06B_1` energy tol unresolved | Closed/bounded in **G06B-R** |
+| Bulk diamond strict `1 meV/at` joint DFT convergence | Extended `ecutwfc`, `ecutrho`, `k`, joint grid, `dos.x`, 54-atom phonons | `g06br.py`, `scripts/assemble_g06br_report.py` | `reports/g06br_convergence.json` | Monkhorst 1976; Birch 1947 | PBE PAW, WSL2 4 cores / 7.8 GiB | **IMPLEMENTED_VERIFIED (`5/5 PASS`)** (`90 Ry, 12×12×12`; `a0=3.5730 Å`, `B0=434.0 GPa`, `54-atom 1291.46 cm⁻¹`) | Harmonic T=0, PBE gap `4.137 eV` | Anharmonicity / GW gap in future |
+| Abstract graph Laplacian reproduces real crystal dynamical matrix | $L$ vs $D(\mathbf{0})$ | `material_graph.py` | `reports/g06b_material.json` | Togo 2015 | 16-atom supercell | **NULL_RESULT / FALSIFIED** | 1 DOF/site vs 3 DOF/site, long-range ratio `0.404` | Always use tensorial $D(\mathbf{q})$ |
+| Ab initio NV⁻ defect electronic structure, hyperfine & spin–phonon $T_1(T)$ | Spin-polarized supercell DFT | `first_principles/nv_defect.py`, `g06c.py` | `reports/g06c_defect_material.json` | Gali 2008; Jarmola 2012; Norambuena 2018 | PBE, `gipaw.x` absent | **PARTIAL / DATA_UNAVAILABLE** (see G06C) | No `gipaw.x`, charged FNV correction, or excited $^3E$ | Install GIPAW / HSE06 / HPC for G07 |
+| New material discovery / energy generation | Inverse design | — | — | — | — | **NOT_RUN** (G08) | Requires validated G06C–G07 first | Complete G06C & G07 first |

@@ -1,0 +1,31 @@
+# G05D-R — Joint Quantum-System Convergence Closure & Tolerance Audit
+
+- **Status**: **COMPLETED — Joint `(M, N_ph)` honestly `UNRESOLVED`** (preserves `reports/g05d_convergence.json` and `reports/g06ar_validation.json` untouched).
+- **Hypothesis / null**:
+  - H1: Separating fixed-cutoff mode convergence, fixed-mode phonon-cutoff convergence, joint 2D `(M, N_ph_max)` convergence, solver accuracy (time-grid / ODE tol / MCWF step bias), and bath-model validity resolves whether G05D's `M=5, N_ph=3` pass represents true joint convergence or only marginal convergence at an under-converged Fock cutoff.
+  - H0 (null): At fixed `M` (e.g. `M=4, 5`), increasing `N_ph_max` beyond `2` or `3` shifts `quench_p_e_mean` by more than `0.01`, falsifying joint convergence at `(M=5, N_ph=3)` and requiring honest `UNRESOLVED` / `RESOURCE_LIMIT` classification.
+- **Known prior evidence (G05D, untouched)**:
+  - At `M=5`: `N_ph=2` gave `quench_p_e_mean = 0.254674`, `N_ph=3` gave `0.284123` (`|Δ| = 0.029449 > 0.01`).
+  - Therefore G05D's `G05D_3` gate passed *only* fixed-cutoff mode convergence (`M=4 -> 5` at `N_ph=3`: `0.00995 <= 0.01`), NOT joint `(M, N_ph)` convergence!
+- **Physical assumptions and units**:
+  - Dimensionless open spin–boson model (`hbar = 1`, `k_B = 1`, `omega_ref = 1`), `square` 16-site matched setup (`kappa_ref = 0.35`, `g_e = 0.40`, `g_n = 0.12`, `gamma_ph = 0.05`, `gamma_phi = 0.02`).
+  - Hilbert dimension `d = 4 * C(M + N_ph, N_ph)` and Liouville dimension `d_L = d^2` estimated and guarded **before** allocation.
+- **Preregistered criteria (tolerances unchanged from G05C/G05D)**:
+  - Population and concurrence consecutive convergence tolerance: `0.01`.
+  - Deterministic solver cross-check vs reference: `< 1e-6` (`trace_err < 1e-8`).
+  - MCWF entanglement rule: ALWAYS reconstruct ensemble reduced density matrix `rho_en(t)` by tracing out phonons over the averaged trajectory density matrices BEFORE computing Wootters concurrence. Report the pure-state-averaged concurrence *only* as a negative-control bias diagnostic!
+  - Separate convergence gates for fixed-cutoff, fixed-mode, joint 2D, solver/MCWF accuracy, bath-model validity, and G06A-R tolerance audit.
+- **Exact command**:
+  - `python -m genlc.run --params params.yaml --stage g05dr`
+- **Outputs and provenance**:
+  - `reports/g05dr_joint_convergence.json`
+  - `artifacts/g05dr/g05dr_results.json`
+  - `notebooks/15_quantum_joint_convergence.ipynb`
+- **Verified Outcomes (`reports/g05dr_joint_convergence.json`, `363.0 s`, peak traced `159.6 MB`)**:
+  - Prior G05D reclassification: `M=5` `N_ph=2→3` shifts `p_e` from `0.25467` to `0.28412` (`Δ=0.02945 > 0.01`) and `quench_c_max` by `0.14887 > 0.01` → **NOT** jointly converged.
+  - `G05DR_1` (fixed `N_ph=3`, `M=1..5`): **PASS** (`p_e` last diff `0.00995`, `bell_c` `0.00071`).
+  - `G05DR_2` (fixed-mode phonon convergence): **UNRESOLVED** at `M=5` (`M=1..4` converge, `M=3` `N_ph=4→5` diff `0.000335`, `M=4` `N_ph=3→4` diff `0.00329`, `M=5` lacks `N_ph=4`).
+  - `G05DR_3` (joint 2D convergence): **UNRESOLVED** (`N_ph=4`, `M=3→4` shifts `p_e` by `0.01599 > 0.01`).
+  - `G05DR_4` (solver & MCWF accuracy): **FAIL** on strict `1e-3` time-grid check (`61→121` `Δp_e = 0.00199`); ODE `rtol=1e-9` diff `7.94e-10`; 4-seed×400-traj MCWF grand err `0.0046`. Biased pure-state concurrence avg gives **`0.1274`** vs unbiased `C(⟨ρ_en⟩) = 0.0428` (exact **`0.0419`**, **`3.04×`** bias!).
+  - `G05DR_5` (bath temperature audit `T=0.3,1.0,2.5`): **PASS** — secular `‖L(ρ_G)‖_F ~ 4–5e-16`, local dissipators `~6–7e-3` with spurious thermal entanglement (`c_max ≈ 0.20` at `T=2.5`).
+  - `G05DR_6` (G06A-R tolerance audit): **PASS_AUDIT_MISMATCH_DOCUMENTED** — `G06AR.md` (`1e-10`/`1e-8 Hz`) lies at/below IEEE-754 float64 floor (`5.88e-8 Hz` for `‖A_PAS‖_F = 2.65e8 Hz`); code used `1e-6 Hz`. Recommended scale-aware `rtol = 1e-14`.

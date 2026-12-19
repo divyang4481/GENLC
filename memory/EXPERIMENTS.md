@@ -115,3 +115,39 @@ Record date, experiment ID, commit (or uncommitted snapshot), config, command, e
 - Tests & notebooks: `55/55` unit tests PASS (`356.2 s`); `sync_agent_skills.py --check` PASS; notebooks 09–13 executed cleanly.
 - Outputs: `reports/g06b_material.json`, `configs/materials/bulk_diamond.yaml`, `configs/first_principles/{qe,phonopy}.yaml`, `notebooks/11..13_*.ipynb`.
 
+
+## G06B-R bulk diamond numerical convergence closure — 2026-12-19
+- Branch & base commit: `g06br-g05dr-g06c-theory` (off `main` `d0f38cf`, containing PR #4 / `5d3dab2`).
+- Runtime: WSL2 Ubuntu 24.04 Quantum ESPRESSO v7.6 (`pw.x`, `dos.x`), Phonopy `2.21.2`, ASE `3.22.1`, PSlibrary PAW `C.pbe-n-kjpaw_psl.1.0.0.UPF` (`sha256: 8a25fbf6...`).
+- Note on initial run: All 35 QE outputs + 5 Phonopy calculations (including `ph54`) completed on disk (`22m41s`); `g06br.py` hit `NoneType.__format__` because QE suppresses stdout band printing for `n_kpoints >= 100` without `verbosity='high'`. Fixed `qe_runner.py` (`verbosity='high'` for `bands`) and `g06br.py`, re-ran only 9s `dia_prod_bands_high.out`, and assembled via `scripts/assemble_g06br_report.py`. Preserves `reports/g06b_material.json` untouched.
+- Outcome: **5/5 PASS**:
+  - `G06BR_1` **PASS**: `ecutwfc 40→120 Ry` selected `90 Ry` (last diff `0.116 meV/at`, 2 consec. `<= 1.0`); `ecutrho 6×→12×` last diff `0.007 meV/at`.
+  - `G06BR_2` **PASS**: `k 4×4×4→14×14×14` selected `12×12×12` (last diff `0.004 meV/at`, pressure locked at `2.182 GPa`).
+  - `G06BR_3` **PASS**: joint ladder last diffs `[0.1127, 0.1167] meV/at` (`production=(90 Ry, 720 Ry, 12×12×12)`).
+  - `G06BR_4` **PASS**: `a0 = 3.57300 ± 0.00001 Å` (`+0.17%`), `B0 = 433.99 ± 0.04 GPa` (`-1.81%`), `B' = 3.709 ± 0.005`, `RMSE = 6.61e-6 eV`, PBE indirect KS gap `4.137 eV` (exp QP `5.47 eV`), `dos.x` `PASS (780 pts, EF=13.256 eV)`.
+  - `G06BR_5` **PASS**: **54-atom `3×3×3` supercell** (`162 DOFs`, `60 Ry`, `2×2×2`) `Γ` optical `1291.46 cm⁻¹` (`-3.08%` vs `1332.5 cm⁻¹`), raw ASR `4.09e-14 eV/Å²`, sym ASR `4.18e-14 eV/Å²`, dynamically stable; disp. linearity `44.385/44.373/44.394 eV/Å²`. Note `ph16_d005`/`ph16_refined` showed `asr_raw = 7.27e-5 eV/Å²` (`0.0385 THz`) corrected to `~2e-14 eV/Å²` by Phonopy symmetrization.
+- Outputs: `reports/g06br_convergence.json`, `artifacts/g06br/g06br_results.json`, `research/experiments/G06BR.md`, `notebooks/14_bulk_convergence.ipynb`.
+
+## G05D-R joint quantum convergence & tolerance audit — 2026-12-19
+- Branch & base commit: `g06br-g05dr-g06c-theory` (off `main` `d0f38cf`).
+- Runtime: Conda `ml` Python 3.11.14, numpy 2.3.5, scipy 1.17.1, qutip 5.3.0, CPU (`363.0 s`, peak traced `159.6 MB`). First attempt (`9m43s`) failed JSON `allow_nan=False` on `est_dense_liouvillian_mb = inf`; fixed to finite MB and re-ran cleanly. Preserves `reports/g05d_convergence.json` and `reports/g06ar_validation.json` untouched.
+- Reclassification: prior G05D `M=5` (`N_ph=2→3` diff `0.02945 > 0.01`, `quench_c_max` diff `0.14887 > 0.01`) was fixed-cutoff only, NOT jointly converged.
+- Gates: `G05DR_1` **PASS** (fixed `N_ph=3`, `M=1..5`: `0.00995`); `G05DR_2` **UNRESOLVED** (`M=5` lacks `N_ph=4`; `M=3` `N_ph=4→5` = `0.000335`, `M=4` `N_ph=3→4` = `0.00329`); `G05DR_3` **UNRESOLVED** (`N_ph=4` `M=3→4`: `0.01599 > 0.01`); `G05DR_4` **FAIL** (strict `1e-3` time-grid check: `61→121` = `0.00199`; ODE `rtol=1e-9` diff `7.94e-10`; 4-seed×400-traj MCWF grand err `0.0046`; biased pure-state avg concurrence **`0.1274`** vs unbiased `C(⟨ρ_en⟩)=0.0428` vs exact **`0.0419`**, **`3.04×`** bias); `G05DR_5` **PASS** (secular Gibbs `‖L(ρ_G)‖_F ~ 4–5e-16` vs local `~6–7e-3` across `T ∈ {0.3, 1.0, 2.5}`); `G05DR_6` **PASS_AUDIT_MISMATCH_DOCUMENTED** (`G06AR.md` `1e-10/1e-8 Hz` vs code `1e-6 Hz` vs IEEE-754 float64 floor `5.88e-8 Hz`, proposed `rtol=1e-14`).
+- Outputs: `reports/g05dr_joint_convergence.json`, `research/experiments/G05DR.md`, `notebooks/15_quantum_joint_convergence.ipynb`.
+
+## G06C NV⁻ defect supercell & readiness execution — 2026-12-19
+- Branch & base commit: `g06br-g05dr-g06c-theory` (off `main` `d0f38cf`).
+- Runtime: Conda `ml` driving WSL2 QE v7.6 (`43.1 s`).
+- Outcome: **SCOPED_NOT_RUN**:
+  - `G06C_1` **PASS**: 64-atom pristine & 63-atom NV⁻ (`62 C + 1 N`) verified at G06B-R `a0 = 3.5730 Å`, exact $C_{3v}$ angle `109.471°`, NN `1.5472 Å`.
+  - Live **64-atom pristine Gamma SCF** executed (`E = -1179.3177 Ry = -250.7099 eV/at`, `EF = 14.2114 eV`, `max F = 0.0021 eV/Å`).
+  - `G06C_2` **NOT_RUN**: missing `data/pseudopotentials/N.pbe-n-kjpaw_psl.1.0.0.UPF` (validated `nv_63_minus_scf.in` template generated).
+  - `G06C_3` **RESOURCE_LIMIT**: 63-atom NV⁻ full/partial Hessian deferred on 4-core/7.8 GiB WSL2.
+  - `G06C_4` **NOT_RUN**: `gipaw.x` absent from `/opt/qe_env/bin/`.
+  - `G06C_5` **PASS**: local spectral interface schema populated.
+  - `G06C_6` **NOT_RUN**: no ab initio `T1/T2` claimed.
+- Outputs: `reports/g06c_defect_material.json`, `research/experiments/G06C.md`, `notebooks/16_nv_defect_structure.ipynb`, `notebooks/17_local_vibrational_modes.ipynb`.
+
+## DOC-01 physics/math documentation & visual assets — 2026-12-19
+- Deliverables: rewritten `README.md` (17 sections), `CITATION.cff`, `docs/{index,architecture}.md`, `docs/theory/00..06_*.md`, updated `research/HYPOTHESIS.md`, created `research/{THEORETICAL_FRAMEWORK,EVIDENCE_MATRIX}.md`, `research/literature/{REFERENCES.md,REFERENCES.bib,LITERATURE_REVIEW.md}` (33 verified DOIs), 12 editable SVGs (`docs/assets/svg/`), 4 report-backed SVG plots (`docs/assets/plots/`), 2 Mermaid sources (`docs/assets/mermaid/`), `scripts/{generate_research_figures,validate_documentation}.py`.
+- Validation: `python scripts/validate_documentation.py` **PASS** (`35` MD files, `16` SVGs, `2` Mermaid files, `33` BibTeX entries).

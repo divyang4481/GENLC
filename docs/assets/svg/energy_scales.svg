@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Condensed-Matter vs Nuclear Energy Scales</title>
+  <desc id="d2">Logarithmic comparison of energy scales showing GENLC spin-phonon interactions (neV to eV) are 7 to 15 orders of magnitude below nuclear binding energy (MeV).</desc>
+  <rect width="960" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Physical Energy Scales (Logarithmic, eV)</text>
+  <text x="480" y="54" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12" fill="#475569">GENLC operates strictly in the electromagnetic neV–eV regime (far below MeV nuclear binding energies)</text>
+  <!-- Axis: log10(E/eV) from -9 to +7 -> x = 90 + (logE + 9) * 48.75 -->
+  <line x1="90" y1="260" x2="870" y2="260" stroke="#0f172a" stroke-width="2"/>
+  <!-- Shaded GENLC scope region: -9 to +1 -->
+  <rect x="90" y="80" width="487.5" height="180" fill="#dbeafe" fill-opacity="0.45"/>
+  <text x="334" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#1e40af">GENLC Scope: Nonradioactive Condensed Matter</text>
+  <!-- Shaded out-of-scope region: +5 to +7 -->
+  <rect x="772.5" y="80" width="97.5" height="180" fill="#fee2e2" fill-opacity="0.6"/>
+  <text x="821" y="98" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#991b1b">Out of Scope</text>
+  <!-- Ticks -->
+  <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#334155" text-anchor="middle">
+    <line x1="90" y1="255" x2="90" y2="266" stroke="#0f172a"/><text x="90" y="284">1 neV</text><text x="90" y="299" fill="#64748b">10^-9</text>
+    <line x1="236.25" y1="255" x2="236.25" y2="266" stroke="#0f172a"/><text x="236.25" y="284">1 ueV</text><text x="236.25" y="299" fill="#64748b">10^-6</text>
+    <line x1="382.5" y1="255" x2="382.5" y2="266" stroke="#0f172a"/><text x="382.5" y="284">1 meV</text><text x="382.5" y="299" fill="#64748b">10^-3</text>
+    <line x1="528.75" y1="255" x2="528.75" y2="266" stroke="#0f172a"/><text x="528.75" y="284">1 eV</text><text x="528.75" y="299" fill="#64748b">10^0</text>
+    <line x1="675" y1="255" x2="675" y2="266" stroke="#0f172a"/><text x="675" y="284">1 keV</text><text x="675" y="299" fill="#64748b">10^3</text>
+    <line x1="821.25" y1="255" x2="821.25" y2="266" stroke="#0f172a"/><text x="821.25" y="284">1 MeV</text><text x="821.25" y="299" fill="#64748b">10^6</text>
+  </g>
+  <!-- Markers (reference values) -->
+  <!-- 13C Zeeman 50mT: 2.2 neV (log=-8.66 -> x=107) -->
+  <line x1="107" y1="220" x2="107" y2="260" stroke="#0f766e" stroke-width="2.5"/><circle cx="107" cy="220" r="5" fill="#0f766e"/>
+  <text x="114" y="218" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#0f766e">13C Zeeman (50 mT): 2.2 neV</text>
+  <!-- 14N hyperfine: 8.85 neV (log=-8.05 -> x=136) -->
+  <line x1="136" y1="190" x2="136" y2="260" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="136" cy="190" r="5" fill="#1d4ed8"/>
+  <text x="143" y="188" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#1d4ed8">14N A_par: 8.9 neV (2.14 MHz)</text>
+  <!-- 13C 1st shell: 0.54 ueV (log=-6.27 -> x=223) -->
+  <line x1="223" y1="160" x2="223" y2="260" stroke="#1d4ed8" stroke-width="2.5"/><circle cx="223" cy="160" r="5" fill="#1d4ed8"/>
+  <text x="230" y="158" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#1d4ed8">13C 1st shell: 0.54 ueV (129 MHz)</text>
+  <!-- NV ZFS: 11.9 ueV (log=-4.93 -> x=289) -->
+  <line x1="289" y1="130" x2="289" y2="260" stroke="#6d28d9" stroke-width="2.5"/><circle cx="289" cy="130" r="5" fill="#6d28d9"/>
+  <text x="296" y="128" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#6d28d9">NV- ZFS: 11.9 ueV (2.87 GHz)</text>
+  <!-- Orbach 73 meV (log=-1.14 -> x=473) -->
+  <line x1="473" y1="190" x2="473" y2="260" stroke="#b45309" stroke-width="2.5"/><circle cx="473" cy="190" r="5" fill="#b45309"/>
+  <text x="380" y="182" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#92400e">Orbach mode: 73 meV</text>
+  <!-- Diamond optical phonon 165 meV (log=-0.78 -> x=491) -->
+  <line x1="491" y1="158" x2="491" y2="260" stroke="#b45309" stroke-width="2.5"/><circle cx="491" cy="158" r="5" fill="#b45309"/>
+  <text x="415" y="150" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#92400e">Optical phonon: 165 meV</text>
+  <!-- Diamond gap 5.47 eV (log=+0.74 -> x=565) -->
+  <line x1="565" y1="128" x2="565" y2="260" stroke="#0f172a" stroke-width="2.5"/><circle cx="565" cy="128" r="5" fill="#0f172a"/>
+  <text x="574" y="126" font-family="system-ui,Arial,sans-serif" font-size="10.5" fill="#0f172a">Diamond gap: 5.47 eV</text>
+  <!-- Nuclear binding 8 MeV (log=+6.90 -> x=865) -->
+  <line x1="865" y1="145" x2="865" y2="260" stroke="#991b1b" stroke-width="3"/><circle cx="865" cy="145" r="5.5" fill="#991b1b"/>
+  <text x="765" y="140" font-family="system-ui,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#991b1b" text-anchor="end">Nuclear binding: ~8 MeV/nucleon</text>
+  <text x="480" y="335" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#64748b">Figure 2 (Literature values): Scale separation between electromagnetic spin-phonon physics and nuclear binding energies.</text>
+</svg>
