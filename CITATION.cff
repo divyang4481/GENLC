@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use GENLC in academic work, please cite this repository as a research software platform (note: no novel material discovery is claimed)."
+title: "GENLC: Geometric Electron-Nucleus-Lattice Coupling Research Platform"
+type: software
+authors:
+  - family-names: "Panchal"
+    given-names: "Divyang"
+repository-code: "https://github.com/divyang4481/GENLC"
+url: "https://github.com/divyang4481/GENLC"
+license: MIT
+keywords:
+  - quantum sensing
+  - nitrogen-vacancy center
+  - open quantum systems
+  - density functional theory
+  - lattice dynamics
+  - phonons
+  - spin-phonon coupling
+  - computational materials science
+abstract: >-
+  GENLC is a reproducible computational physics platform investigating
+  relationships between material geometry, electronic structure, electron spin,
+  nuclear spin, lattice vibrations (phonons), and open-system quantum dynamics
+  in nonradioactive condensed-matter systems.

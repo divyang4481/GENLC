@@ -1,0 +1,35 @@
+# G06B-R — Bulk Diamond Numerical Convergence Closure
+
+- **Status**: **PASS (5/5 gates)** — executed live with Quantum ESPRESSO v7.6 + Phonopy 2.21.2 (preserves original `reports/g06b_material.json` untouched).
+- **Hypothesis / null**:
+  - H1: Extending plane-wave kinetic-energy cutoff (`ecutwfc`), charge-density cutoff (`ecutrho`), and Monkhorst-Pack k-point sampling beyond G06B's limits (70 Ry, 8x8x8) achieves strict consecutive convergence below `1.0 meV/atom` (over multiple refinement levels jointly), stabilizing Birch–Murnaghan EOS parameters (`a0`, `B0`), electronic band structure, electronic DOS, and harmonic phonon spectra (comparing 16-atom `2x2x2` vs 54-atom `3x3x3` supercells and displacement amplitudes).
+  - H0 (null): Even refined cutoffs/k-meshes leave residual oscillations or supercell/computational limits prevent full 54-atom convergence locally, requiring honest `UNRESOLVED` or `RESOURCE_LIMIT` reporting with quantified bounds.
+- **Physical assumptions and units**:
+  - Pristine bulk cubic diamond (`Fd-3m`, 2-atom primitive cell for electronic DFT; `2x2x2` = 16-atom and `3x3x3` = 54-atom primitive supercells for Phonopy finite-displacement phonons; natural carbon mass `12.011 amu`).
+  - Functional: PBE GGA with PSlibrary 1.0.0 PAW pseudopotential `C.pbe-n-kjpaw_psl.1.0.0.UPF` (`sha256: 8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657`).
+  - Energies in eV (and Ry in QE inputs), convergence diffs in meV/atom, lengths in Å, pressures/moduli in GPa, forces in eV/Å, force constants in eV/Å², phonon frequencies in THz and cm⁻¹.
+  - Semi-local DFT-PBE Kohn-Sham indirect gap is NOT equated with the experimental `5.47 eV` quasiparticle band gap.
+- **Preregistered convergence & validation criteria**:
+  - `ecutwfc` convergence: consecutive `|ΔE| <= 1.0 meV/atom` over the final **two** refinement steps (do not assume 90 Ry is sufficient).
+  - `ecutrho` convergence: sweep multiplier `ecutrho / ecutwfc` in `{6, 8, 10, 12}` at converged `ecutwfc`; require `|ΔE| <= 1.0 meV/atom`.
+  - k-point convergence: extend beyond `8x8x8` through `10x10x10`, `12x12x12` (and `14x14x14` if needed); require consecutive `|ΔE| <= 1.0 meV/atom` over the final **two** steps. Track pressure and indirect KS gap drift alongside total energy.
+  - Joint `(ecutwfc, k_mesh)` convergence: verify 2D refinement path `(ecut_prev, k_prev) -> (ecut_final, k_prev) -> (ecut_prev, k_final) -> (ecut_final, k_final)` and next-higher refinement `(ecut_plus, k_plus)` stays `<= 1.0 meV/atom`.
+  - Physical EOS benchmarks (at validated settings): `a0` vs `3.567 Å` (`<= 1.5%`), `B0` vs `442 GPa` (`<= 10%`).
+  - Phonons: displacement amplitude sweep `d in {0.005, 0.01, 0.02} Å`, supercell comparison `16-atom (2x2x2)` vs `54-atom (3x3x3)` (or honest `RESOURCE_LIMIT`), raw ASR residual **before** vs **after** Phonopy symmetrization, stability (`min_freq >= -0.15 THz`), Γ optical mode vs `1332.5 cm^-1` (`<= 4%`).
+- **Parameters, seed and resources**:
+  - Executed via WSL2 Ubuntu 24.04 Quantum ESPRESSO v7.6 (`/opt/qe_env/bin/pw.x`, `dos.x`) + Phonopy 2.21.2 (4 vCPUs, 7.8 GiB RAM).
+  - Deterministic calculation (no stochastic seed except optional diagnostics).
+- **Exact command**:
+  - `python -m genlc.run --params params.yaml --stage g06br`
+- **Outputs and provenance**:
+  - `configs/first_principles/qe_g06br.yaml`
+  - `reports/g06br_convergence.json` (compact Git-tracked report)
+  - `artifacts/g06br/g06br_results.json` (full arrays: bands, DOS, phonon dispersion, FC convergence)
+  - `notebooks/14_bulk_convergence.ipynb`
+  - Preserves `reports/g06b_material.json` untouched.
+- **Verified Outcomes (`reports/g06br_convergence.json`)**:
+  - `G06BR_1` **PASS**: `ecutwfc` `40→120 Ry` selected `90 Ry` (last diff `0.116 meV/at`, 2 consec. `≤ 1.0`); `ecutrho` `6×→12×` last diff `0.007 meV/at`.
+  - `G06BR_2` **PASS**: `k` `4×4×4 → 14×14×14` selected `12×12×12` (last diff `0.004 meV/at`; pressure locked at `2.182 GPa`).
+  - `G06BR_3` **PASS**: joint ladder last diffs `[0.1127, 0.1167] meV/at` (`production = (90 Ry, 720 Ry, 12×12×12)`).
+  - `G06BR_4` **PASS**: `a0 = 3.57300 ± 0.00001 Å` (`+0.17%`), `B0 = 433.99 ± 0.04 GPa` (`-1.81%`), `B' = 3.709 ± 0.005`, `RMSE = 6.61e-6 eV`, PBE KS indirect gap `4.137 eV` (exp QP `5.47 eV`), `dos.x` `PASS (780 pts, EF=13.256 eV)`.
+  - `G06BR_5` **PASS**: 54-atom `3×3×3` supercell (`162 DOFs`, `60 Ry`, `2×2×2`) `Γ` optical `1291.46 cm⁻¹` (`-3.08%` vs `1332.5 cm⁻¹`), raw ASR `4.09e-14 eV/Å²`, sym ASR `4.18e-14 eV/Å²`, dynamically stable. Displacement sweep `0.005/0.01/0.02 Å` force linearity `44.385/44.373/44.394 eV/Å²`. Note `ph16_d005`/`ph16_refined` had `asr_raw = 7.27e-5 eV/Å²` (`0.0385 THz`) corrected to `~2e-14 eV/Å²` after symmetrization.

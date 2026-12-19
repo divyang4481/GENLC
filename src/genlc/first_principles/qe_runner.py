@@ -99,6 +99,7 @@ def write_qe_scf_input(
         f"  pseudo_dir = '{pseudo_dir}',",
         f"  tprnfor = {'.true.' if tprnfor else '.false.'},",
         f"  tstress = {'.true.' if tstress else '.false.'},",
+        "  verbosity = 'high'," if calculation == "bands" else "  verbosity = 'low',",
         "/",
         "&SYSTEM",
         "  ibrav = 0,",
@@ -236,4 +237,112 @@ def parse_qe_output(out_path: str | Path, n_atoms: int, require_energy: bool = T
         "kpoints_cart": kpoints,
         "bands_ev": bands_ev,
         "job_done": "JOB DONE." in text,
+    }
+
+
+def write_qe_dos_input(
+    path: str | Path,
+    prefix: str = "dia_dos",
+    outdir: str = "./tmp_eq",
+    fildos: str = "diamond.dos",
+    degauss_ry: float = 0.01,
+    delta_e_ev: float = 0.05,
+    emin_ev: float | None = None,
+    emax_ev: float | None = None,
+) -> Path:
+    """Write a Quantum ESPRESSO `dos.x` input file."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "&DOS",
+        f"  prefix = '{prefix}',",
+        f"  outdir = '{outdir}',",
+        f"  fildos = '{fildos}',",
+        f"  degauss = {degauss_ry:.4f},",
+        f"  DeltaE = {delta_e_ev:.4f},",
+    ]
+    if emin_ev is not None:
+        lines.append(f"  Emin = {emin_ev:.2f},")
+    if emax_ev is not None:
+        lines.append(f"  Emax = {emax_ev:.2f},")
+    lines.append("/")
+    p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return p
+
+
+def run_qe_tool(
+    tool_name: str,
+    in_path: str | Path,
+    out_path: str | Path,
+    runtime: dict[str, Any],
+    n_threads: int = 4,
+    timeout_s: int = 180,
+) -> dict[str, Any]:
+    """Execute an auxiliary QE executable (e.g., `dos.x`, `pp.x`, `projwfc.x`)."""
+    in_p = Path(in_path).resolve()
+    out_p = Path(out_path).resolve()
+    out_p.parent.mkdir(parents=True, exist_ok=True)
+    if not runtime.get("available"):
+        return {"status": "NOT_RUN", "reason": f"{tool_name} unavailable"}
+
+    work_dir = in_p.parent
+    if runtime["mode"] == "native":
+        exe = shutil.which(tool_name)
+        if not exe:
+            return {"status": "NOT_RUN", "reason": f"{tool_name} not found on PATH"}
+        env = dict(os.environ)
+        env["OMP_NUM_THREADS"] = str(int(n_threads))
+        with open(in_p, "r", encoding="utf-8") as fin, open(out_p, "w", encoding="utf-8") as fout:
+            proc = subprocess.run(
+                [exe], stdin=fin, stdout=fout, stderr=subprocess.STDOUT,
+                cwd=str(work_dir), env=env, timeout=timeout_s,
+            )
+    else:
+        distro = runtime["wsl_distro"]
+        pw_bin = Path(runtime["pw_x"])
+        tool_bin = str(pw_bin.parent / tool_name).replace("\\", "/")
+        wsl_dir = windows_to_wsl_path(work_dir)
+        wsl_in = windows_to_wsl_path(in_p)
+        wsl_out = windows_to_wsl_path(out_p)
+        cmd_str = f"test -x '{tool_bin}' && cd '{wsl_dir}' && OMP_NUM_THREADS={int(n_threads)} '{tool_bin}' < '{wsl_in}' > '{wsl_out}' 2>&1"
+        proc = subprocess.run(["wsl", "-d", distro, "--", "bash", "-c", cmd_str], timeout=timeout_s)
+
+    text = out_p.read_text(encoding="utf-8", errors="ignore") if out_p.exists() else ""
+    done = "JOB DONE." in text
+    return {
+        "status": "PASS" if (proc.returncode == 0 and done) else "FAIL",
+        "returncode": int(proc.returncode),
+        "job_done": bool(done),
+        "out_path": str(out_p),
+    }
+
+
+def parse_qe_dos_file(dos_path: str | Path) -> dict[str, Any]:
+    """Parse a Quantum ESPRESSO `fildos` output file."""
+    p = Path(dos_path)
+    if not p.exists():
+        return {"status": "FAIL", "reason": f"Missing DOS file: {p}"}
+    energies, dos_vals, int_dos = [], [], []
+    ef_ev = None
+    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("#"):
+            m = re.search(r"EFermi\s*=\s*([+-]?\d+\.\d+)", s)
+            if m:
+                ef_ev = float(m.group(1))
+            continue
+        parts = s.split()
+        if len(parts) >= 3:
+            energies.append(float(parts[0]))
+            dos_vals.append(float(parts[1]))
+            int_dos.append(float(parts[2]))
+    return {
+        "status": "PASS" if energies else "FAIL",
+        "fermi_energy_ev": ef_ev,
+        "energy_ev": energies,
+        "dos_states_per_ev": dos_vals,
+        "integrated_dos": int_dos,
+        "n_points": len(energies),
     }

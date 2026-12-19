@@ -286,3 +286,31 @@ g06b:
   material_config: "configs/materials/bulk_diamond.yaml"
   qe_config: "configs/first_principles/qe.yaml"
   phonopy_config: "configs/first_principles/phonopy.yaml"
+g06br:
+  active_profile: standard
+  material_config: "configs/materials/bulk_diamond.yaml"
+  qe_g06br_config: "configs/first_principles/qe_g06br.yaml"
+g05dr:
+  active_profile: standard
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.00
+  g_en: 0.25
+  kappa_ref: 0.35
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph: 0.05
+  gamma_phi: 0.02
+  t_max: 30.0
+  n_times: 61
+g06c:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06c/qe_work"
+  ecutwfc_ry: 45.0
+  n_threads: 4
+  timeout_s: 420
+  run_dft: true

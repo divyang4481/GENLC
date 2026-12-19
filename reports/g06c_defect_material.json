@@ -1,0 +1,215 @@
+{
+  "milestone": "G06C",
+  "profile": "standard",
+  "status": "SCOPED_NOT_RUN",
+  "a0_source": "reports/g06br_convergence.json",
+  "a0_angstrom": 3.5729957052351637,
+  "provenance": {
+    "timestamp_utc": "2026-12-19T03:27:00.226695+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d0f38cf12f58980a0aba2b84d047f774419906c0",
+      "branch": "g06br-g05dr-g06c-theory",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 43.09557560001849,
+    "peak_traced_mb": 0.9218063354492188,
+    "rss_after_mb": 191.51953125
+  },
+  "runtime_detection": {
+    "available": true,
+    "mode": "wsl2",
+    "pw_x": "/opt/qe_env/bin/pw.x",
+    "wsl_distro": "Ubuntu",
+    "version_line": "Program PWSCF v.7.6 starts on 19Dec2026 at  3:27:11"
+  },
+  "pseudopotentials": {
+    "C": {
+      "exists": true,
+      "path": "data\\pseudopotentials\\C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "size_bytes": 858332,
+      "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657",
+      "is_upf": true
+    },
+    "N": {
+      "exists": false,
+      "path": "data\\pseudopotentials\\N.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "sha256": null,
+      "size_bytes": 0,
+      "is_upf": false
+    }
+  },
+  "generated_inputs": [
+    "artifacts\\g06c\\qe_work\\pristine_64_scf.in",
+    "artifacts\\g06c\\qe_work\\nv_63_minus_scf.in"
+  ],
+  "scientific_gates": {
+    "G06C_1_defect_geometry_c3v": {
+      "status": "PASS",
+      "detail": "63-atom NV- (62 C + 1 N) & 64-atom pristine verified at a0=3.5730 A (reports/g06br_convergence.json); C3v angle=109.471 deg."
+    },
+    "G06C_2_spin_polarized_electronic_ground_state": {
+      "status": "NOT_RUN",
+      "detail": "Pristine 64-atom=PASS, NV- 63-atom=NOT_RUN; Missing nitrogen UPF: data\\pseudopotentials\\N.pbe-n-kjpaw_psl.1.0.0.UPF (required for NV- defect DFT)."
+    },
+    "G06C_3_local_vibrational_modes": {
+      "status": "RESOURCE_LIMIT",
+      "detail": "63-atom NV- full/partial Hessian deferred as RESOURCE_LIMIT on local 4-core/7.8 GiB WSL2."
+    },
+    "G06C_4_ab_initio_hyperfine_and_spin_phonon": {
+      "status": "NOT_RUN",
+      "detail": "gipaw.x present=False; ab initio hyperfine & dD/dQ NOT_RUN / DATA_UNAVAILABLE."
+    },
+    "G06C_5_local_spectral_interface": {
+      "status": "PASS",
+      "detail": "Explicit schema connects G06A-R spin Hamiltonian, G06B bulk baseline, and uncomputed defect placeholders."
+    },
+    "G06C_6_ab_initio_t1_t2_prediction": {
+      "status": "NOT_RUN",
+      "detail": "No ab initio T1/T2 claimed without validated defect dD/dQ and local spectral density J(omega)."
+    }
+  },
+  "geometry": {
+    "pristine": {
+      "n_atoms": 64,
+      "n_carbon": 64,
+      "cell_angstrom": [
+        [
+          7.1459914104703275,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.1459914104703275,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.1459914104703275
+        ]
+      ],
+      "min_interatomic_dist_angstrom": 1.5471525241731732
+    },
+    "nv_defect": {
+      "n_atoms": 63,
+      "n_carbon": 62,
+      "n_nitrogen": 1,
+      "cell_angstrom": [
+        [
+          7.1459914104703275,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          7.1459914104703275,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          7.1459914104703275
+        ]
+      ],
+      "min_interatomic_dist_angstrom": 1.5471525241731732,
+      "vacancy_removed_angstrom": [
+        0.8932489263087909,
+        0.8932489263087909,
+        0.8932489263087909
+      ],
+      "n_site_index": 0,
+      "first_shell_c_indices": [
+        1,
+        2,
+        3
+      ],
+      "first_shell_distances_angstrom": [
+        1.5471525241731738,
+        1.5471525241731738,
+        1.5471525241731738,
+        1.5471525241731738
+      ],
+      "nv_c_bond_angles_deg": [
+        109.47122063449069,
+        109.47122063449069,
+        109.47122063449069
+      ],
+      "expected_nn_distance_angstrom": 1.5471525241731738,
+      "c3v_geometry_verified": true,
+      "charge_state": -1,
+      "spin_state_S": 1.0,
+      "tot_magnetization_bohr_mag": 2.0
+    }
+  },
+  "scf_pristine_64_gamma": {
+    "status": "PASS",
+    "job_done": true,
+    "total_energy_ry": -1179.31770522,
+    "total_energy_ev": -16045.43479173682,
+    "energy_per_atom_ev": -250.7099186208878,
+    "total_magnetization_mu_b": null,
+    "absolute_magnetization_mu_b": null,
+    "fermi_energy_ev": 14.2114,
+    "n_electrons": 256.0,
+    "max_force_ev_per_angstrom": 0.0021168692593248983,
+    "mean_force_ev_per_angstrom": 0.0013605704291770877
+  },
+  "scf_nv_63_minus_gamma": {
+    "status": "NOT_RUN",
+    "reason": "Missing nitrogen UPF: data\\pseudopotentials\\N.pbe-n-kjpaw_psl.1.0.0.UPF (required for NV- defect DFT)."
+  },
+  "local_vibrational_modes": {
+    "status": "RESOURCE_LIMIT",
+    "reason": "Full 63-atom NV- finite-displacement Hessian requires up to 189 displaced spin-polarized supercell SCFs (or ~25+ even under C3v symmetry). Partial-Hessian on the 4 first-shell atoms (N + 3 C) still requires 12-24 relaxed spin-polarized SCFs, exceeding local WSL2 laptop budget (4 vCPUs, 7.8 GiB RAM) for publication-grade relaxed forces.",
+    "partial_hessian_estimate_runs": 12
+  },
+  "coupling_and_gipaw": {
+    "status": "NOT_RUN",
+    "gipaw_executable_present": false,
+    "hyperfine_ab_initio": "NOT_RUN (gipaw.x absent from /opt/qe_env/bin/)",
+    "spin_phonon_dD_dQ": "DATA_UNAVAILABLE (requires relaxed defect modes + ZFS tensor derivatives)"
+  },
+  "spectral_interface": {
+    "interface_version": "1.0",
+    "populated_from_g06ar": {
+      "source": "reports/g06ar_validation.json",
+      "spin_manifold": "3A2 ground state (S=1)",
+      "D_gs_ghz": 2.87,
+      "dD_dT_khz_per_k": -74.2,
+      "hyperfine_13c_first_shell_pas_mhz": [
+        120.5,
+        128.4,
+        197.8
+      ]
+    },
+    "populated_from_g06b": {
+      "source": "reports/g06b_material.json",
+      "role": "Bulk host phonon continuum baseline ONLY (not defect coupling)"
+    },
+    "explicit_uncomputed_terms": {
+      "ab_initio_hyperfine_tensors_gipaw": "NOT_RUN (gipaw.x absent from /opt/qe_env/bin/)",
+      "ab_initio_zfs_tensor_D": "NOT_RUN (requires spin-spin dipolar integration over KS wavefunctions)",
+      "defect_spin_phonon_dD_dQ": "DATA_UNAVAILABLE (cannot be inferred from bulk phonon frequencies)",
+      "ab_initio_t1_t2_prediction": "NOT_RUN (requires validated dD/dQ and local defect spectral density J(omega))"
+    },
+    "charged_supercell_correction_note": "NV- carries tot_charge = -1 in a periodic cell with neutralizing jellium background. Formation energies and defect charge-transition levels require FNV/Makos-Payne electrostatic finite-size correction (Freysoldt et al., PRL 102, 016402, 2009), NOT yet applied here."
+  },
+  "caveat": "Unrelaxed Gamma-point SCF (if executed) does NOT represent a converged defect relaxation, charged-supercell FNV-corrected formation energy, or ab initio T1/T2 prediction."
+}

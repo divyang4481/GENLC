@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" role="img" aria-labelledby="t5 d5">
+  <title id="t5">Diamond NV- Center Atomic Geometry</title>
+  <desc id="d5">Schematic C3v geometry of the negatively charged nitrogen-vacancy center in diamond showing the N atom, vacancy, three first-shell carbons, and [111] symmetry axis.</desc>
+  <rect width="860" height="360" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="34" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0f172a">Diamond NV⁻ Center Local Geometry (C3v Symmetry)</text>
+  <!-- [111] symmetry axis -->
+  <line x1="280" y1="68" x2="280" y2="305" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="290" y="80" font-family="system-ui,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#475569">NV axis [111]</text>
+  <!-- Bonds from Vacancy (280,185) to N (280,115) and 3 C atoms -->
+  <line x1="280" y1="185" x2="280" y2="115" stroke="#334155" stroke-width="3"/>
+  <line x1="280" y1="185" x2="190" y2="232" stroke="#334155" stroke-width="3"/>
+  <line x1="280" y1="185" x2="370" y2="232" stroke="#334155" stroke-width="3"/>
+  <line x1="280" y1="185" x2="280" y2="262" stroke="#64748b" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <!-- Outer lattice C bonds -->
+  <line x1="280" y1="115" x2="220" y2="85" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="280" y1="115" x2="340" y2="85" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="190" y1="232" x2="138" y2="205" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="190" y1="232" x2="178" y2="290" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="370" y1="232" x2="422" y2="205" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="370" y1="232" x2="382" y2="290" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Atoms -->
+  <circle cx="280" cy="115" r="20" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+  <text x="280" y="120" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">N</text>
+  <circle cx="280" cy="185" r="19" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="5 3"/>
+  <text x="280" y="190" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="12" font-weight="700" fill="#b91c1c">V⁻</text>
+  <circle cx="190" cy="232" r="17" fill="#334155"/><text x="190" y="237" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">C₁</text>
+  <circle cx="370" cy="232" r="17" fill="#334155"/><text x="370" y="237" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="11" font-weight="700" fill="#fff">C₂</text>
+  <circle cx="280" cy="262" r="15" fill="#64748b"/><text x="280" y="267" text-anchor="middle" font-family="system-ui,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#fff">C₃</text>
+  <!-- Tetrahedral angle arc -->
+  <text x="316" y="196" font-family="system-ui,Arial,sans-serif" font-size="11" font-weight="700" fill="#0f766e">109.47°</text>
+  <!-- Info card -->
+  <rect x="490" y="88" width="330" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="512" y="118" font-family="system-ui,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Ground-State ³A₂ Parameters</text>
+  <g font-family="system-ui,Arial,sans-serif" font-size="12" fill="#334155">
+    <text x="512" y="144">• Host lattice: Cubic diamond (Fd-3m)</text>
+    <text x="512" y="166">• Lattice constant a₀ = 3.567 Å (exp)</text>
+    <text x="512" y="188">• Electron spin: S = 1 (6 electrons total)</text>
+    <text x="512" y="210">• Zero-field splitting: D = 2.870 GHz</text>
+    <text x="512" y="232">• ¹⁴N (I=1): A∥ = −2.14 MHz, P = −5.01 MHz</text>
+    <text x="512" y="254">• ¹³C 1st shell: ~129 MHz axial projection</text>
+    <text x="512" y="274" fill="#64748b" font-size="10.5">  (C–V bond tilted arccos(−1/3) = 109.47°)</text>
+  </g>
+  <text x="430" y="335" text-anchor="middle" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="11" fill="#64748b">Figure 5 (Schematic): Atomic structure of the diamond NV⁻ reference defect with literature ground-state parameters.</text>
+</svg>
