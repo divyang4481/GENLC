@@ -1,0 +1,280 @@
+{
+  "milestone": "G07A",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T06:42:01.205359+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "0efd123bc16ac08b428488588d407cb152f70f8f",
+      "branch": "g06cr-g05dr2-g07a",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.19057190000057744,
+    "peak_traced_mb": 0.2652149200439453,
+    "rss_after_mb": 190.65234375
+  },
+  "scientific_gates": {
+    "G07A_1_literature_crossref_audit": {
+      "status": "PARTIAL_MISMATCHES_FIXED_OR_DOCUMENTED",
+      "detail": "CrossRef verified 41/41, metadata_ok=37, mismatches=['Blochl1994', 'Giannozzi2020', 'Breuer2002', 'Ivady2020'], errors=[]."
+    },
+    "G07A_2_experimental_dataset_registry": {
+      "status": "PASS",
+      "detail": "Curated 15 records; DATA_UNAVAILABLE=3 (no fabricated curves)."
+    },
+    "G07A_3_frozen_splits_no_leakage": {
+      "status": "PASS",
+      "detail": "Leakage errors=0; blind numeric records=0 (awaiting digitized external data)."
+    },
+    "G07A_4_alternative_material_comparison": {
+      "status": "PASS",
+      "detail": "Diamond NV- vs 4H-SiC (V_Si / VV^0) vs hBN (V_B^-) literature comparison."
+    }
+  },
+  "crossref_summary": {
+    "total_entries": 41,
+    "verified_crossref": 41,
+    "metadata_ok": 37,
+    "mismatches": [
+      "Blochl1994",
+      "Giannozzi2020",
+      "Breuer2002",
+      "Ivady2020"
+    ],
+    "errors": []
+  },
+  "freeze_manifest_path": "data/experimental/FREEZE_MANIFEST.json",
+  "role_counts": {
+    "CALIBRATION": 6,
+    "INTERNAL_CONSISTENCY": 1,
+    "ANALYTICAL_VERIFICATION": 1,
+    "INDEPENDENT_VALIDATION": 4,
+    "BLIND_EVALUATION": 0,
+    "DATA_UNAVAILABLE": 3
+  },
+  "leakage_errors": [],
+  "splits_manifest": {
+    "calibration": [
+      {
+        "path": "data/experimental/calibration/diamond_nv_calibration.yaml",
+        "sha256": "bfaa01dbfb700c35579f4a83de2fa8b5e7a9986daf2ab364b990ce1af3223301",
+        "schema_version": "1.0",
+        "dataset_role": "CALIBRATION",
+        "n_records": 6
+      }
+    ],
+    "validation_and_consistency": [
+      {
+        "path": "data/experimental/validation/diamond_nv_validation.yaml",
+        "sha256": "64a53c785c75d353a23e8ac3d40e26a5767abea029ed79a69148280f0805493c",
+        "schema_version": "1.0",
+        "dataset_role": "VALIDATION_AND_CONSISTENCY",
+        "n_records": 8
+      }
+    ],
+    "blind_evaluation": [
+      {
+        "path": "data/experimental/blind/diamond_nv_blind.yaml",
+        "sha256": "3b30e0e0ba6810306bfa5fbb8a32fe059743c3d7f22447dd107ce71ebc004f61",
+        "schema_version": "1.0",
+        "dataset_role": "BLIND_EVALUATION",
+        "n_records": 1
+      }
+    ]
+  },
+  "records_inventory": [
+    {
+      "id": "CAL-ZFS-297K",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "Ground-state zero-field splitting D_gs",
+      "unit": "Hz",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1016/j.physrep.2013.02.001",
+      "source_location": "Doherty et al., Phys. Rep. 528, 1 (2013), Sec. 3.1"
+    },
+    {
+      "id": "CAL-THERMAL-SHIFT-DDDT",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "Linear thermal ZFS slope dD/dT (280-330 K)",
+      "unit": "Hz/K",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1103/PhysRevLett.104.070801",
+      "source_location": "Acosta et al., PRL 104, 070801 (2010), Abstract & Fig. 2"
+    },
+    {
+      "id": "CAL-14N-HF",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "14N hyperfine and quadrupole parameters [A_par, A_perp, P]",
+      "unit": "Hz",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1016/j.physrep.2013.02.001",
+      "source_location": "Doherty et al. (2013) Table 2; Felton et al., PRB 79, 075203 (2009) Table I"
+    },
+    {
+      "id": "CAL-15N-HF",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "15N hyperfine parameters [A_par, A_perp]",
+      "unit": "Hz",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1016/j.physrep.2013.02.001",
+      "source_location": "Doherty et al. (2013) Table 2; Felton et al., PRB 79, 075203 (2009) Table I"
+    },
+    {
+      "id": "CAL-13C-FIRST-SHELL-PAS",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "First-shell 13C hyperfine tensor principal values [A_xx, A_yy, A_zz]",
+      "unit": "Hz",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1103/PhysRevB.79.075203",
+      "source_location": "Felton et al., PRB 79, 075203 (2009) Table I / Smeltzer et al., NJP 13, 025021 (2011)"
+    },
+    {
+      "id": "CAL-ORBACH-ACTIVATION",
+      "split": "calibration",
+      "classification": "CALIBRATION",
+      "observable": "Local vibrational Orbach activation energy Delta",
+      "unit": "eV",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1103/PhysRevLett.108.197601",
+      "source_location": "Jarmola et al., PRL 108, 197601 (2012), Eq. 1"
+    },
+    {
+      "id": "IC-GSLAC-COM",
+      "split": "validation_and_consistency",
+      "classification": "INTERNAL_CONSISTENCY",
+      "observable": "Axial ground-state level crossing center-of-mass B_GSLAC",
+      "unit": "T",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1016/j.physrep.2013.02.001",
+      "source_location": "Derived from D_gs / gamma_e (Doherty et al. 2013)"
+    },
+    {
+      "id": "VAL-13C-AXIAL-SPLITTING-NV-FRAME",
+      "split": "validation_and_consistency",
+      "classification": "INDEPENDENT_VALIDATION",
+      "observable": "Projected first-shell 13C hyperfine splitting along NV [111] axis",
+      "unit": "Hz",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1088/1367-2630/13/2/025021",
+      "source_location": "Smeltzer et al., NJP 13, 025021 (2011) (~128-130 MHz axial splitting from bond-tilted first-shell 13C)"
+    },
+    {
+      "id": "VAL-14N-QUADRUPOLE-GSLAC-SHIFT",
+      "split": "validation_and_consistency",
+      "classification": "INDEPENDENT_VALIDATION",
+      "observable": "14N nuclear-quadrupole shift of first m_s=0/-1 avoided crossing below B_GSLAC",
+      "unit": "T",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1103/PhysRevLett.102.057403",
+      "source_location": "Jacques et al., PRL 102, 057403 (2009) \u2014 corrected from mismatched PRB 83, 125204 (InN paper) in G07A CrossRef audit"
+    },
+    {
+      "id": "VAL-14N-SECOND-ORDER-A-PERP",
+      "split": "validation_and_consistency",
+      "classification": "ANALYTICAL_VERIFICATION",
+      "observable": "Second-order hyperfine shift of ms=0 branch from A_perp^2 / D_gs",
+      "unit": "Hz",
+      "has_value": false,
+      "has_uncertainty": false,
+      "doi": "10.1016/j.physrep.2013.02.001",
+      "source_location": "Analytic 2nd-order perturbation result from H_hf_perp"
+    },
+    {
+      "id": "VAL-COHERENCE-T2-ISO-REF",
+      "split": "validation_and_consistency",
+      "classification": "INDEPENDENT_VALIDATION",
+      "observable": "Measured room-temperature Hahn-echo T2 (isotopically pure 0.3% 13C)",
+      "unit": "s",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1038/nmat2420",
+      "source_location": "Balasubramanian et al., Nat. Mater. 8, 383 (2009)"
+    },
+    {
+      "id": "VAL-SENSITIVITY-SINGLE-NV-AC-REF",
+      "split": "validation_and_consistency",
+      "classification": "INDEPENDENT_VALIDATION",
+      "observable": "Measured single-NV AC magnetic sensitivity eta_AC (Hahn echo / DD)",
+      "unit": "T/sqrt(Hz)",
+      "has_value": true,
+      "has_uncertainty": true,
+      "doi": "10.1038/nmat2420",
+      "source_location": "Balasubramanian et al., Nat. Mater. 8, 383 (2009)"
+    },
+    {
+      "id": "VAL-ODMR-OFF-AXIS-EXTERNAL-TABLE",
+      "split": "validation_and_consistency",
+      "classification": "DATA_UNAVAILABLE",
+      "observable": "Full digitized angle-dependent ODMR spectrum table with point-by-point experimental error bars",
+      "unit": "Hz",
+      "has_value": false,
+      "has_uncertainty": false,
+      "doi": null,
+      "source_location": null
+    },
+    {
+      "id": "VAL-T1-AB-INITIO-CURVE",
+      "split": "validation_and_consistency",
+      "classification": "DATA_UNAVAILABLE",
+      "observable": "First-principles predicted T1(T) curve without phenomenological A1/A2/A3 fitting",
+      "unit": "s",
+      "has_value": false,
+      "has_uncertainty": false,
+      "doi": "10.1103/PhysRevLett.108.197601",
+      "source_location": "Jarmola et al., PRL 108, 197601 (2012)"
+    },
+    {
+      "id": "BLIND-ODMR-ANGLE-CURVE",
+      "split": "blind_evaluation",
+      "classification": "DATA_UNAVAILABLE",
+      "observable": "Held-out angle-dependent ODMR transition curve with experimental error bars",
+      "unit": "Hz",
+      "has_value": false,
+      "has_uncertainty": false,
+      "doi": null,
+      "source_location": null
+    }
+  ],
+  "g06ar_reference": {
+    "available": true,
+    "gates": {
+      "G06AR_1_baseline_reproduction": "PASS",
+      "G06AR_2_circularity_repaired": "PASS",
+      "G06AR_3_independent_validation_1sigma": "PASS",
+      "G06AR_4_non_axial_hyperfine_tensor": "PASS",
+      "G06AR_5_sensing_methodology_repair": "PASS",
+      "G06AR_6_ab_initio_t1_and_offaxis_odmr_data": "DATA_UNAVAILABLE"
+    }
+  },
+  "caveat": "Raw digitized ODMR curves, strain-response curves, and blind-evaluation datasets with full experimental error bars remain DATA_UNAVAILABLE where not redistributed under open license locally."
+}

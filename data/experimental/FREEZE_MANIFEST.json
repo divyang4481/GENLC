@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "splits": {
+    "calibration": [
+      {
+        "path": "data/experimental/calibration/diamond_nv_calibration.yaml",
+        "sha256": "bfaa01dbfb700c35579f4a83de2fa8b5e7a9986daf2ab364b990ce1af3223301",
+        "schema_version": "1.0",
+        "dataset_role": "CALIBRATION",
+        "n_records": 6
+      }
+    ],
+    "validation_and_consistency": [
+      {
+        "path": "data/experimental/validation/diamond_nv_validation.yaml",
+        "sha256": "64a53c785c75d353a23e8ac3d40e26a5767abea029ed79a69148280f0805493c",
+        "schema_version": "1.0",
+        "dataset_role": "VALIDATION_AND_CONSISTENCY",
+        "n_records": 8
+      }
+    ],
+    "blind_evaluation": [
+      {
+        "path": "data/experimental/blind/diamond_nv_blind.yaml",
+        "sha256": "3b30e0e0ba6810306bfa5fbb8a32fe059743c3d7f22447dd107ce71ebc004f61",
+        "schema_version": "1.0",
+        "dataset_role": "BLIND_EVALUATION",
+        "n_records": 1
+      }
+    ]
+  },
+  "role_counts": {
+    "CALIBRATION": 6,
+    "INTERNAL_CONSISTENCY": 1,
+    "ANALYTICAL_VERIFICATION": 1,
+    "INDEPENDENT_VALIDATION": 4,
+    "BLIND_EVALUATION": 0,
+    "DATA_UNAVAILABLE": 3
+  },
+  "leakage_errors": []
+}

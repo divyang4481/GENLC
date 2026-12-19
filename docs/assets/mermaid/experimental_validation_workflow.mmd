@@ -1,0 +1,14 @@
+flowchart LR
+    A["External Literature Sources"] --> B["Live CrossRef API Audit"]
+    B --> C{"Verified Title / Authors / Year / DOI?"}
+    C -->|"Mismatch Caught"| D["Correct or Reject Citation"]
+    C -->|"Verified"| E["Versioned YAML Records + SHA-256"]
+    E --> F["calibration/ (Inputs Only)"]
+    E --> G["validation/ (IC, Analytic, 1-sigma Indep.)"]
+    E --> H["blind/ (DATA_UNAVAILABLE until open curves)"]
+    F --> I["Model Parameters"]
+    I --> J["GENLC Predictions"]
+    G --> K["Non-Circular Validation Gate"]
+    J --> K
+    H --> L["Future Blind Benchmark"]
+    J --> L

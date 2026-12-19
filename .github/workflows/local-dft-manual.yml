@@ -1,0 +1,21 @@
+name: First-Principles DFT Reproduction (Self-Hosted / Manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-dft-checklist:
+    # Intentionally NOT run on GitHub-hosted runners: requires Quantum ESPRESSO v7.6,
+    # Phonopy 2.21.2, and checksum-verified PSlibrary PAW UPFs (C & N).
+    runs-on: [self-hosted, genlc-dft]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Note required local environment
+        run: |
+          echo "Requires pw.x/dos.x/projwfc.x/pp.x (QE v7.6), phonopy 2.21.2, and:"
+          echo "  data/pseudopotentials/C.pbe-n-kjpaw_psl.1.0.0.UPF"
+          echo "  data/pseudopotentials/N.pbe-n-kjpaw_psl.1.0.0.UPF"
+      - name: Reproduce G06B-R2 matched phonon convergence
+        run: python -m genlc.run --params params.yaml --stage g06br2 --profile standard
+      - name: Reproduce G06C-R NV- defect DFT & partial Hessian
+        run: python -m genlc.run --params params.yaml --stage g06cr --profile standard

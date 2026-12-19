@@ -15,10 +15,15 @@ Welcome to the documentation for **GENLC (Geometric Electron–Nucleus–Lattice
 | [04](theory/04_hybrid_quantum_hamiltonian.md) | Hybrid Quantum Hamiltonian | Coupled electron–nuclear–phonon Hamiltonian, 3×3 bond-frame hyperfine tensors, NV⁻ reference model | `src/genlc/hybrid.py`, `src/genlc/coupling.py`, `src/genlc/nv_center.py`, `src/genlc/hyperfine_tensor.py` |
 | [05](theory/05_open_quantum_systems.md) | Open Quantum Systems | GKSL/Lindblad master equations, local vs secular baths, MCWF trajectories, convergence lessons (G05B–G05D-R) | `src/genlc/open_systems.py`, `src/genlc/matrix_free_solver.py`, `src/genlc/quantum_trajectories.py` |
 | [06](theory/06_quantum_sensing.md) | Quantum Sensing | ODMR, DC Ramsey ($T_2^*$), AC Hahn-echo ($T_2$), dynamical decoupling, shot-noise sensitivity vs device measurements | `src/genlc/nv_sensing.py`, `src/genlc/g06ar.py` |
+| [07](theory/07_defect_electronic_structure.md) | Defect Electronic Structure | 63-atom NV⁻ supercell, spin-polarized $a_1/e$ defect levels, BFGS relaxation, $C_{3v}$ symmetry, Löwdin spin, FNV/HSE06 limits | `src/genlc/first_principles/nv_defect_analysis.py`, `src/genlc/g06cr.py` |
+| [08](theory/08_spin_phonon_coupling.md) | Spin–Phonon Coupling | Normal-mode derivatives $\partial \mathbf{D}/\partial Q_k$, strain derivatives, GIPAW hyperfine requirements, embedded partial Hessian | `src/genlc/g06cr.py`, `src/genlc/hyperfine_tensor.py` |
+| [09](theory/09_spectral_density_and_decoherence.md) | Spectral Density & Decoherence | $J(\omega)$, LDOS, participation ratios, quadrature bias, joint $(M, N_{\text{ph}})$, mixed-state concurrence convexity | `src/genlc/g05dr2.py`, `src/genlc/matrix_free_solver.py` |
+| [10](theory/10_experimental_validation.md) | Experimental Validation | Anti-circularity taxonomy, SHA-256 frozen splits, scale-aware float64 tolerances, live CrossRef audit | `src/genlc/g07a.py`, `scripts/audit_references_crossref.py` |
 
 ## Platform Guides
 
 - [System Architecture](architecture.md) — package layout, pipeline stages, and data flow
+- [Equation Traceability Matrix](EQUATION_TRACEABILITY.md) — equation → assumption → reference → code → test → report mapping
 - [Reproducibility Guide](reproducibility.md) — Python/Conda/WSL2 setup, DVC stages, and CI separation
 - [Agent Workflow](agent-workflow.md) — shared Git-tracked memory and synchronized multi-agent rules
 

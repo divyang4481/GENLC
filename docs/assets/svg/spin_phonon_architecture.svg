@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" font-family="Inter, Arial, sans-serif">
+  <rect width="860" height="250" fill="#f8fafc" rx="12"/>
+  <text x="430" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Conceptual Spin–Phonon Coupling &amp; Spectral-Density Architecture</text>
+  <text x="430" y="48" text-anchor="middle" font-size="11" fill="#475569">Solid boxes: implemented/executed in GENLC · Dashed boxes: METHOD_UNAVAILABLE / RESOURCE_LIMIT</text>
+
+  <!-- Box 1 -->
+  <rect x="24" y="84" width="142" height="92" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <text x="95" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">1. Relaxed Geometry</text>
+  <text x="95" y="131" text-anchor="middle" font-size="10" fill="#0f172a">QE v7.6 BFGS (63-atom)</text>
+  <text x="95" y="147" text-anchor="middle" font-size="10" fill="#0f172a">R₀, C₃ᵥ symmetry</text>
+  <text x="95" y="164" text-anchor="middle" font-size="9" fill="#0369a1">[EXECUTED: G06C-R]</text>
+
+  <line x1="166" y1="130" x2="196" y2="130" stroke="#334155" stroke-width="2"/>
+  <polygon points="196,125 206,130 196,135" fill="#334155"/>
+
+  <!-- Box 2 -->
+  <rect x="206" y="84" width="146" height="92" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="279" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">2. Local Phonon Modes</text>
+  <text x="279" y="131" text-anchor="middle" font-size="10" fill="#0f172a">4-atom partial Hessian</text>
+  <text x="279" y="147" text-anchor="middle" font-size="10" fill="#0f172a">{ωₖ, eₖ}, PR, LDOS</text>
+  <text x="279" y="164" text-anchor="middle" font-size="9" fill="#15803d">[APPROX: G06C-R]</text>
+
+  <line x1="352" y1="130" x2="382" y2="130" stroke="#334155" stroke-width="2"/>
+  <polygon points="382,125 392,130 382,135" fill="#334155"/>
+
+  <!-- Box 3 (dashed - unavailable) -->
+  <rect x="392" y="84" width="154" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="469" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">3. ZFS &amp; Hyperfine</text>
+  <text x="469" y="131" text-anchor="middle" font-size="10" fill="#0f172a">gipaw.x Aᵢⱼ, PyZFS Dᵢⱼ</text>
+  <text x="469" y="147" text-anchor="middle" font-size="10" fill="#0f172a">dD/dQₖ, d²D/dQₖdQₗ</text>
+  <text x="469" y="164" text-anchor="middle" font-size="9" fill="#b45309">[METHOD_UNAVAILABLE]</text>
+
+  <line x1="546" y1="130" x2="576" y2="130" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="576,125 586,130 576,135" fill="#64748b"/>
+
+  <!-- Box 4 -->
+  <rect x="586" y="84" width="118" height="92" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="645" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">4. J(ω)</text>
+  <text x="645" y="131" text-anchor="middle" font-size="10" fill="#0f172a">Σ|gₖ|² δ(ω−ωₖ)</text>
+  <text x="645" y="147" text-anchor="middle" font-size="10" fill="#0f172a">Units: rad/s</text>
+  <text x="645" y="164" text-anchor="middle" font-size="9" fill="#64748b">[NO FAKE gₖ]</text>
+
+  <line x1="704" y1="130" x2="728" y2="130" stroke="#64748b" stroke-width="2" stroke-dasharray="4,3"/>
+  <polygon points="728,125 738,130 728,135" fill="#64748b"/>
+
+  <!-- Box 5 -->
+  <rect x="738" y="84" width="98" height="92" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="787" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">5. GKSL</text>
+  <text x="787" y="131" text-anchor="middle" font-size="10" fill="#0f172a">T₁, T₂, η</text>
+  <text x="787" y="147" text-anchor="middle" font-size="10" fill="#0f172a">MCWF / MF</text>
+  <text x="787" y="164" text-anchor="middle" font-size="9" fill="#5b21b6">[SOLVER OK]</text>
+
+  <text x="430" y="218" text-anchor="middle" font-size="11" fill="#64748b">Bulk phonon frequencies alone cannot populate step 3. Missing spin–phonon couplings remain explicit placeholders.</text>
+</svg>

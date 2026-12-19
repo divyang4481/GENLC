@@ -162,6 +162,143 @@ def plot_quantum_joint_convergence() -> Path | None:
     return None
 
 
+def plot_g05dr2_quadrature_convergence() -> Path | None:
+    rep = _load("reports/g05dr2_quantum_closure.json")
+    if not rep or "time_grid_quadrature" not in rep:
+        return None
+    tg = rep["time_grid_quadrature"]
+    rows = tg.get("grid_comparison", [])
+    if not rows:
+        return None
+    ns = [r["n_times"] for r in rows]
+    e_ar = [r["arithmetic_err_vs_acc"] for r in rows]
+    e_tr = [r["trapezoid_err_vs_acc"] for r in rows]
+    ns_s = [r["n_times"] for r in rows if r.get("simpson_err_vs_acc") is not None]
+    e_si = [r["simpson_err_vs_acc"] for r in rows if r.get("simpson_err_vs_acc") is not None]
+
+    fig, ax = plt.subplots(figsize=(7.0, 3.9), dpi=150)
+    ax.loglog(ns, e_ar, "o-", color=PALETTE["red"], linewidth=2.0, markersize=6, label="Arithmetic average (O(1/N) endpoint bias)")
+    ax.loglog(ns, e_tr, "s-", color=PALETTE["blue"], linewidth=2.0, markersize=6, label="Trapezoidal rule (O(1/N²))")
+    ax.loglog(ns_s, e_si, "^-", color=PALETTE["teal"], linewidth=2.0, markersize=6, label="Simpson rule (O(1/N⁴))")
+    ax.axhline(1e-3, color=PALETTE["slate"], linestyle="--", linewidth=1.2, label="Acceptance threshold (1e-3)")
+    ax.set_xlabel("Time Grid Points N")
+    ax.set_ylabel("|Mean p_e − Direct ODE Accumulator|")
+    ax.set_title("Time-Grid Quadrature Error Decomposition (G05D-R2)")
+    ax.legend(frameon=False, fontsize=8.5)
+    _style_ax(ax)
+    fig.tight_layout()
+    out = OUT_DIR / "g05dr2_quadrature_error.svg"
+    fig.savefig(out, format="svg", facecolor="white")
+    plt.close(fig)
+    return out
+
+
+def plot_g05dr2_joint_closure() -> Path | None:
+    rep = _load("reports/g05dr2_quantum_closure.json")
+    if not rep or "joint_grid" not in rep:
+        return None
+    rows = [r for r in rep["joint_grid"] if r.get("status") == "OK"]
+    by_n: dict[int, list[tuple[int, float, float]]] = {}
+    for r in rows:
+        by_n.setdefault(r["n_ph_max"], []).append((r["n_modes"], r["quench_p_e_mean"], float(r.get("quench_p_e_sem") or 0.0)))
+    fig, ax = plt.subplots(figsize=(7.0, 3.9), dpi=150)
+    colors = {3: PALETTE["blue"], 4: PALETTE["teal"], 5: PALETTE["purple"]}
+    for nph in sorted(by_n):
+        pts = sorted(by_n[nph])
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        errs = [1.96 * p[2] for p in pts]
+        ax.errorbar(xs, ys, yerr=errs, fmt="o-", color=colors.get(nph, PALETTE["slate"]), linewidth=2.0, markersize=6, capsize=4, label=f"N_ph = {nph}")
+    ax.set_xlabel("Krylov Mode Count M")
+    ax.set_ylabel("Mean Electron Population ⟨p_e⟩ (±95% CI if MCWF)")
+    ax.set_title("Extended Joint (M, N_ph) Convergence Frontier (G05D-R2)")
+    ax.legend(frameon=False, fontsize=9)
+    _style_ax(ax)
+    fig.tight_layout()
+    out = OUT_DIR / "g05dr2_joint_frontier.svg"
+    fig.savefig(out, format="svg", facecolor="white")
+    plt.close(fig)
+    return out
+
+
+def plot_g06cr_defect_summary() -> Path | None:
+    rep = _load("reports/g06cr_defect_results.json")
+    if not rep:
+        return None
+    rg = rep.get("structural_relaxation", {}).get("geometry_comparison", {})
+    low = rep.get("defect_electronic_structure", {}).get("projwfc_lowdin_summary", {})
+    if not rg.get("available") or low.get("status") != "PASS":
+        return None
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=150)
+    # Left: Unrelaxed vs relaxed distances
+    labels = ["V–N", "V–C (mean)", "N–C (mean)", "C–C (mean)"]
+    unrel = [
+        rg["v_n_dist_unrelaxed_a"],
+        float(np.mean(rg["v_c_dists_unrelaxed_a"])),
+        float(np.mean(rg["n_c_dists_unrelaxed_a"])),
+        float(np.mean(rg["c_c_dists_unrelaxed_a"])),
+    ]
+    rel = [
+        rg["v_n_dist_relaxed_a"],
+        float(np.mean(rg["v_c_dists_relaxed_a"])),
+        rg["n_c_mean_relaxed_a"],
+        rg["c_c_mean_relaxed_a"],
+    ]
+    x = np.arange(len(labels))
+    w = 0.36
+    axes[0].bar(x - w / 2, unrel, w, color=PALETTE["slate"], label="Unrelaxed")
+    axes[0].bar(x + w / 2, rel, w, color=PALETTE["teal"], label="Relaxed (BFGS)")
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(labels)
+    axes[0].set_ylabel("Distance (Å)")
+    axes[0].set_title("NV⁻ First-Shell Relaxation Geometry (G06C-R)")
+    axes[0].legend(frameon=False, fontsize=8.5)
+    _style_ax(axes[0])
+
+    # Right: Lowdin local spin polarization
+    s_labels = ["N", "C₁", "C₂", "C₃", "Bulk max"]
+    s_vals = [low["n_site_polarization_mu_b"]] + list(low["first_shell_c_polarizations_mu_b"]) + [low["bulk_max_abs_polarization_mu_b"]]
+    s_cols = [PALETTE["amber"], PALETTE["blue"], PALETTE["blue"], PALETTE["blue"], PALETTE["slate"]]
+    axes[1].bar(s_labels, s_vals, color=s_cols, width=0.58)
+    axes[1].set_ylabel("Löwdin Spin Polarization (μ_B)")
+    axes[1].set_title("C₃ᵥ Spin Localization on First-Shell Carbons")
+    _style_ax(axes[1])
+
+    fig.tight_layout()
+    out = OUT_DIR / "g06cr_nv_relax_and_spin.svg"
+    fig.savefig(out, format="svg", facecolor="white")
+    plt.close(fig)
+    return out
+
+
+def plot_g06br2_phonon_summary() -> Path | None:
+    rep = _load("reports/g06br2_phonon_convergence.json")
+    if not rep or "physical_material_graph_54" not in rep:
+        return None
+    shells = rep["physical_material_graph_54"].get("shell_fc_decay", [])
+    if not shells:
+        return None
+    fig, ax = plt.subplots(figsize=(7.0, 3.8), dpi=150)
+    labels = [s["shell"].replace("_", " ") for s in shells]
+    means = [s["mean_fc_frob_ev_a2"] for s in shells]
+    maxs = [s["max_fc_frob_ev_a2"] for s in shells]
+    x = np.arange(len(labels))
+    w = 0.36
+    ax.bar(x - w / 2, means, w, color=PALETTE["blue"], label="Mean ‖Φᵢⱼ‖_F")
+    ax.bar(x + w / 2, maxs, w, color=PALETTE["amber"], label="Max ‖Φᵢⱼ‖_F")
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, rotation=12, fontsize=8.5)
+    ax.set_ylabel("Force-Constant Norm (eV/Å²)")
+    ax.set_title("54-Atom Diamond Shell Force-Constant Decay (G06B-R2)")
+    ax.legend(frameon=False, fontsize=9)
+    _style_ax(ax)
+    fig.tight_layout()
+    out = OUT_DIR / "g06br2_shell_fc_decay.svg"
+    fig.savefig(out, format="svg", facecolor="white")
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     generated = []
@@ -170,6 +307,10 @@ def main() -> None:
         plot_eos_birch_murnaghan,
         plot_hyperfine_angle_comparison,
         plot_quantum_joint_convergence,
+        plot_g05dr2_quadrature_convergence,
+        plot_g05dr2_joint_closure,
+        plot_g06cr_defect_summary,
+        plot_g06br2_phonon_summary,
     ):
         p = fn()
         if p is not None:

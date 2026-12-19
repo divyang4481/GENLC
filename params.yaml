@@ -314,3 +314,36 @@ g06c:
   n_threads: 4
   timeout_s: 420
   run_dft: true
+g06cr:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06cr/qe_work"
+  ecutwfc_ry: 45.0
+  n_threads: 4
+  run_partial_hessian: true
+  partial_hessian_disp_a: 0.015
+g05dr2:
+  active_profile: standard
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.00
+  g_en: 0.25
+  kappa_ref: 0.35
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph: 0.05
+  gamma_phi: 0.02
+  t_max: 30.0
+  n_times: 61
+g06br2:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_file: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06br2/qe_work"
+  n_threads: 4
+g07a:
+  active_profile: standard
+  crossref_audit_path: "artifacts/g07a/crossref_audit.json"

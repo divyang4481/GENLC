@@ -28,7 +28,7 @@ All DOIs below were verified directly against primary journal metadata / existin
 | `Togo2023b` | A. Togo et al., *J. Phys.: Condens. Matter* **35**, 353001 (2023) | [`10.1088/1361-648X/acd831`](https://doi.org/10.1088/1361-648X/acd831) | Implementation strategies in phonopy/phono3py |
 | `Occelli2003` | F. Occelli, P. Loubeyre, R. LeToullec, *Nat. Mater.* **2**, 151 (2003) | [`10.1038/nmat831`](https://doi.org/10.1038/nmat831) | Diamond bulk modulus `442 GPa` |
 | `Solin1970` | S. A. Solin & A. K. Ramdas, *Phys. Rev. B* **1**, 1687 (1970) | [`10.1103/PhysRevB.1.1687`](https://doi.org/10.1103/PhysRevB.1.1687) | Diamond optical phonon `1332.5 cm^-1` |
-| `Clark1959` | C. D. Clark, P. J. Dean, P. V. Harris / Mitchell, *Proc. R. Soc. A* **253**, 390 (1959) | [`10.1098/rspa.1959.0202`](https://doi.org/10.1098/rspa.1959.0202) | Diamond indirect gap `5.47 eV` |
+| `Clark1964` | C. D. Clark, P. J. Dean, P. V. Harris, *Proc. R. Soc. A* **277**, 312–329 (1964) | [`10.1098/rspa.1964.0025`](https://doi.org/10.1098/rspa.1964.0025) | Diamond indirect gap `5.47 eV` (corrected from mismatched `Clark1959` graphite DOI in G07A) |
 
 ## 3. Open Quantum Systems, Entanglement & Trajectories
 
@@ -54,3 +54,18 @@ All DOIs below were verified directly against primary journal metadata / existin
 | `Doherty2013` | M. W. Doherty et al., *Phys. Rep.* **528**, 1 (2013) | [`10.1016/j.physrep.2013.02.001`](https://doi.org/10.1016/j.physrep.2013.02.001) | Comprehensive NV⁻ center review |
 | `Norambuena2018` | A. Norambuena et al., *Phys. Rev. B* **97**, 094304 (2018) | [`10.1103/PhysRevB.97.094304`](https://doi.org/10.1103/PhysRevB.97.094304) | Theory of spin–lattice relaxation of solid-state spins |
 | `Barry2020` | J. F. Barry et al., *Rev. Mod. Phys.* **92**, 015004 (2020) | [`10.1103/RevModPhys.92.015004`](https://doi.org/10.1103/RevModPhys.92.015004) | NV⁻ magnetometry sensitivity optimization |
+| `Jacques2009` | V. Jacques et al., *Phys. Rev. Lett.* **102**, 057403 (2009) | [`10.1103/PhysRevLett.102.057403`](https://doi.org/10.1103/PhysRevLett.102.057403) | NV⁻ GSLAC nuclear spin polarization (replaced mismatched `PRB 83, 125204`) |
+
+## 5. Alternative Spin-Defect Host Materials (SiC & hBN — G07A)
+
+| Key | Citation | DOI | Claim / Role Supported |
+|---|---|---|---|
+| `Koehl2011` | W. F. Koehl et al., *Nature* **479**, 84–87 (2011) | [`10.1038/nature10562`](https://doi.org/10.1038/nature10562) | 4H-SiC divacancy ($VV^0$) room-T coherent control |
+| `Christle2015` | D. J. Christle et al., *Nat. Mater.* **14**, 160–163 (2015) | [`10.1038/nmat4144`](https://doi.org/10.1038/nmat4144) | 4H-SiC $VV^0$ millisecond coherence times |
+| `Widmann2015` | M. Widmann et al., *Nat. Mater.* **14**, 164–168 (2015) | [`10.1038/nmat4145`](https://doi.org/10.1038/nmat4145) | 4H-SiC single $V_{\text{Si}}^-$ room-T control |
+| `Nagy2019` | R. Nagy et al., *Nat. Commun.* **10**, 1954 (2019) | [`10.1038/s41467-019-09873-9`](https://doi.org/10.1038/s41467-019-09873-9) | High-fidelity $V_{\text{Si}}^-$ spin & optical control |
+| `Gottscholl2020` | A. Gottscholl et al., *Nat. Mater.* **19**, 540–545 (2020) | [`10.1038/s41563-020-0619-6`](https://doi.org/10.1038/s41563-020-0619-6) | hBN $V_B^-$ ODMR initialization & readout |
+| `Ivady2020` | V. Ivády et al., *npj Comput. Mater.* **6**, 41 (2020) | [`10.1038/s41524-020-0305-x`](https://doi.org/10.1038/s41524-020-0305-x) | hBN $V_B^-$ ab initio electronic & hyperfine theory |
+| `Gottscholl2021` | A. Gottscholl et al., *Sci. Adv.* **7**, eabf3630 (2021) | [`10.1126/sciadv.abf3630`](https://doi.org/10.1126/sciadv.abf3630) | hBN $V_B^-$ room-T Rabi/echo coherent control |
+
+> **Audit note (`2026-12-19`, G07A):** Live CrossRef verification (`scripts/audit_references_crossref.py`) checked 100% of entries. Two inherited DOI mismatches were caught and corrected: `Clark1959` (`10.1098/rspa.1959.0202`, graphite) → `Clark1964` (`10.1098/rspa.1964.0025`, diamond), and `10.1103/PhysRevB.83.125204` (InN effective mass) → `Jacques2009` (`10.1103/PhysRevLett.102.057403`, diamond NV⁻ GSLAC). `Breuer2002` print year is `2002` (Oxford Scholarship Online record displays `2007`).

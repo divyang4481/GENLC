@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" font-family="Inter, Arial, sans-serif">
+  <rect width="820" height="420" fill="#f8fafc" rx="12"/>
+  <text x="410" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Conceptual Diamond NV⁻ C₃ᵥ Defect Electronic Structure (³A₂, S = 1)</text>
+  <text x="410" y="54" text-anchor="middle" font-size="12" fill="#475569">Conceptual schematic — Kohn–Sham PBE gap differs from measured 5.47 eV QP gap and 1.945 eV ZPL</text>
+
+  <!-- Valence Band -->
+  <rect x="65" y="305" width="690" height="72" fill="#cbd5e1" rx="6"/>
+  <text x="410" y="346" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">Host Diamond Valence Band (occupied, 125 bulk states)</text>
+
+  <!-- Conduction Band -->
+  <rect x="65" y="80" width="690" height="58" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5" rx="6"/>
+  <text x="410" y="114" text-anchor="middle" font-size="14" font-weight="600" fill="#1d4ed8">Host Diamond Conduction Band (unoccupied, CBM)</text>
+
+  <!-- Band gap arrow -->
+  <line x1="95" y1="142" x2="95" y2="301" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="108" y="226" font-size="11" fill="#475569">Band gap</text>
+
+  <!-- Spin Up column -->
+  <text x="290" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">Majority Spin (↑) — 128 e⁻</text>
+  <!-- a1 up -->
+  <line x1="220" y1="275" x2="360" y2="275" stroke="#0f766e" stroke-width="3"/>
+  <text x="206" y="279" text-anchor="end" font-size="12" font-weight="600" fill="#0f766e">a₁</text>
+  <text x="290" y="268" text-anchor="middle" font-size="18" fill="#0f766e">↑</text>
+  <!-- e_x, e_y up -->
+  <line x1="220" y1="210" x2="280" y2="210" stroke="#0f766e" stroke-width="3"/>
+  <line x1="300" y1="210" x2="360" y2="210" stroke="#0f766e" stroke-width="3"/>
+  <text x="206" y="214" text-anchor="end" font-size="12" font-weight="600" fill="#0f766e">e</text>
+  <text x="250" y="203" text-anchor="middle" font-size="18" fill="#0f766e">↑</text>
+  <text x="330" y="203" text-anchor="middle" font-size="18" fill="#0f766e">↑</text>
+  <text x="290" y="232" text-anchor="middle" font-size="10" fill="#0f766e">occupied (e↑²)</text>
+
+  <!-- Spin Down column -->
+  <text x="550" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Minority Spin (↓) — 126 e⁻</text>
+  <!-- a1 down -->
+  <line x1="480" y1="262" x2="620" y2="262" stroke="#b45309" stroke-width="3"/>
+  <text x="634" y="266" text-anchor="start" font-size="12" font-weight="600" fill="#b45309">a₁</text>
+  <text x="550" y="255" text-anchor="middle" font-size="18" fill="#b45309">↓</text>
+  <!-- e_x, e_y down (empty) -->
+  <line x1="480" y1="186" x2="540" y2="186" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <line x1="560" y1="186" x2="620" y2="186" stroke="#b45309" stroke-width="2.5" stroke-dasharray="5,3"/>
+  <text x="634" y="190" text-anchor="start" font-size="12" font-weight="600" fill="#b45309">e (empty)</text>
+  <text x="550" y="207" text-anchor="middle" font-size="10" fill="#b45309">spin-split exchange gap</text>
+
+  <!-- Exchange splitting annotation -->
+  <line x1="368" y1="210" x2="472" y2="186" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="420" y="180" text-anchor="middle" font-size="10" font-weight="600" fill="#7c3aed">ΔE_ex</text>
+
+  <text x="410" y="400" text-anchor="middle" font-size="11" fill="#64748b">Source: conceptual C₃ᵥ dangling-bond hybridization (Gali et al., PRB 77, 155206, 2008). Live numbers in reports/g06cr_defect_results.json.</text>
+</svg>

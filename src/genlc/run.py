@@ -8,11 +8,15 @@ from genlc.g05b import run_g05b_suite, summarize_g05b
 from genlc.g05c import run_g05c_suite, summarize_g05c
 from genlc.g05d import run_g05d_suite, summarize_g05d
 from genlc.g05dr import run_g05dr_suite, summarize_g05dr
+from genlc.g05dr2 import run_g05dr2_suite, summarize_g05dr2
 from genlc.g06a import run_g06a_suite, summarize_g06a
 from genlc.g06ar import run_g06ar_suite, summarize_g06ar
 from genlc.g06b import run_g06b_suite, summarize_g06b
 from genlc.g06br import run_g06br_suite, summarize_g06br
+from genlc.g06br2 import run_g06br2_suite, summarize_g06br2
 from genlc.g06c import run_g06c_suite, summarize_g06c
+from genlc.g06cr import run_g06cr_suite, summarize_g06cr
+from genlc.g07a import run_g07a_suite, summarize_g07a
 from genlc.geometry import spectrum
 from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
@@ -269,6 +273,22 @@ def run(params, stage, profile=None):
         data = run_g06c_suite(params.get("g06c", {}), profile_override=profile)
         write("artifacts/g06c/g06c_results.json", data)
         write("reports/g06c_defect_material.json", summarize_g06c(data))
+    if stage in ("g06cr", "all"):
+        data = run_g06cr_suite(params.get("g06cr", {}), profile_override=profile)
+        write("artifacts/g06cr/g06cr_results.json", data)
+        write("reports/g06cr_defect_results.json", summarize_g06cr(data))
+    if stage in ("g05dr2", "all"):
+        data = run_g05dr2_suite(params.get("g05dr2", {}), profile_override=profile)
+        write("artifacts/g05dr2/g05dr2_results.json", data)
+        write("reports/g05dr2_quantum_closure.json", summarize_g05dr2(data))
+    if stage in ("g06br2", "all"):
+        data = run_g06br2_suite(params.get("g06br2", {}), profile_override=profile)
+        write("artifacts/g06br2/g06br2_results.json", data)
+        write("reports/g06br2_phonon_convergence.json", summarize_g06br2(data))
+    if stage in ("g07a", "all"):
+        data = run_g07a_suite(params.get("g07a", {}), profile_override=profile)
+        write("artifacts/g07a/g07a_results.json", data)
+        write("reports/g07a_data_validation.json", summarize_g07a(data))
 
 
 def main():
@@ -276,7 +296,7 @@ def main():
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument(
         "--stage",
-        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "all"],
+        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "g06cr", "g05dr2", "g06br2", "g07a", "all"],
         default="all",
     )
     parser.add_argument(

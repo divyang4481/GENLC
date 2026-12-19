@@ -160,3 +160,51 @@ stages:
     metrics:
       - reports/g06c_defect_material.json:
           cache: false
+  g06cr:
+    cmd: python -m genlc.run --stage g06cr --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials/bulk_diamond.yaml
+    params:
+      - g06cr
+    outs:
+      - artifacts/g06cr
+    metrics:
+      - reports/g06cr_defect_results.json:
+          cache: false
+  g05dr2:
+    cmd: python -m genlc.run --stage g05dr2 --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g05dr2
+    outs:
+      - artifacts/g05dr2
+    metrics:
+      - reports/g05dr2_quantum_closure.json:
+          cache: false
+  g06br2:
+    cmd: python -m genlc.run --stage g06br2 --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials/bulk_diamond.yaml
+    params:
+      - g06br2
+    outs:
+      - artifacts/g06br2
+    metrics:
+      - reports/g06br2_phonon_convergence.json:
+          cache: false
+  g07a:
+    cmd: python -m genlc.run --stage g07a --params params.yaml
+    deps:
+      - src/genlc
+      - data/experimental
+      - research/literature/REFERENCES.bib
+    params:
+      - g07a
+    outs:
+      - artifacts/g07a
+    metrics:
+      - reports/g07a_data_validation.json:
+          cache: false
