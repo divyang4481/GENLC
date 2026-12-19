@@ -188,7 +188,10 @@ def _series_error(a: np.ndarray, b: np.ndarray) -> dict[str, float]:
 
 
 def run_g05c_baseline_check(report_path: str = "reports/g05b_validation.json") -> dict[str, Any]:
-    """T-G05C-01: Verify tracked G05B baseline JSON exists and capture key baseline metrics."""
+    """T-G05C-01: Inspect tracked G05B historical JSON report (NOT a fresh reproduction).
+
+    For a fresh clean-checkout reproduction of G05B/G05C/G06A, use `genlc.g06ar.reproduce_baselines`.
+    """
     p = Path(report_path)
     if not p.exists():
         return {"status": "FAIL", "reason": f"Missing baseline report {report_path}"}
@@ -196,6 +199,9 @@ def run_g05c_baseline_check(report_path: str = "reports/g05b_validation.json") -
     gates = {k: v.get("status") for k, v in data.get("scientific_gates", {}).items()}
     return {
         "status": "PASS",
+        "check_type": "HISTORICAL_REPORT_VERIFICATION",
+        "is_fresh_reproduction": False,
+        "note": "Reads historical JSON report only; does not re-execute G05B.",
         "baseline_profile": data.get("profile"),
         "baseline_commit": data.get("provenance", {}).get("git", {}).get("commit"),
         "baseline_python": data.get("provenance", {}).get("python_version"),

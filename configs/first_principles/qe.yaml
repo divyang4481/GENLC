@@ -1,0 +1,55 @@
+# Quantum ESPRESSO calculation settings for bulk diamond (G06B)
+runner:
+  executable: "pw.x"
+  use_wsl_on_windows: true
+  wsl_distro: "Ubuntu"
+  n_threads: 4
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_file: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06b/qe_work"
+scf:
+  ecutwfc_ry: 60.0
+  ecutrho_multiplier: 8.0
+  k_mesh: [6, 6, 6]
+  conv_thr: 1.0e-9
+  mixing_beta: 0.7
+  occupations: "fixed"
+convergence:
+  ecutwfc_sweep_ry: [30.0, 40.0, 50.0, 60.0, 70.0, 80.0]
+  k_mesh_sweep: [[2, 2, 2], [4, 4, 4], [6, 6, 6], [8, 8, 8]]
+  energy_tol_mev_per_atom: 1.0
+eos:
+  lattice_scales: [0.97, 0.985, 0.995, 1.0, 1.005, 1.015, 1.03]
+bands:
+  n_points_per_segment: 20
+  n_bands: 8
+  path_labels: ["Gamma", "X", "W", "K", "Gamma", "L"]
+  path_coords:
+    - [0.0, 0.0, 0.0]
+    - [0.5, 0.0, 0.5]
+    - [0.5, 0.25, 0.75]
+    - [0.375, 0.375, 0.75]
+    - [0.0, 0.0, 0.0]
+    - [0.5, 0.5, 0.5]
+profiles:
+  smoke:
+    ecutwfc_ry: 40.0
+    k_mesh: [4, 4, 4]
+    ecutwfc_sweep_ry: [30.0, 40.0]
+    k_mesh_sweep: [[2, 2, 2], [4, 4, 4]]
+    lattice_scales: [0.985, 1.0, 1.015]
+    n_points_per_segment: 8
+  standard:
+    ecutwfc_ry: 60.0
+    k_mesh: [6, 6, 6]
+    ecutwfc_sweep_ry: [30.0, 40.0, 50.0, 60.0, 70.0]
+    k_mesh_sweep: [[2, 2, 2], [4, 4, 4], [6, 6, 6], [8, 8, 8]]
+    lattice_scales: [0.97, 0.985, 0.995, 1.0, 1.005, 1.015, 1.03]
+    n_points_per_segment: 16
+  extended:
+    ecutwfc_ry: 80.0
+    k_mesh: [8, 8, 8]
+    ecutwfc_sweep_ry: [30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0]
+    k_mesh_sweep: [[2, 2, 2], [4, 4, 4], [6, 6, 6], [8, 8, 8], [10, 10, 10]]
+    lattice_scales: [0.96, 0.975, 0.985, 0.995, 1.0, 1.005, 1.015, 1.025, 1.04]
+    n_points_per_segment: 24

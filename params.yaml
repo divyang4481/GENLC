@@ -257,3 +257,32 @@ g06a:
   registry_path: "configs/materials/diamond_nv_registry.yaml"
   benchmarks_path: "configs/materials/diamond_nv_benchmarks.yaml"
   dft_output_dir: "artifacts/g06a/dft_inputs"
+g06ar:
+  registry_path: "configs/materials/diamond_nv_registry.yaml"
+  calibration_path: "data/experimental/calibration/diamond_nv_calibration.yaml"
+  validation_path: "data/experimental/validation/diamond_nv_validation.yaml"
+  seed: 42
+  run_baseline_repro: true
+g05d:
+  active_profile: standard
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.00
+  g_en: 0.25
+  kappa_ref: 0.35
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph: 0.05
+  gamma_phi: 0.02
+  t_max: 30.0
+  n_times: 61
+  bench_t_max: 20.0
+  bench_n_times: 41
+  mcwf_t_max: 15.0
+  mcwf_n_times: 31
+g06b:
+  active_profile: standard
+  material_config: "configs/materials/bulk_diamond.yaml"
+  qe_config: "configs/first_principles/qe.yaml"
+  phonopy_config: "configs/first_principles/phonopy.yaml"

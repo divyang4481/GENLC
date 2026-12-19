@@ -17,6 +17,10 @@ __pycache__/
 /artifacts/g05b/
 /artifacts/g05c/
 /artifacts/g06a/
+/artifacts/g06ar/
+/artifacts/g05d/
+/artifacts/g06b/
+/data/pseudopotentials/*.UPF
 /data/raw/*
 !/data/raw/.gitkeep
 /data/processed/*

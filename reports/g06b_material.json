@@ -1,0 +1,431 @@
+{
+  "milestone": "G06B",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T01:52:09.516700+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "71a7b92684014d9dcde83b7362101342adf55ae3",
+      "branch": "g06ar-g05d-g06b-execution",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 139.50893880001968,
+    "peak_traced_mb": 0.8274431228637695,
+    "rss_after_mb": 190.1953125
+  },
+  "runtime_detection": {
+    "available": true,
+    "mode": "wsl2",
+    "pw_x": "/opt/qe_env/bin/pw.x",
+    "wsl_distro": "Ubuntu",
+    "version_line": "Program PWSCF v.7.6 starts on 19Dec2026 at  1:52:23"
+  },
+  "pseudopotential": {
+    "exists": true,
+    "path": "data\\pseudopotentials\\C.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "size_bytes": 858332,
+    "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657",
+    "is_upf": true
+  },
+  "scientific_gates": {
+    "G06B_1_qe_scf_and_convergence": {
+      "status": "UNRESOLVED",
+      "detail": "ecut diff=2.689 meV/at, k diff=4.260 meV/at (tol 1.0)."
+    },
+    "G06B_2_eos_lattice_and_bulk_modulus": {
+      "status": "PASS",
+      "detail": "a0=3.5732 A (exp 3.567), B0=433.7 GPa (exp 442.0)."
+    },
+    "G06B_3_electronic_band_structure": {
+      "status": "PASS",
+      "detail": "PBE indirect KS gap=4.135 eV (exp QP 5.47 eV; systematic underestimate expected)."
+    },
+    "G06B_4_phonopy_dispersion_and_stability": {
+      "status": "PASS",
+      "detail": "Gamma opt=1290.3 cm^-1 (exp 1332.5), stable=True, ASR=True."
+    },
+    "G06B_5_physical_material_graph": {
+      "status": "PASS",
+      "detail": "16 atoms, 48 DOFs, long-range/NN ratio=0.404."
+    }
+  },
+  "convergence": {
+    "ecut_sweep": [
+      {
+        "ecutwfc_ry": 30.0,
+        "energy_per_atom_ev": -250.61466823737,
+        "pressure_gpa": -11.932
+      },
+      {
+        "ecutwfc_ry": 40.0,
+        "energy_per_atom_ev": -250.7306154779649,
+        "pressure_gpa": 2.177
+      },
+      {
+        "ecutwfc_ry": 50.0,
+        "energy_per_atom_ev": -250.7351064451509,
+        "pressure_gpa": 3.1010000000000004
+      },
+      {
+        "ecutwfc_ry": 60.0,
+        "energy_per_atom_ev": -250.7381724200677,
+        "pressure_gpa": 2.9480000000000004
+      },
+      {
+        "ecutwfc_ry": 70.0,
+        "energy_per_atom_ev": -250.7408609730573,
+        "pressure_gpa": 3.1420000000000003
+      }
+    ],
+    "ecut_summary": {
+      "converged": false,
+      "tolerance_mev_per_atom": 1.0,
+      "last_diff_mev_per_atom": 2.688552989595337,
+      "diffs_mev_per_atom": [
+        115.9472405948909,
+        4.490967186022317,
+        3.0659749167971313,
+        2.688552989595337
+      ]
+    },
+    "k_sweep": [
+      {
+        "k_mesh": [
+          2,
+          2,
+          2
+        ],
+        "energy_per_atom_ev": -249.20869706726148,
+        "pressure_gpa": 33.198
+      },
+      {
+        "k_mesh": [
+          4,
+          4,
+          4
+        ],
+        "energy_per_atom_ev": -250.7381724200677,
+        "pressure_gpa": 2.9480000000000004
+      },
+      {
+        "k_mesh": [
+          6,
+          6,
+          6
+        ],
+        "energy_per_atom_ev": -250.79986478242378,
+        "pressure_gpa": 1.8920000000000003
+      },
+      {
+        "k_mesh": [
+          8,
+          8,
+          8
+        ],
+        "energy_per_atom_ev": -250.80412526916834,
+        "pressure_gpa": 1.8250000000000002
+      }
+    ],
+    "k_summary": {
+      "converged": false,
+      "tolerance_mev_per_atom": 1.0,
+      "last_diff_mev_per_atom": 4.260486744577065,
+      "diffs_mev_per_atom": [
+        1529.4753528062429,
+        61.692362356057856,
+        4.260486744577065
+      ]
+    }
+  },
+  "eos": {
+    "points": [
+      {
+        "scale": 0.97,
+        "a_angstrom": 3.45999,
+        "volume_angstrom3": 10.355344213259496,
+        "total_energy_ev": -501.44788608394396,
+        "pressure_gpa": 49.657000000000004
+      },
+      {
+        "scale": 0.985,
+        "a_angstrom": 3.5134950000000003,
+        "volume_angstrom3": 10.843213978851193,
+        "total_energy_ev": -501.5595007956493,
+        "pressure_gpa": 23.686000000000003
+      },
+      {
+        "scale": 0.995,
+        "a_angstrom": 3.5491650000000003,
+        "volume_angstrom3": 11.17682829059102,
+        "total_energy_ev": -501.59373612097,
+        "pressure_gpa": 8.728
+      },
+      {
+        "scale": 1.0,
+        "a_angstrom": 3.567,
+        "volume_angstrom3": 11.34617131575,
+        "total_energy_ev": -501.59972956484756,
+        "pressure_gpa": 1.8920000000000003
+      },
+      {
+        "scale": 1.005,
+        "a_angstrom": 3.584835,
+        "volume_angstrom3": 11.517216266606347,
+        "total_energy_ev": -501.5986914504623,
+        "pressure_gpa": -4.543
+      },
+      {
+        "scale": 1.015,
+        "a_angstrom": 3.6205049999999996,
+        "volume_angstrom3": 11.86444598392507,
+        "total_energy_ev": -501.5765545795804,
+        "pressure_gpa": -16.288
+      },
+      {
+        "scale": 1.03,
+        "a_angstrom": 3.6740100000000004,
+        "volume_angstrom3": 12.398267743345555,
+        "total_energy_ev": -501.4976003342168,
+        "pressure_gpa": -31.345
+      }
+    ],
+    "birch_murnaghan_fit": {
+      "e0_ev_per_cell": -501.6001221608417,
+      "v0_angstrom3_per_cell": 11.40519959631974,
+      "a0_angstrom": 3.5731750578882675,
+      "b0_gpa": 433.74698185865,
+      "b_prime": 3.7364966231381374,
+      "rmse_ev": 2.8898517073361674e-05
+    }
+  },
+  "scf_equilibrium": {
+    "total_energy_ry": -36.86692854,
+    "total_energy_ev": -501.60011610258925,
+    "energy_per_atom_ev": -250.80005805129463,
+    "pressure_gpa": -0.379,
+    "forces_ev_per_angstrom": [
+      [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    ],
+    "max_force_ev_per_angstrom": 0.0,
+    "homo_ev": 13.257,
+    "lumo_ev": 17.4116,
+    "kohn_sham_gap_ev": 4.1546,
+    "job_done": true
+  },
+  "electronic_bands": {
+    "summary": {
+      "n_kpoints": 81,
+      "n_bands": 8,
+      "vbm_ev": 13.2571,
+      "cbm_ev": 17.3919,
+      "vbm_k_index": 0,
+      "cbm_k_index": 12,
+      "indirect_ks_gap_ev": 4.1348,
+      "min_direct_ks_gap_ev": 5.5877,
+      "min_direct_k_index": 0,
+      "is_indirect": true,
+      "caveat": "DFT-PBE Kohn-Sham band gap systematically underestimates the 5.47 eV quasiparticle gap."
+    },
+    "path_labels": [
+      "Gamma",
+      "X",
+      "W",
+      "K",
+      "Gamma",
+      "L"
+    ]
+  },
+  "phonons": {
+    "status": "PASS",
+    "summary": {
+      "acoustic_gamma_freqs_thz": [
+        -4.778896556425758e-07,
+        0.0,
+        1.0633720171255741e-07
+      ],
+      "optical_gamma_freqs_thz": [
+        38.68304271292698,
+        38.68304271292698,
+        38.68304271292698
+      ],
+      "acoustic_gamma_max_abs_thz": 4.778896556425758e-07,
+      "optical_gamma_mean_thz": 38.68304271292698,
+      "optical_gamma_mean_cm_inv": 1290.3274142048954,
+      "optical_gamma_degeneracy_spread_thz": 0.0,
+      "min_freq_all_q_thz": -2.2542726246076384e-07,
+      "max_freq_all_q_thz": 39.5298775051819,
+      "dynamically_stable": true,
+      "asr_satisfied": true,
+      "asr_max_residual_ev_a2": 1.5987211554602254e-14
+    },
+    "n_displacements": 1,
+    "supercell_n_atoms": 16,
+    "band_labels": [
+      "Gamma",
+      "X",
+      "W",
+      "K",
+      "Gamma",
+      "L"
+    ]
+  },
+  "material_graph": {
+    "n_atoms": 16,
+    "n_degrees_of_freedom": 48,
+    "n_nn_bonds": 32,
+    "mean_coordination": 4.0,
+    "mean_nn_distance_angstrom": 1.547230186150086,
+    "fc_nn_mean_ev_a2": 17.825210953845612,
+    "fc_non_nn_max_ev_a2": 7.2095222442893725,
+    "fc_non_nn_mean_ev_a2": 4.315891865431692,
+    "long_range_over_nn_ratio": 0.4044564893485308,
+    "physical_freqs_thz": [
+      -5.17857133195446e-07,
+      4.2597165660424675e-07,
+      7.120888731071778e-07,
+      16.32959684408277,
+      16.329596844082776,
+      16.32959684408279,
+      16.32959684408279,
+      16.32959684408279,
+      16.329596844082793,
+      16.329596844082804,
+      16.329596844082825,
+      23.382965714056223,
+      23.38296571405623,
+      23.382965714056237,
+      23.382965714056244,
+      23.382965714056244,
+      23.38296571405625,
+      31.11042993227672,
+      31.110429932276727,
+      31.11042993227673,
+      31.110429932276734,
+      31.63006412013402,
+      31.630064120134026,
+      31.630064120134026,
+      31.630064120134026,
+      31.630064120134026,
+      31.630064120134026,
+      35.711470300517036,
+      35.71147030051704,
+      35.71147030051704,
+      35.71147030051705,
+      35.71147030051706,
+      35.711470300517064,
+      35.76067545960146,
+      35.760675459601465,
+      35.760675459601465,
+      35.760675459601465,
+      35.760675459601465,
+      35.76067545960147,
+      35.76067545960148,
+      35.76067545960148,
+      37.358063852834285,
+      37.3580638528343,
+      37.3580638528343,
+      37.35806385283431,
+      38.68304271292698,
+      38.683042712926984,
+      38.683042712926984
+    ],
+    "abstract_laplacian_eigs": [
+      -2.220446049250313e-16,
+      1.9999999999999971,
+      1.9999999999999996,
+      2.0,
+      2.0,
+      3.9999999999999987,
+      4.0,
+      4.0,
+      4.0,
+      4.000000000000001,
+      4.000000000000002,
+      5.9999999999999964,
+      6.0,
+      6.0,
+      6.000000000000002,
+      8.0
+    ],
+    "fc_weighted_laplacian_eigs": [
+      -1.9912348679651526e-14,
+      85.58294067723386,
+      85.58294067723388,
+      85.58294067723389,
+      85.58294067723396,
+      132.49695937813388,
+      132.49695937813397,
+      132.49695937813405,
+      132.49695937813405,
+      132.49695937813408,
+      132.49695937813414,
+      149.64156284763823,
+      153.36384688417957,
+      153.36384688417957,
+      153.3638468841797,
+      153.36384688417974
+    ],
+    "coupling_interface_schema": {
+      "physical_electronic_hamiltonian": "POPULATED_G06AR_DIAMOND_NV_3A2",
+      "hyperfine_tensors_nv_frame": "POPULATED_G06AR_NON_AXIAL_13C_AND_14N_15N",
+      "bulk_phonon_modes_thz": "POPULATED_G06B_QE_PHONOPY",
+      "nv_defect_spin_phonon_matrix_elements": "PLACEHOLDER_NOT_RUN_REQUIRES_G06C",
+      "spectral_density_j_omega_nv": "PLACEHOLDER_NOT_RUN_REQUIRES_G06C"
+    },
+    "caveat": "Abstract unweighted graph Laplacian (1 DOF/site, nearest-neighbor) cannot reproduce the 3N-DOF tensorial dynamical matrix, acoustic/optical branches, or long-range force constants."
+  },
+  "benchmark_comparison": {
+    "lattice_constant_a0": {
+      "dft_pbe_angstrom": 3.5731750578882675,
+      "exp_angstrom": 3.567,
+      "rel_err": 0.0017311628506496586,
+      "tol_rel": 0.015,
+      "pass": true
+    },
+    "bulk_modulus_b0": {
+      "dft_pbe_gpa": 433.74698185865,
+      "exp_gpa": 442.0,
+      "rel_err": 0.018671986745135805,
+      "tol_rel": 0.1,
+      "pass": true
+    },
+    "optical_phonon_gamma": {
+      "dft_pbe_cm_inv": 1290.3274142048954,
+      "exp_cm_inv": 1332.5,
+      "rel_err": 0.03164922010889653,
+      "tol_rel": 0.04,
+      "pass": true
+    },
+    "indirect_band_gap_diagnostic": {
+      "dft_pbe_ks_gap_ev": 4.1348,
+      "exp_qp_gap_ev": 5.47,
+      "underestimate_ev": 1.3351999999999995,
+      "note": "Kohn-Sham DFT-PBE gap is systematically below quasiparticle gap; NOT equated with 5.47 eV."
+    }
+  }
+}
