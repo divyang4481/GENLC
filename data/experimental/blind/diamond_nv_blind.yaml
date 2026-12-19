@@ -1,0 +1,19 @@
+# Blind Evaluation Split (Frozen — G07A)
+# Do NOT copy validation or calibration constants into this file.
+# Add held-out, independently digitized experimental curves here ONLY before running
+# blind model evaluation. Currently explicitly marked DATA_UNAVAILABLE.
+schema_version: "1.0"
+material_id: "diamond_nv_minus"
+dataset_role: "BLIND_EVALUATION"
+
+records:
+  - id: BLIND-ODMR-ANGLE-CURVE
+    classification: "DATA_UNAVAILABLE"
+    observable: "Held-out angle-dependent ODMR transition curve with experimental error bars"
+    value: null
+    uncertainty: null
+    digitization_uncertainty: null
+    unit: "Hz"
+    doi: null
+    source_location: null
+    notes: "Awaiting open-licensed experimental dataset for blind evaluation."

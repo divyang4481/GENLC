@@ -110,7 +110,19 @@ flowchart TD
 | **G06A-R sensing** | AC Hahn-echo (simulated shot-noise) | **`7.31 nT/√Hz`** (`T₂=1.8 ms` input) | `4.0 ± 1.0 nT/√Hz` (measured) | **PASS** [`g06ar_validation.json`](reports/g06ar_validation.json) |
 | **G05D solver** | Matrix-free RK45 / Arnoldi vs QuTiP | **`1.14e-9` / `1.46e-9`** (`9.59×` smaller operator) | `< 1e-6` | **PASS** [`g05d_convergence.json`](reports/g05d_convergence.json) |
 | **G05D-R bath audit** | Secular Gibbs `‖L(ρ_G)‖_F` | **`~4–5e-16`** across `T ∈ {0.3, 1.0, 2.5}` | `< 1e-10` | **PASS** [`g05dr_joint_convergence.json`](reports/g05dr_joint_convergence.json) |
-| **G05D-R MCWF bias** | `C(⟨ρ_en⟩)` vs `⟨C(|ψ⟩)⟩` | **`0.0428`** vs exact **`0.0419`** (biased: `0.1274`, `3.04×`!) | Reconstruct $\rho_{en}$ first | **VERIFIED** [`g05dr_joint_convergence.json`](reports/g05dr_joint_convergence.json) |
+| **G05D-R2 quadrature** | Direct ODE accumulator vs grid | `0.413466`; `N=481` trapz err **`1.33e-7`**, Simpson **`1.33e-11`** | `≤ 1e-3` | **PASS** [`g05dr2_quantum_closure.json`](reports/g05dr2_quantum_closure.json) |
+| **G05D-R2 MCWF (3000 traj)** | `⟨ρ_en⟩` concurrence / `p_e` / `I(e:n)` | **`0.0424`** vs `0.0434`, `p_e` err **`0.00015`** (biased `2.88×`) | `≤ 0.01` | **PASS** [`g05dr2_quantum_closure.json`](reports/g05dr2_quantum_closure.json) |
+| **G06C-R NV⁻ ground state** | 63-atom triplet vs singlet | `M_tot=2.00 μ_B`, **`E(S=0)−E(S=1) = +0.5825 eV`** | $S=1$ ground state | **PASS** [`g06cr_defect_results.json`](reports/g06cr_defect_results.json) |
+| **G06C-R NV⁻ relaxation** | BFGS (5 steps), exact $C_{3v}$ | **`ΔE = −0.9882 eV`**, `V–N +10.0%`, `V–C +7.9%`, `F_max = 3.1e-4 eV/Å` | Converged $C_{3v}$ | **PASS** [`g06cr_defect_results.json`](reports/g06cr_defect_results.json) |
+| **G06C-R NV⁻ spin & levels** | `projwfc.x` / `pp.x` / `45→60 Ry` | `N=0.0026 μ_B`, **`3×C₁=0.5480 μ_B`**; cube `2.0000 μ_B`; `<0.6 meV` shift | Localized $^3A_2$ | **PASS** [`g06cr_defect_results.json`](reports/g06cr_defect_results.json) |
+| **G06C-R local modes** | 4-atom partial Hessian (approx.) | `654.3 cm⁻¹` (`98%` N, `PR=0.260`), `−18.2%` N softening | Clamped-host core | **APPROX** [`g06cr_defect_results.json`](reports/g06cr_defect_results.json) |
+| **G06B-R2 matched phonons** | `16` vs `54` atom at `60 Ry` | `Γ` diff `0.27 cm⁻¹`, **BZ RMSE `0.810 THz`**; `54`-atom `LR/NN = 0.228` | `< 0.5 THz` BZ | **UNRESOLVED** [`g06br2_phonon_convergence.json`](reports/g06br2_phonon_convergence.json) |
+| **G07A literature & splits** | Live CrossRef + SHA-256 freeze | **`41/41`** DOIs resolved, **2 mismatches fixed**, **`0`** leakage | Non-circular splits | **PARTIAL** [`g07a_data_validation.json`](reports/g07a_data_validation.json) |
+
+![G06C-R NV- Relaxation and Lowdin Spin Localization](docs/assets/plots/g06cr_nv_relax_and_spin.svg)
+![G05D-R2 Time-Grid Quadrature Error Decomposition](docs/assets/plots/g05dr2_quadrature_error.svg)
+![G05D-R2 Extended Joint Frontier](docs/assets/plots/g05dr2_joint_frontier.svg)
+![G06B-R2 54-Atom Shell Force-Constant Decay](docs/assets/plots/g06br2_shell_fc_decay.svg)
 
 ![Bulk Diamond DFT Convergence](docs/assets/plots/dft_convergence.svg)
 ![First-Shell 13C Hyperfine Tensor vs Axial Proxy](docs/assets/plots/hyperfine_angle_sweep.svg)
@@ -123,9 +135,10 @@ GENLC treats null and unresolved results as first-class scientific evidence:
 
 - **Null result — topology vs spectral density (G03–G05C):** Matched-parameter `torus`, `honeycomb`, `kagome`, and degree-regular random graphs pass TOST equivalence (`±5%`); adding topology descriptors degrades `LOGO-CV R²` (`-0.0016`).
 - **Falsified proxy — Laplacian vs dynamical matrix (G06B):** Scalar NN graph Laplacian cannot capture diamond's 48-DOF tensorial phonon modes or `0.404` non-NN coupling ratio.
-- **Unresolved — joint `(M, N_ph)` open-system convergence (G05D-R):** Prior G05D passed mode convergence at fixed `N_ph=3` (`M=4→5`, `Δp_e = 0.00995`), **but** at `M=5`, `N_ph=2→3` shifts `p_e` by `0.02945 > 0.01`. In G05D-R, `M=1..4` converge along `N_ph`, but `N_ph=4` mode sweep `M=3→4` shifts `p_e` by `0.01599 > 0.01` → honestly **`UNRESOLVED`**.
-- **Tolerance mismatch audited (G05D-R / G06A-R):** `G06AR.md` specified `1e-10 Hz` symmetry / `1e-8 Hz` eigenvalue invariance, at or below IEEE-754 float64 rounding (`5.88e-8 Hz` for `‖A_PAS‖_F = 2.65e8 Hz`). Relative tolerance `rtol = 1e-14` is proposed without editing historical reports.
-- **Missing / resource-limited (G06C, G07):** `gipaw.x` absent locally (ab initio hyperfine tensors `NOT_RUN`); 63-atom NV⁻ full/partial Hessian (`RESOURCE_LIMIT` on 4-core/7.8 GiB WSL2); digitized off-axis ODMR table & ab initio $T_1(T)$ (`DATA_UNAVAILABLE`).
+- **Unresolved — joint `(M, N_ph)` open-system convergence (G05D-R / G05D-R2):** Extended to `(M=4, N_ph=5)` (`d=504`, MCWF), `(M=5, N_ph=4)` (`d=504`, MCWF), and `(M=6, N_ph=3)` (`d=336`, exact RK4, `Δp_e = 0.00341`). Fixed-mode `M=5` (`N_ph=3→4`: `0.00228 ≤ 0.01`) passes, **but** at `N_ph=4`, `M=4→5` shifts `p_e` by **`0.01096 > 0.01`** (MCWF SEM `0.0036`) → honestly **`UNRESOLVED`**. `(5,5)` (`d=1008`) & `(6,4)` (`d=840`) guarded as `RESOURCE_LIMIT`.
+- **Unresolved — full-BZ supercell finite-size phonon effect (G06B-R2):** At matched `60 Ry`, `16`-atom vs `54`-atom diamond agree to `0.27 cm⁻¹` at `Γ` **but** differ by **`0.810 THz` RMSE** (`max 2.011 THz`) across `205` BZ q-points (`57×` larger than the `60→70 Ry` cutoff shift!). `16`-atom also inflated 2nd-shell force constants (`long-range/NN = 0.404` vs `0.228` in `54`-atom). `128`-atom `4×4×4` is `RESOURCE_LIMIT`.
+- **Fixed citation mismatches (G07A):** Live CrossRef audit caught and replaced two inherited DOI mismatches: `Clark1959` (`10.1098/rspa.1959.0202`, graphite) → `Clark1964` (`10.1098/rspa.1964.0025`, diamond) and `PRB 83, 125204` (InN) → `Jacques2009` (`10.1103/PhysRevLett.102.057403`, NV⁻ GSLAC).
+- **Method unavailable / resource-limited (G06C-R, G07A):** `gipaw.x` absent locally (ab initio hyperfine tensors `METHOD_UNAVAILABLE`, though both UPFs support GIPAW); spin–spin dipolar ZFS & `dD/dQ` unavailable in standard `pw.x`; full 63-atom NV⁻ Hessian `RESOURCE_LIMIT` (`~3.93 h`); digitized off-axis ODMR, strain curves & blind evaluation tables (`DATA_UNAVAILABLE`).
 - **GPU reality check (G05D):** RTX 4050 CUDA matched CPU to `2.84e-16` but ran slower than CPU sparse BLAS for $d \le 80$ (`0.20×` at $d=80$).
 
 ![Open-System Joint Convergence Sweep](docs/assets/plots/quantum_joint_convergence.svg)
@@ -194,14 +207,17 @@ python -m unittest discover -s tests -v
 
 ### First-Principles DFT & Phonons (WSL2 Ubuntu 24.04)
 
-Requires Quantum ESPRESSO v7.6 (`/opt/qe_env/bin/pw.x`, `dos.x`), `phonopy 2.21.2`, and checksum-verified PSlibrary UPFs in `data/pseudopotentials/` (gitignored):
+Requires Quantum ESPRESSO v7.6 (`/opt/qe_env/bin/pw.x`, `dos.x`, `projwfc.x`, `pp.x`), `phonopy 2.21.2`, and checksum-verified PSlibrary 1.0.0 PAW UPFs in `data/pseudopotentials/` (gitignored):
 - `C.pbe-n-kjpaw_psl.1.0.0.UPF` (`sha256: 8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657`)
+- `N.pbe-n-kjpaw_psl.1.0.0.UPF` (`sha256: abe5bd581a36b8873ea610a60244f5609cc3c8f2044ae382b8bff0142616fd2c`)
 
 ```powershell
 $env:PYTHONPATH='src'
-python -m genlc.run --params params.yaml --stage g06br --profile standard
-python -m genlc.run --params params.yaml --stage g05dr --profile standard
-python -m genlc.run --params params.yaml --stage g06c  --profile standard
+python -m genlc.run --params params.yaml --stage g06cr  --profile standard
+python -m genlc.run --params params.yaml --stage g05dr2 --profile standard
+python -m genlc.run --params params.yaml --stage g06br2 --profile standard
+python -m genlc.run --params params.yaml --stage g07a   --profile standard
+python scripts/audit_references_crossref.py
 python scripts/generate_research_figures.py
 ```
 
@@ -214,13 +230,19 @@ Stages gracefully return `NOT_RUN` when external binaries or UPFs are absent, ke
 | # | Notebook | Focus |
 |---|---|---|
 | 01–02 | `01_geometry.ipynb`, `02_hybrid.ipynb` | Abstract Laplacians & 3-mode hybrid model (G01–G02) |
-| 03–06 | `03_geometry_coupling.ipynb` … `06_convergence_analysis.ipynb` | Coupling, many-body, open systems & G05B validation |
+| 03–06 | `03_geometry_coupling.ipynb`, `04_manybody.ipynb`, `05_open_systems.ipynb`, `06_convergence_analysis.ipynb` | Coupling, many-body, open systems & G05B validation |
 | 07–08 | `07_g05c_numerical_closure.ipynb`, `08_g06a_diamond_nv.ipynb` | Exact $M^*=8$ closure & diamond $\text{NV}^-$ reference |
 | 09–10 | `09_independent_validation.ipynb`, `10_open_system_closure.ipynb` | Non-circular 1σ validation (G06A-R) & MCWF closure (G05D) |
 | 11–13 | `11_diamond_dft.ipynb`, `12_diamond_phonons.ipynb`, `13_physical_material_graph.ipynb` | Bulk diamond DFT, phonons & material graph (G06B) |
 | 14 | [`14_bulk_convergence.ipynb`](notebooks/14_bulk_convergence.ipynb) | Extended cutoff, k-mesh, DOS & 54-atom phonons (G06B-R) |
 | 15 | [`15_quantum_joint_convergence.ipynb`](notebooks/15_quantum_joint_convergence.ipynb) | Joint `(M, N_ph)` sweep & tolerance audit (G05D-R) |
 | 16–17 | [`16_nv_defect_structure.ipynb`](notebooks/16_nv_defect_structure.ipynb), [`17_local_vibrational_modes.ipynb`](notebooks/17_local_vibrational_modes.ipynb) | 63-atom $\text{NV}^-$ geometry & spectral coupling interface (G06C) |
+| 18 | [`18_nv_defect_electronic_structure.ipynb`](notebooks/18_nv_defect_electronic_structure.ipynb) | Live $\text{NV}^-$ triplet/singlet, $a_1/e$ levels & Löwdin spin (G06C-R) |
+| 19 | [`19_nv_defect_relaxation.ipynb`](notebooks/19_nv_defect_relaxation.ipynb) | BFGS structural relaxation & exact $C_{3v}$ breathing (G06C-R) |
+| 20 | [`20_nv_local_spectral_environment.ipynb`](notebooks/20_nv_local_spectral_environment.ipynb) | Embedded 4-atom partial Hessian & spectral interface v2.0 (G06C-R) |
+| 21 | [`21_quantum_convergence.ipynb`](notebooks/21_quantum_convergence.ipynb) | Time-grid quadrature, joint `(M, N_ph)` & mixed-state correlations (G05D-R2) |
+| 22 | [`22_phonon_convergence.ipynb`](notebooks/22_phonon_convergence.ipynb) | Matched `60 Ry` 16 vs 54 BZ convergence & shell FC decay (G06B-R2) |
+| 23 | [`23_experimental_benchmark.ipynb`](notebooks/23_experimental_benchmark.ipynb) | CrossRef audit, frozen splits & SiC/hBN comparison (G07A) |
 
 ---
 
@@ -249,4 +271,6 @@ All agent clients share canonical policy in [`AGENTS.md`](AGENTS.md) and Git-tra
 
 ---
 
-*For academic references and BibTeX entries, see [research/literature/REFERENCES.md](research/literature/REFERENCES.md) and [REFERENCES.bib](research/literature/REFERENCES.bib).*
+- Theory chapters: **`docs/theory/00..10_*.md`** (11 chapters) and [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md).
+- CI workflows: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (lightweight unit tests & non-DFT stages), [`docs-validation.yml`](.github/workflows/docs-validation.yml) (docs & consistency), [`local-dft-manual.yml`](.github/workflows/local-dft-manual.yml) (manual self-hosted DFT reproduction).
+- Alternative host literature comparison: [`research/literature/MATERIAL_COMPARISON.md`](research/literature/MATERIAL_COMPARISON.md) (Diamond $\text{NV}^-$, 4H-SiC, hBN).

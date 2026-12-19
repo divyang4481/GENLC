@@ -48,9 +48,9 @@ records:
     unit: "T"
     conditions: "B || [111] near GSLAC (102.24 mT vs 102.41 mT center-of-mass)"
     material_isotope: "14NV- in single-crystal diamond"
-    doi: "10.1103/PhysRevB.83.125204"
-    url: "https://doi.org/10.1103/PhysRevB.83.125204"
-    source_location: "He et al. / Jacques et al. PRL 102, 057403 (2009); cross-check van Oort & Glasbeek"
+    doi: "10.1103/PhysRevLett.102.057403"
+    url: "https://doi.org/10.1103/PhysRevLett.102.057403"
+    source_location: "Jacques et al., PRL 102, 057403 (2009) — corrected from mismatched PRB 83, 125204 (InN paper) in G07A CrossRef audit"
     notes: "Tests exact full-Hamiltonian mixing near GSLAC; first-order shift is ~ P / gamma_e ≈ -0.179 mT for m_I=+1."
 
   - id: VAL-14N-SECOND-ORDER-A-PERP

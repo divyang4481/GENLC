@@ -151,3 +151,26 @@ Record date, experiment ID, commit (or uncommitted snapshot), config, command, e
 ## DOC-01 physics/math documentation & visual assets — 2026-12-19
 - Deliverables: rewritten `README.md` (17 sections), `CITATION.cff`, `docs/{index,architecture}.md`, `docs/theory/00..06_*.md`, updated `research/HYPOTHESIS.md`, created `research/{THEORETICAL_FRAMEWORK,EVIDENCE_MATRIX}.md`, `research/literature/{REFERENCES.md,REFERENCES.bib,LITERATURE_REVIEW.md}` (33 verified DOIs), 12 editable SVGs (`docs/assets/svg/`), 4 report-backed SVG plots (`docs/assets/plots/`), 2 Mermaid sources (`docs/assets/mermaid/`), `scripts/{generate_research_figures,validate_documentation}.py`.
 - Validation: `python scripts/validate_documentation.py` **PASS** (`35` MD files, `16` SVGs, `2` Mermaid files, `33` BibTeX entries).
+
+## G06C-R actual diamond NV⁻ defect physics — 2026-12-19
+- Branch & base commit: `g06cr-g05dr2-g07a` (off `main` `0efd123`).
+- Runtime: Conda `ml` Python 3.11.14 driving WSL2 Ubuntu 24.04 QE v7.6 (`pw.x`, `dos.x`, `projwfc.x`, `pp.x`; `gipaw.x` absent). Added `N.pbe-n-kjpaw_psl.1.0.0.UPF` (`867,018 B`, `sha256: abe5bd581a36b8873ea610a60244f5609cc3c8f2044ae382b8bff0142616fd2c`, gitignored, matching C PAW/PBE/`has_gipaw=true`).
+- Runtime/RAM: `2311.2 s` (`38m31s`), peak Python traced `24.3 MB`, RSS `93.7 MB`.
+- Gates: `G06CR_1..4` **PASS**, `G06CR_5` **PASS_PARTIAL_HESSIAN_APPROX** (full 63-atom Hessian `RESOURCE_LIMIT` ~`3.93 h`), `G06CR_6` **METHOD_UNAVAILABLE** (`gipaw.x`/ZFS/`dD/dQ`), `G06CR_7` **PASS**.
+- Key numbers: `E(S=0)-E(S=1) = +0.5825 eV`, `E(locinit)-E(uniform) = +0.41 μeV`, BFGS `5` steps (`ΔE_relax = -0.9882 eV`, `max |F| = 0.000311 eV/Å`, exact $C_{3v}$ `0.000000 Å` spread: `V-N +10.00%`, `V-C +7.92%`, `N` back-bond `-4.73%`), `45→60 Ry` defect levels shift `<0.6 meV`, `dos.x` `PASS` (`601 pts`), `projwfc.x` exact $C_{3v}$ Löwdin spin (`N=0.0026 μ_B`, `3×C1=0.5480 μ_B`, spilling `0.004`), `pp.x` spin cube `2.000013 μ_B` (`0.45%` vol frac). Embedded 4-atom partial Hessian (`12+12` SCFs): N `-18.2%`, 3×C `-15.7%` softening; localized modes `654.30 cm⁻¹` (`98%` N, `PR=0.260`), `663.29/663.30`, `711.63`, `925.13/925.13` (`99.1%` N, `PR=0.255`) vs pristine `954.5–1056.6 cm⁻¹`.
+- Outputs: `reports/g06cr_defect_results.json`, `research/experiments/G06CR.md`, `notebooks/18..20_*.ipynb`.
+
+## G05D-R2 quantum numerical closure — 2026-12-19
+- Runtime: Conda `ml` Python 3.11.14 CPU (`519.9 s`, peak traced `229.9 MB`, RSS `192.8 MB`). Preserves `g05d`, `g05dr`, `g06ar` reports untouched.
+- Gates: `G05DR2_1` **PASS** (ODE accumulator `0.413466`, `quad` diff `4.96e-14`; `61→121` failure diagnosed as arithmetic endpoint bias `0.002044` pred vs `0.002025` meas; `N=481` trapz `1.33e-7`, Simpson `1.33e-11`); `G05DR2_2` **UNRESOLVED** (`M=5 N_ph=3→4`: `0.00228`, `N_ph=3 M=5→6`: `0.00341`, **`N_ph=4 M=4→5`: `0.01096 > 0.01`**; `(5,5)`/`(6,4)` `RESOURCE_LIMIT`); `G05DR2_3` **PASS** (`3000`-traj `C(⟨ρ_en⟩)=0.0424` vs `0.0434`, biased `2.88×`; purity `0.4478`, entropy `1.4123`, MI `0.0454`); `G05DR2_4` **PASS** (`p_e` err `0.00015`, SEM `0.00061`, det RK4 `1.90e-10`); `G05DR2_5` **PASS** (`abs<=max(1e-12 Hz, 1e-14*||A||_F)`).
+- Outputs: `reports/g05dr2_quantum_closure.json`, `research/experiments/G05DR2.md`, `notebooks/21_quantum_convergence.ipynb`.
+
+## G06B-R2 matched phonon convergence & physical material graph — 2026-12-19
+- Runtime: Conda `ml` + WSL2 QE v7.6 + Phonopy 2.21.2 (`110.0 s`, peak traced `4.6 MB`). Preserves `g06b`, `g06br` reports untouched.
+- Gates: `G06BR2_1` **UNRESOLVED** (matched `60 Ry` `16` vs `54` atom: `Γ` diff `0.27 cm⁻¹`, **full-BZ RMSE `0.810 THz`**, `max 2.011 THz` — `57×` larger than `60→70 Ry` cutoff shift `0.014 THz`!; `128`-atom `RESOURCE_LIMIT`); `G06BR2_2` **PASS** (`0.005→0.01→0.02 Å` BZ RMSE `0.010/0.006 THz`); `G06BR2_3` **PASS** (`54`-atom `LR/NN=0.228` vs inflated `16`-atom `0.404`; NN-only `||ΔD||_F=0.218`, `3.176 THz` RMSE).
+- Outputs: `reports/g06br2_phonon_convergence.json`, `research/experiments/G06BR2.md`, `notebooks/22_phonon_convergence.ipynb`.
+
+## G07A literature audit, frozen splits & material comparison — 2026-12-19
+- Runtime: Live CrossRef API + `python -m genlc.run --stage g07a` (`0.19 s`).
+- Outcome: `41/41` DOIs resolved (`0` errors); **caught & fixed 2 real mismatches**: `Clark1959` (`10.1098/rspa.1959.0202`, graphite) → `Clark1964` (`10.1098/rspa.1964.0025`, diamond) and `PRB 83, 125204` (InN) → `Jacques2009` (`10.1103/PhysRevLett.102.057403`, NV⁻ GSLAC). `FREEZE_MANIFEST.json` SHA-256 hashes written (`0` leakage, `3` `DATA_UNAVAILABLE`). Added SiC/hBN comparison (`MATERIAL_COMPARISON.md`).
+- Outputs: `reports/g07a_data_validation.json`, `research/experiments/G07A.md`, `research/literature/{EXPERIMENTAL_DATASETS,MATERIAL_COMPARISON}.md`, `notebooks/23_experimental_benchmark.ipynb`.
