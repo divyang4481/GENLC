@@ -444,3 +444,361 @@ stages:
       hash: md5
       md5: afd242b8b0b1915099df4937f780f446
       size: 165149
+  g05c:
+    cmd: python -m genlc.run --stage g05c --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: dcf075492a051d754a7c83d1958d9da5.dir
+      size: 1880207
+      nfiles: 108
+    params:
+      params.yaml:
+        g05c:
+          active_profile: standard
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_ref: 0.35
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          g_n_symmetric: 0.4
+          gamma_ph: 0.05
+          gamma_phi: 0.02
+          t_max: 30.0
+          short_t_max: 10.0
+          n_times: 121
+          profiles:
+            smoke:
+              torus_modes_nph4:
+              - 3
+              - 4
+              - 5
+              - 6
+              exact_m_star_nph_sweep:
+              - 3
+              - 4
+              torus_modes_nph3:
+              - 3
+              - 4
+              - 6
+              fock_check_modes:
+              - 4
+              fock_check_cutoffs:
+              - 3
+              - 4
+              small_ref_sizes:
+              - 4
+              small_ref_nph:
+              - 3
+              - 4
+              open_grid_pairs:
+              - - 1
+                - 3
+              - - 2
+                - 3
+              - - 3
+                - 2
+              max_dim_eff_closed: 1200
+              max_estimated_mb: 500.0
+              max_dim_open: 80
+              max_est_open_mb: 400.0
+              spectral_kappa_grid:
+              - 0.08
+              - 0.35
+              n_test_graph_seeds: 3
+              t_max: 15.0
+              n_times: 61
+            standard:
+              torus_modes_nph4:
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+              exact_m_star_nph_sweep:
+              - 3
+              - 4
+              - 5
+              - 6
+              torus_modes_nph3:
+              - 4
+              - 6
+              - 8
+              - 10
+              fock_check_modes:
+              - 4
+              - 6
+              - 8
+              fock_check_cutoffs:
+              - 3
+              - 4
+              - 5
+              small_ref_sizes:
+              - 4
+              - 6
+              small_ref_nph:
+              - 3
+              - 4
+              - 5
+              open_grid_pairs:
+              - - 1
+                - 3
+              - - 1
+                - 4
+              - - 1
+                - 5
+              - - 2
+                - 3
+              - - 2
+                - 4
+              - - 2
+                - 5
+              - - 3
+                - 3
+              - - 3
+                - 4
+              - - 4
+                - 2
+              - - 4
+                - 3
+              max_dim_eff_closed: 7000
+              max_estimated_mb: 1500.0
+              max_dim_open: 160
+              max_est_open_mb: 1200.0
+              spectral_kappa_grid:
+              - 0.08
+              - 0.2
+              - 0.35
+              - 0.6
+              n_test_graph_seeds: 6
+            extended:
+              torus_modes_nph4:
+              - 3
+              - 4
+              - 5
+              - 6
+              - 7
+              - 8
+              - 9
+              - 10
+              - 12
+              exact_m_star_nph_sweep:
+              - 3
+              - 4
+              - 5
+              - 6
+              torus_modes_nph3:
+              - 4
+              - 6
+              - 8
+              - 10
+              - 12
+              fock_check_modes:
+              - 4
+              - 6
+              - 8
+              - 10
+              fock_check_cutoffs:
+              - 3
+              - 4
+              - 5
+              small_ref_sizes:
+              - 4
+              - 6
+              - 8
+              small_ref_nph:
+              - 3
+              - 4
+              - 5
+              open_grid_pairs:
+              - - 1
+                - 3
+              - - 1
+                - 4
+              - - 1
+                - 5
+              - - 2
+                - 3
+              - - 2
+                - 4
+              - - 2
+                - 5
+              - - 3
+                - 3
+              - - 3
+                - 4
+              - - 3
+                - 5
+              - - 4
+                - 2
+              - - 4
+                - 3
+              - - 4
+                - 4
+              max_dim_eff_closed: 12000
+              max_estimated_mb: 4000.0
+              max_dim_open: 220
+              max_est_open_mb: 2500.0
+              spectral_kappa_grid:
+              - 0.02
+              - 0.08
+              - 0.2
+              - 0.35
+              - 0.6
+              - 1.0
+              n_test_graph_seeds: 10
+    outs:
+    - path: artifacts/g05c
+      hash: md5
+      md5: 0d0ccc8ca07f02f55037fc7ad54cb36a.dir
+      size: 330339
+      nfiles: 1
+    - path: reports/g05c_closure.json
+      hash: md5
+      md5: ad77301a4c17f007bcc91c6ef52a0031
+      size: 119718
+  g06a:
+    cmd: python -m genlc.run --stage g06a --params params.yaml
+    deps:
+    - path: configs/materials
+      hash: md5
+      md5: 4f9e0fce71440fd570716a5bab2db29c.dir
+      size: 12814
+      nfiles: 3
+    - path: src/genlc
+      hash: md5
+      md5: dcf075492a051d754a7c83d1958d9da5.dir
+      size: 1880207
+      nfiles: 108
+    params:
+      params.yaml:
+        g06a:
+          registry_path: configs/materials/diamond_nv_registry.yaml
+          benchmarks_path: configs/materials/diamond_nv_benchmarks.yaml
+          dft_output_dir: artifacts/g06a/dft_inputs
+    outs:
+    - path: artifacts/g06a
+      hash: md5
+      md5: 9150807f7760822620b0c81cd90becd2.dir
+      size: 55404
+      nfiles: 4
+    - path: reports/g06a_nv_calibration.json
+      hash: md5
+      md5: 2416060714fb50035ec786e1e3c7fa0b
+      size: 18456
+  g06ar:
+    cmd: python -m genlc.run --stage g06ar --params params.yaml
+    deps:
+    - path: configs/materials
+      hash: md5
+      md5: 4f9e0fce71440fd570716a5bab2db29c.dir
+      size: 12814
+      nfiles: 3
+    - path: data/experimental
+      hash: md5
+      md5: 615eab97c7dc1ed80f727f4726877a1b.dir
+      size: 11164
+      nfiles: 2
+    - path: src/genlc
+      hash: md5
+      md5: dcf075492a051d754a7c83d1958d9da5.dir
+      size: 1880207
+      nfiles: 108
+    params:
+      params.yaml:
+        g06ar:
+          registry_path: configs/materials/diamond_nv_registry.yaml
+          calibration_path: 
+            data/experimental/calibration/diamond_nv_calibration.yaml
+          validation_path: 
+            data/experimental/validation/diamond_nv_validation.yaml
+          seed: 42
+          run_baseline_repro: true
+    outs:
+    - path: artifacts/g06ar
+      hash: md5
+      md5: 516735adb02e45970b29a20478c8a1e6.dir
+      size: 35933
+      nfiles: 2
+    - path: reports/g06ar_validation.json
+      hash: md5
+      md5: b1a288421855fd813397e113f1039d31
+      size: 17480
+  g05d:
+    cmd: python -m genlc.run --stage g05d --params params.yaml
+    deps:
+    - path: src/genlc
+      hash: md5
+      md5: dcf075492a051d754a7c83d1958d9da5.dir
+      size: 1880207
+      nfiles: 108
+    params:
+      params.yaml:
+        g05d:
+          active_profile: standard
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_ref: 0.35
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          gamma_ph: 0.05
+          gamma_phi: 0.02
+          t_max: 30.0
+          n_times: 61
+          bench_t_max: 20.0
+          bench_n_times: 41
+          mcwf_t_max: 15.0
+          mcwf_n_times: 31
+    outs:
+    - path: artifacts/g05d
+      hash: md5
+      md5: 4ba53156a75e41038a99decf706a8f18.dir
+      size: 19184
+      nfiles: 1
+    - path: reports/g05d_convergence.json
+      hash: md5
+      md5: 8ae37684e013a476fda8f98aff31be37
+      size: 19184
+  g06b:
+    cmd: python -m genlc.run --stage g06b --params params.yaml
+    deps:
+    - path: configs/first_principles
+      hash: md5
+      md5: ddc071c1e87c51d26524ccf58b8fd00b.dir
+      size: 2659
+      nfiles: 2
+    - path: configs/materials/bulk_diamond.yaml
+      hash: md5
+      md5: dc9f60755afc356bef4a6ec9ca38de00
+      size: 2471
+    - path: src/genlc
+      hash: md5
+      md5: dcf075492a051d754a7c83d1958d9da5.dir
+      size: 1880207
+      nfiles: 108
+    params:
+      params.yaml:
+        g06b:
+          active_profile: standard
+          material_config: configs/materials/bulk_diamond.yaml
+          qe_config: configs/first_principles/qe.yaml
+          phonopy_config: configs/first_principles/phonopy.yaml
+    outs:
+    - path: artifacts/g06b
+      hash: md5
+      md5: 0470586c97e0491f93a60db6eb30f7b3.dir
+      size: 72750703
+      nfiles: 434
+    - path: reports/g06b_material.json
+      hash: md5
+      md5: 44ecbcd73191ebd9603dfb6eee545732
+      size: 12084

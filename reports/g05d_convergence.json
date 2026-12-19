@@ -1,0 +1,557 @@
+{
+  "milestone": "G05D",
+  "profile": "standard",
+  "provenance": {
+    "timestamp_utc": "2026-12-18T18:59:05.749635+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "71a7b92684014d9dcde83b7362101342adf55ae3",
+      "branch": "g06ar-g05d-g06b-execution",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 404.51427230000263,
+    "peak_traced_mb": 147.7625560760498,
+    "rss_after_mb": 832.10546875
+  },
+  "scientific_gates": {
+    "G05D_1_matrix_free_vs_qutip": {
+      "status": "PASS",
+      "detail": "Max density err RK45=1.14e-09, Arnoldi=1.46e-09 (tol 1e-6)."
+    },
+    "G05D_2_mcwf_trajectories_vs_exact": {
+      "status": "PASS",
+      "detail": "SEM log-log slope=-0.479 (expected -0.5); top-N err=0.0020."
+    },
+    "G05D_3_open_mode_closure_nph3": {
+      "status": "PASS",
+      "detail": "Modes [1, 2, 3, 4, 5] at N_ph=3: p_e last diff=0.009951185084360437, bell_c last diff=0.0007052934291641721 (tol 0.01)."
+    },
+    "G05D_4_physical_bath_thermodynamics": {
+      "status": "PASS",
+      "detail": "Secular Gibbs ||L(rho_G)||_F=5.01e-16 vs local_uniform=6.07e-03."
+    }
+  },
+  "solver_comparison": {
+    "status": "PASS",
+    "benchmark_dim": 24,
+    "parity_symmetry_check": {
+      "h_comm_fro": 0.0,
+      "h_parity_conserved": true,
+      "all_c_ops_commute": false,
+      "all_c_ops_definite_parity": true,
+      "block_diagonal_rho_closed": true,
+      "c_ops_checked": 4,
+      "per_op_sample": [
+        {
+          "index": 0,
+          "comm_fro": 1.7888543819998317,
+          "anticomm_fro": 0.0,
+          "parity_preserving": false,
+          "parity_flipping": true
+        },
+        {
+          "index": 1,
+          "comm_fro": 1.7888543819998317,
+          "anticomm_fro": 0.0,
+          "parity_preserving": false,
+          "parity_flipping": true
+        },
+        {
+          "index": 2,
+          "comm_fro": 0.0,
+          "anticomm_fro": 0.9797958971132713,
+          "parity_preserving": true,
+          "parity_flipping": false
+        },
+        {
+          "index": 3,
+          "comm_fro": 0.0,
+          "anticomm_fro": 0.9797958971132713,
+          "parity_preserving": true,
+          "parity_flipping": false
+        }
+      ]
+    },
+    "memory_comparison_bytes": {
+      "sparse_liouvillian_csr_bytes": 100148,
+      "matrix_free_operator_bytes": 10440,
+      "memory_reduction_factor": 9.59272030651341
+    },
+    "runtimes_s": {
+      "sparse_expm_multiply": 0.11303889998816885,
+      "matrix_free_rk45": 0.6223098000045866,
+      "matrix_free_rk4": 0.2265002999920398,
+      "matrix_free_arnoldi_krylov": 0.3677157999773044
+    },
+    "errors_vs_qutip": {
+      "rk45_max_density_diff": 1.1397683956103458e-09,
+      "rk45_vs_sparse_expm_diff": 8.587432677722607e-10,
+      "arnoldi_max_density_diff": 1.4629816729874592e-09,
+      "rk4_max_density_diff": 7.524311731578863e-07,
+      "rk45_max_obs_diff": 5.454467294496723e-10,
+      "arnoldi_max_obs_diff": 8.256965250419412e-10
+    },
+    "invariants": {
+      "rk45": {
+        "max_trace_error": 5.551115123125783e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0
+      },
+      "arnoldi": {
+        "max_trace_error": 8.881784197001252e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0
+      }
+    },
+    "cuda_benchmark_dim24": {
+      "available": true,
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "dim": 24,
+      "gpu_runtime_s": 1.4678072000097018,
+      "cpu_runtime_s": 0.08380709998891689,
+      "speedup_cpu_over_gpu": 0.057096803986492875,
+      "final_rho_fro_diff": 2.5732164186676016e-16,
+      "peak_vram_mb": 0.11376953125
+    },
+    "cuda_benchmark_dim80": {
+      "available": true,
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "dim": 80,
+      "gpu_runtime_s": 0.8954379000060726,
+      "cpu_runtime_s": 0.17716110000037588,
+      "speedup_cpu_over_gpu": 0.1978485610215677,
+      "final_rho_fro_diff": 2.83715215024735e-16,
+      "peak_vram_mb": 1.12646484375
+    }
+  },
+  "mcwf_validation": {
+    "status": "PASS",
+    "exact_reference": {
+      "p_e_mean": 0.4041645961662019,
+      "p_e_final": 0.3706852452373744,
+      "c_max": 0.18403815054000186,
+      "c_mean": 0.04186937495528329,
+      "coh_10_01_mean": 0.14433033006623552,
+      "max_trace_error": 4.440892098500626e-16,
+      "max_hermiticity_error": 0.0,
+      "min_density_eigenvalue": 0.0
+    },
+    "trajectory_sweep": [
+      {
+        "n_traj": 50,
+        "exact_p_e_mean": 0.4041645961662019,
+        "mcwf_p_e_mean": 0.3887542143419794,
+        "mcwf_p_e_sem": 0.007273258326755095,
+        "mcwf_p_e_ci95": [
+          0.3744986280215394,
+          0.40300980066241937
+        ],
+        "abs_err_p_e_mean": 0.015410381824222497,
+        "exact_within_ci95": false,
+        "mcwf_c_max": 0.24594239879880436,
+        "exact_c_max": 0.18403815054000186,
+        "avg_jumps_per_traj": 0.96,
+        "max_trace_error": 6.661338147750939e-16,
+        "runtime_s": 1.342239800025709,
+        "peak_traced_mb": 49.729970932006836,
+        "rss_after_mb": 802.3984375
+      },
+      {
+        "n_traj": 200,
+        "exact_p_e_mean": 0.4041645961662019,
+        "mcwf_p_e_mean": 0.3997126487745566,
+        "mcwf_p_e_sem": 0.003771864682774389,
+        "mcwf_p_e_ci95": [
+          0.3923197939963188,
+          0.4071055035527944
+        ],
+        "abs_err_p_e_mean": 0.004451947391645283,
+        "exact_within_ci95": true,
+        "mcwf_c_max": 0.19590819998972686,
+        "exact_c_max": 0.18403815054000186,
+        "avg_jumps_per_traj": 0.94,
+        "max_trace_error": 2.4424906541753444e-15,
+        "runtime_s": 5.077895900001749,
+        "peak_traced_mb": 49.729970932006836,
+        "rss_after_mb": 802.3984375
+      },
+      {
+        "n_traj": 500,
+        "exact_p_e_mean": 0.4041645961662019,
+        "mcwf_p_e_mean": 0.401403088191676,
+        "mcwf_p_e_sem": 0.002428385908981214,
+        "mcwf_p_e_ci95": [
+          0.3966434518100728,
+          0.40616272457327923
+        ],
+        "abs_err_p_e_mean": 0.0027615079745258453,
+        "exact_within_ci95": true,
+        "mcwf_c_max": 0.18857696810636182,
+        "exact_c_max": 0.18403815054000186,
+        "avg_jumps_per_traj": 0.926,
+        "max_trace_error": 6.217248937900877e-15,
+        "runtime_s": 15.348813299991889,
+        "peak_traced_mb": 49.729970932006836,
+        "rss_after_mb": 802.640625
+      },
+      {
+        "n_traj": 1000,
+        "exact_p_e_mean": 0.4041645961662019,
+        "mcwf_p_e_mean": 0.4021261733256298,
+        "mcwf_p_e_sem": 0.001732315882514237,
+        "mcwf_p_e_ci95": [
+          0.3987308341959019,
+          0.40552151245535767
+        ],
+        "abs_err_p_e_mean": 0.002038422840572096,
+        "exact_within_ci95": true,
+        "mcwf_c_max": 0.18532030708779354,
+        "exact_c_max": 0.18403815054000186,
+        "avg_jumps_per_traj": 0.909,
+        "max_trace_error": 2.2648549702353193e-14,
+        "runtime_s": 32.75682169999345,
+        "peak_traced_mb": 49.729970932006836,
+        "rss_after_mb": 802.640625
+      }
+    ],
+    "sem_loglog_slope_expected_minus_half": -0.47861515159786905,
+    "batch_ci_top": {
+      "n_batches": 4,
+      "traj_per_batch": 250,
+      "total_traj": 1000,
+      "p_e_time_mean": {
+        "mean": 0.4040456785902099,
+        "sem": 0.001594902919463492,
+        "ci95_low": 0.40091966886806146,
+        "ci95_high": 0.40717168831235834
+      },
+      "concurrence_mean": {
+        "mean": 0.04228742334351976,
+        "sem": 0.0036142624809557206,
+        "ci95_low": 0.03520346888084655,
+        "ci95_high": 0.04937137780619297
+      },
+      "concurrence_max": {
+        "mean": 0.191300503583632,
+        "sem": 0.013422954966726056,
+        "ci95_low": 0.16499151184884892,
+        "ci95_high": 0.21760949531841506
+      },
+      "coh_10_01_mean": {
+        "mean": 0.14467285298234572,
+        "sem": 0.0012311223214694978,
+        "ci95_low": 0.1422598532322655,
+        "ci95_high": 0.14708585273242594
+      }
+    }
+  },
+  "open_mode_closure": {
+    "status": "PASS",
+    "tolerances_unchanged": {
+      "tol_pop": 0.01,
+      "tol_conc": 0.01
+    },
+    "matrix_free_grid": [
+      {
+        "n_modes": 1,
+        "n_ph_max": 3,
+        "dim_total": 16,
+        "solver": "matrix_free_rk45",
+        "status": "OK",
+        "krylov_ge_res": 0.0,
+        "krylov_gn_res": 1.062296840242593e-16,
+        "operator_bytes": 6672,
+        "bell_c_mean": 0.15061129140310953,
+        "bell_coh_mean": 0.16637046440114314,
+        "quench_c_max": 0.32871998726435897,
+        "quench_p_e_mean": 0.46824665169187013,
+        "quench_p_e_final": 0.35426420823214666,
+        "max_trace_error": 1.3322676295501878e-15,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0,
+        "runtime_s": 1.7587964000122156,
+        "peak_traced_mb": 49.729970932006836,
+        "rss_after_mb": 802.71484375
+      },
+      {
+        "n_modes": 2,
+        "n_ph_max": 3,
+        "dim_total": 40,
+        "solver": "matrix_free_rk45",
+        "status": "OK",
+        "krylov_ge_res": 1.2175933127514583e-16,
+        "krylov_gn_res": 1.9904126427652319e-16,
+        "operator_bytes": 19144,
+        "bell_c_mean": 0.07516023066229613,
+        "bell_coh_mean": 0.10760953060805149,
+        "quench_c_max": 0.31907370370871163,
+        "quench_p_e_mean": 0.3740923985604809,
+        "quench_p_e_final": 0.3038820785762823,
+        "max_trace_error": 9.992007221626409e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -4.19189895846285e-10,
+        "runtime_s": 3.0978741999715567,
+        "peak_traced_mb": 51.00960159301758,
+        "rss_after_mb": 805.6875
+      },
+      {
+        "n_modes": 3,
+        "n_ph_max": 3,
+        "dim_total": 80,
+        "solver": "matrix_free_rk45",
+        "status": "OK",
+        "krylov_ge_res": 1.7521190161080636e-16,
+        "krylov_gn_res": 2.1104843072126333e-16,
+        "operator_bytes": 41792,
+        "bell_c_mean": 0.08106175928653397,
+        "bell_coh_mean": 0.1176447428646871,
+        "quench_c_max": 0.31738074135738725,
+        "quench_p_e_mean": 0.31127519692965405,
+        "quench_p_e_final": 0.18734892337381354,
+        "max_trace_error": 8.881784197001252e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -1.2163753873256883e-09,
+        "runtime_s": 6.419362499989802,
+        "peak_traced_mb": 66.909423828125,
+        "rss_after_mb": 821.9921875
+      },
+      {
+        "n_modes": 4,
+        "n_ph_max": 3,
+        "dim_total": 140,
+        "solver": "matrix_free_rk4",
+        "status": "OK",
+        "krylov_ge_res": 9.8130778667736e-17,
+        "krylov_gn_res": 1.952985571428976e-16,
+        "operator_bytes": 77840,
+        "bell_c_mean": 0.07068497215637053,
+        "bell_coh_mean": 0.11083955109926051,
+        "quench_c_max": 0.31742990357988016,
+        "quench_p_e_mean": 0.29407383093764944,
+        "quench_p_e_final": 0.1729202580768948,
+        "max_trace_error": 4.440892098500626e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -3.23933063754934e-08,
+        "runtime_s": 10.5835624000174,
+        "peak_traced_mb": 85.58636856079102,
+        "rss_after_mb": 821.9921875
+      },
+      {
+        "n_modes": 5,
+        "n_ph_max": 3,
+        "dim_total": 224,
+        "solver": "matrix_free_rk4",
+        "status": "OK",
+        "krylov_ge_res": 1.0410599365349481e-16,
+        "krylov_gn_res": 2.072468515423387e-16,
+        "operator_bytes": 130640,
+        "bell_c_mean": 0.0713902655855347,
+        "bell_coh_mean": 0.10942903183756648,
+        "quench_c_max": 0.3174292792176053,
+        "quench_p_e_mean": 0.284122645853289,
+        "quench_p_e_final": 0.25950441715877864,
+        "max_trace_error": 8.881784197001252e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -3.239330637614092e-08,
+        "runtime_s": 33.90042619997985,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 809.0625
+      },
+      {
+        "n_modes": 6,
+        "n_ph_max": 2,
+        "dim_total": 112,
+        "solver": "matrix_free_rk4",
+        "status": "OK",
+        "krylov_ge_res": 1.0410599365349481e-16,
+        "krylov_gn_res": 2.0977592122993197e-16,
+        "operator_bytes": 57848,
+        "bell_c_mean": 0.070013489217684,
+        "bell_coh_mean": 0.10678555843288015,
+        "quench_c_max": 0.16855530180083544,
+        "quench_p_e_mean": 0.25007420847020106,
+        "quench_p_e_final": 0.1317441699182335,
+        "max_trace_error": 1.2212453270876722e-15,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -1.1548853496442732e-08,
+        "runtime_s": 8.63406889999169,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 809.71875
+      },
+      {
+        "n_modes": 4,
+        "n_ph_max": 2,
+        "dim_total": 60,
+        "solver": "matrix_free_rk45",
+        "status": "OK",
+        "krylov_ge_res": 9.8130778667736e-17,
+        "krylov_gn_res": 1.952985571428976e-16,
+        "operator_bytes": 29040,
+        "bell_c_mean": 0.06911174906231864,
+        "bell_coh_mean": 0.11047462285095666,
+        "quench_c_max": 0.1685557005893951,
+        "quench_p_e_mean": 0.2616579193808572,
+        "quench_p_e_final": 0.14878553913033532,
+        "max_trace_error": 8.881784197001252e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -3.1732993028878445e-10,
+        "runtime_s": 2.7240991000144277,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 819.0546875
+      },
+      {
+        "n_modes": 5,
+        "n_ph_max": 2,
+        "dim_total": 84,
+        "solver": "matrix_free_rk4",
+        "status": "OK",
+        "krylov_ge_res": 1.0410599365349481e-16,
+        "krylov_gn_res": 2.072468515423387e-16,
+        "operator_bytes": 42120,
+        "bell_c_mean": 0.07010681883043361,
+        "bell_coh_mean": 0.10849794491669452,
+        "quench_c_max": 0.16855530065361884,
+        "quench_p_e_mean": 0.25467373156215434,
+        "quench_p_e_final": 0.2043003321185417,
+        "max_trace_error": 5.551115123125783e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": -1.1548853496819328e-08,
+        "runtime_s": 4.322058599995216,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 824.76171875
+      }
+    ],
+    "nph3_sequence_summary": {
+      "modes_evaluated": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "quench_p_e_mean": [
+        0.46824665169187013,
+        0.3740923985604809,
+        0.31127519692965405,
+        0.29407383093764944,
+        0.284122645853289
+      ],
+      "quench_p_e_last_diff": 0.009951185084360437,
+      "quench_p_e_converged": true,
+      "bell_c_mean": [
+        0.15061129140310953,
+        0.07516023066229613,
+        0.08106175928653397,
+        0.07068497215637053,
+        0.0713902655855347
+      ],
+      "bell_c_last_diff": 0.0007052934291641721,
+      "bell_c_converged": true,
+      "quench_c_max": [
+        0.32871998726435897,
+        0.31907370370871163,
+        0.31738074135738725,
+        0.31742990357988016,
+        0.3174292792176053
+      ],
+      "quench_c_max_last_diff": 6.243622748813848e-07,
+      "quench_c_max_converged": true,
+      "krylov_ge_residual_by_mode": [
+        0.0,
+        1.2175933127514583e-16,
+        1.7521190161080636e-16,
+        9.8130778667736e-17,
+        1.0410599365349481e-16
+      ]
+    },
+    "mcwf_beyond_matrix_free": [
+      {
+        "n_modes": 6,
+        "n_ph_max": 3,
+        "dim_total": 336,
+        "solver": "mcwf_120_traj",
+        "status": "OK",
+        "krylov_ge_res": 1.0410599365349481e-16,
+        "quench_p_e_mean": 0.2751544293390014,
+        "quench_p_e_sem": 0.005185285566019363,
+        "quench_p_e_ci95": [
+          0.26499126962960345,
+          0.2853175890483994
+        ],
+        "quench_c_max": 0.3211180491597603,
+        "max_trace_error": 2.1094237467877974e-15,
+        "runtime_s": 10.838542400015285,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 824.796875
+      },
+      {
+        "n_modes": 7,
+        "n_ph_max": 3,
+        "dim_total": 480,
+        "solver": "mcwf_120_traj",
+        "status": "OK",
+        "krylov_ge_res": 1.1244384037129174e-16,
+        "quench_p_e_mean": 0.2741902063804314,
+        "quench_p_e_sem": 0.0053082061416700405,
+        "quench_p_e_ci95": [
+          0.2637861223427581,
+          0.2845942904181047
+        ],
+        "quench_c_max": 0.32305234026877994,
+        "max_trace_error": 2.1094237467877974e-15,
+        "runtime_s": 11.682423699996434,
+        "peak_traced_mb": 147.7625560760498,
+        "rss_after_mb": 824.8203125
+      }
+    ],
+    "diagnosis_note": "Extension past M=4 (matrix-free M=5 and MCWF M=6,7) shows open-system p_e decaying smoothly and stabilizing around ~0.274-0.284 as higher Krylov bath-chain moments (Omega^k g_e) are captured; g_ep itself is always exact (seed vector, residual ~1e-16)."
+  },
+  "bath_model_audit": {
+    "status": "PASS",
+    "temperature_dimless": 1.0012631492895212,
+    "models": {
+      "local_uniform": {
+        "gibbs_generator_residual_fro": 0.006074196299782782,
+        "gibbs_drift_trace_dist_t20": 0.07995306250905572,
+        "first_law_residual": 2.148277893365691e-05,
+        "max_trace_error": 4.440892098500626e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0,
+        "final_p_e": 0.3576185137998197
+      },
+      "local_freq_be": {
+        "gibbs_generator_residual_fro": 0.005583584257168322,
+        "gibbs_drift_trace_dist_t20": 0.06002594129813563,
+        "first_law_residual": 2.0699263425072445e-05,
+        "max_trace_error": 8.881784197001252e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0,
+        "final_p_e": 0.36536780998452056
+      },
+      "secular_eigenbasis": {
+        "gibbs_generator_residual_fro": 5.014261738722388e-16,
+        "gibbs_drift_trace_dist_t20": 2.1219141570982104e-10,
+        "first_law_residual": 2.8071613087821135e-05,
+        "max_trace_error": 4.440892098500626e-16,
+        "max_hermiticity_error": 0.0,
+        "min_density_eigenvalue": 0.0,
+        "final_p_e": 0.3460667906974227
+      }
+    }
+  }
+}

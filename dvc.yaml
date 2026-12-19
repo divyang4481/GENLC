@@ -88,3 +88,40 @@ stages:
     metrics:
       - reports/g06a_nv_calibration.json:
           cache: false
+  g06ar:
+    cmd: python -m genlc.run --stage g06ar --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials
+      - data/experimental
+    params:
+      - g06ar
+    outs:
+      - artifacts/g06ar
+    metrics:
+      - reports/g06ar_validation.json:
+          cache: false
+  g05d:
+    cmd: python -m genlc.run --stage g05d --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g05d
+    outs:
+      - artifacts/g05d
+    metrics:
+      - reports/g05d_convergence.json:
+          cache: false
+  g06b:
+    cmd: python -m genlc.run --stage g06b --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials/bulk_diamond.yaml
+      - configs/first_principles
+    params:
+      - g06b
+    outs:
+      - artifacts/g06b
+    metrics:
+      - reports/g06b_material.json:
+          cache: false

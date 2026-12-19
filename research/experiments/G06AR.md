@@ -1,0 +1,33 @@
+# G06AR — Scientific Validation Repair & Non-Axial Hyperfine Reference
+
+- Hypothesis / null:
+  - H1: Replacing circular calibration checks, axial $^{13}\text{C}$ proxies, and conflated DC/AC sensitivity comparisons with strict provenance classes, full bond-frame hyperfine tensors, and protocol-specific sensitivity formulas yields transparent, falsifiable, non-circular validation metrics for diamond $\text{NV}^-$.
+  - H0 (null): Separating calibration from independent validation reveals that several G06A "PASS" metrics were in-sample consistency checks rather than independent predictions.
+- Physical assumptions and units:
+  - Ground-state $^3A_2$ manifold only ($S=1$ electron, $I=1$ $^{14}\text{N}$ or $I=1/2$ $^{15}\text{N}$, plus 0, 1, or multiple $I=1/2$ $^{13}\text{C}$ nuclear spins). Excited $^3E$ state, intersystem crossing, and optical readout photophysics are NOT modeled.
+  - Exact SI 2019 physical constants (`h`, `hbar`, `e`, `k_B`, `c`). Frequencies in Hz (MHz/GHz), magnetic fields in T (mT), temperatures in K, energies in eV/meV, times in s, sensitivities in $\text{T}/\sqrt{\text{Hz}}$.
+  - Full 3×3 hyperfine tensor rotated from bond/PAS frame into NV frame via orthogonal rotation matrices $A_{\text{NV}} = R A_{\text{PAS}} R^T$.
+- Parameters, seed and resources:
+  - Single branch: `g06ar-g05d-g06b-execution` (branched from `main` at `71a7b92`).
+  - Seed: `42`. CPU-first (runtime < 5 s, memory < 250 MB).
+  - Historical reports (`reports/g05b_validation.json`, `reports/g05c_closure.json`, `reports/g06a_nv_calibration.json`) are NOT overwritten.
+- Control and ablations:
+  - Clean-checkout reproduction run into `artifacts/g06ar/baseline_repro/` compared separately against historical reports (never conflating JSON inspection with fresh reproduction).
+  - Axial $^{13}\text{C}$ proxy vs full non-axial bond-frame tensor under matched magnetic-field magnitude and orientation sweeps ($\theta \in [0^\circ, 90^\circ]$).
+  - DC Ramsey ($T_2^*$), AC Hahn-echo ($T_2$), and CPMG/XY-N dynamical decoupling ($T_2^{\text{DD}}$) with explicit overhead, contrast, photon collection, and noise assumptions.
+- Metrics and acceptance/falsification criteria:
+  - Every comparison classified strictly as `ANALYTICAL_VERIFICATION`, `CALIBRATION`, `INTERNAL_CONSISTENCY`, `INDEPENDENT_VALIDATION`, or `EXPLORATORY` (never reporting calibration as independent prediction).
+  - No expanded uncertainty margins (strict $1\sigma$ comparison; deviations > $1\sigma$ reported honestly as outside $1\sigma$ with exact $z$-score).
+  - Tensor symmetry error $\|A_{\text{NV}} - A_{\text{NV}}^T\|_F < 10^{-10}\text{ Hz}$, rotation orthogonality $\|R^T R - I\|_F < 10^{-12}$, eigenvalue invariance under rotation $< 10^{-8}\text{ Hz}$.
+  - Analytic sensitivity limiting cases: zero-overhead optimum $\tau_{\text{opt}}^{\text{Ramsey}} = T_2^*/2$ for $p=1$ (and exact closed-form for Hahn-echo/DD).
+  - Missing independent data explicitly labeled `DATA_UNAVAILABLE`.
+- Exact command:
+  - `python -m genlc.run --params params.yaml --stage g06ar`
+- Outputs and provenance:
+  - `data/experimental/calibration/diamond_nv_calibration.yaml`
+  - `data/experimental/validation/diamond_nv_validation.yaml`
+  - `reports/g06ar_validation.json`
+  - `artifacts/g06ar/`
+  - `notebooks/09_independent_validation.ipynb`
+- Result, uncertainty and limitations: Completed (`33.5 s` / `51 s` rerun). `G06AR_1..5` PASS, `G06AR_6` `DATA_UNAVAILABLE`. 2/2 non-circular independent checks pass strict `1σ` (`13C` axial projection `131.35 ± 1.25 MHz` vs `129 ± 3 MHz`, `z=0.78`; `14N` quadrupole GSLAC shift `-0.16 mT` vs `-0.17 ± 0.03 mT`, `z=0.33`). Full 3×3 tensor diverges up to `+93.9 MHz` from axial proxy at `θ=90°`. 2nd-order `|P| - A_perp^2/D` agrees to `9.50 Hz`. Sensing `AC/DC = π/2` (`2.22e-16` err); `ac_hahn_echo` = `7.31 nT/√Hz` simulated vs `4.0 ± 1.0 nT/√Hz` measured.
+- Status: passed (off-axis digitized ODMR table & ab initio defect `T1(T)` honestly `DATA_UNAVAILABLE`)

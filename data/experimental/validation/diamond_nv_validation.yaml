@@ -1,0 +1,126 @@
+# Versioned validation & internal-consistency dataset for diamond NV- (G06A-R)
+# Explicitly separates:
+#   - INTERNAL_CONSISTENCY: derived from input Hamiltonian parameters / analytic formulas
+#   - ANALYTICAL_VERIFICATION: exact mathematical or limiting-case checks
+#   - INDEPENDENT_VALIDATION: measured experimental quantities NOT supplied as Hamiltonian inputs
+#   - DATA_UNAVAILABLE: required independent/microscopic measurements not yet curated or calculable
+schema_version: "1.0"
+material_id: "diamond_nv_minus"
+dataset_role: "VALIDATION_AND_CONSISTENCY"
+
+records:
+  - id: IC-GSLAC-COM
+    classification: "INTERNAL_CONSISTENCY"
+    observable: "Axial ground-state level crossing center-of-mass B_GSLAC"
+    value: 0.10241
+    uncertainty: 0.00010
+    digitization_uncertainty: 0.0
+    unit: "T"
+    conditions: "B || [111] NV axis, ms=0 and ms=-1 manifold crossing"
+    material_isotope: "14NV- in single-crystal diamond"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+    source_location: "Derived from D_gs / gamma_e (Doherty et al. 2013)"
+    notes: "Reclassified from G06A held-out validation to INTERNAL_CONSISTENCY because B_GSLAC ≈ D_gs / gamma_e follows directly from calibration inputs."
+
+  - id: VAL-13C-AXIAL-SPLITTING-NV-FRAME
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Projected first-shell 13C hyperfine splitting along NV [111] axis"
+    value: 129.0e6
+    uncertainty: 3.0e6
+    digitization_uncertainty: 0.0
+    unit: "Hz"
+    temperature_k: 297.0
+    conditions: "B || [111] (low/moderate axial bias, e.g. 50 mT); ODMR doublet splitting of a single first-shell 13C"
+    material_isotope: "14NV- or 15NV- with 1 first-shell 13C (natural 1.1% 13C)"
+    doi: "10.1088/1367-2630/13/2/025021"
+    cross_check_doi: "10.1103/PhysRevB.79.075203"
+    url: "https://doi.org/10.1088/1367-2630/13/2/025021"
+    source_location: "Smeltzer et al., NJP 13, 025021 (2011) (~128-130 MHz axial splitting from bond-tilted first-shell 13C)"
+    notes: "Non-circular test of bond-frame-to-NV-frame rotation: PAS values [120.5, 128.4, 197.8] MHz rotated by tetrahedral angle 109.47 deg must reproduce the ~129 MHz axial ODMR projection via sqrt(A_zx^2 + A_zy^2 + A_zz^2) without tuning an axial proxy."
+
+  - id: VAL-14N-QUADRUPOLE-GSLAC-SHIFT
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "14N nuclear-quadrupole shift of first m_s=0/-1 avoided crossing below B_GSLAC"
+    value: -1.7e-4
+    uncertainty: 0.3e-4
+    digitization_uncertainty: 0.0
+    unit: "T"
+    conditions: "B || [111] near GSLAC (102.24 mT vs 102.41 mT center-of-mass)"
+    material_isotope: "14NV- in single-crystal diamond"
+    doi: "10.1103/PhysRevB.83.125204"
+    url: "https://doi.org/10.1103/PhysRevB.83.125204"
+    source_location: "He et al. / Jacques et al. PRL 102, 057403 (2009); cross-check van Oort & Glasbeek"
+    notes: "Tests exact full-Hamiltonian mixing near GSLAC; first-order shift is ~ P / gamma_e ≈ -0.179 mT for m_I=+1."
+
+  - id: VAL-14N-SECOND-ORDER-A-PERP
+    classification: "ANALYTICAL_VERIFICATION"
+    observable: "Second-order hyperfine shift of ms=0 branch from A_perp^2 / D_gs"
+    value: null
+    uncertainty: null
+    digitization_uncertainty: 0.0
+    unit: "Hz"
+    conditions: "B=0 exact diagonalization vs analytic perturbation theory"
+    material_isotope: "14NV- (I=1)"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+    source_location: "Analytic 2nd-order perturbation result from H_hf_perp"
+    notes: "Computed analytically from registry parameters; verifies exact diagonalization catches non-secular terms."
+
+  - id: VAL-COHERENCE-T2-ISO-REF
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Measured room-temperature Hahn-echo T2 (isotopically pure 0.3% 13C)"
+    value: 1.8e-3
+    uncertainty: 1.0e-4
+    digitization_uncertainty: 0.0
+    unit: "s"
+    temperature_k: 300.0
+    conditions: "Single NV- in 0.3% 13C CVD diamond, <1e13 cm^-3 paramagnetic impurities"
+    material_isotope: "0.3% 13C single-crystal CVD diamond"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+    source_location: "Balasubramanian et al., Nat. Mater. 8, 383 (2009)"
+    notes: "External device reference ONLY. Ground-state few-spin Hamiltonian does NOT predict T2 from first principles (status: DATA_UNAVAILABLE for predictive comparison)."
+
+  - id: VAL-SENSITIVITY-SINGLE-NV-AC-REF
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Measured single-NV AC magnetic sensitivity eta_AC (Hahn echo / DD)"
+    value: 4.0e-9
+    uncertainty: 1.0e-9
+    digitization_uncertainty: 0.0
+    unit: "T/sqrt(Hz)"
+    temperature_k: 300.0
+    conditions: "Single NV- in 0.3% 13C CVD diamond, T2 = 1.8 ms, room temperature"
+    material_isotope: "0.3% 13C single-crystal CVD diamond"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+    source_location: "Balasubramanian et al., Nat. Mater. 8, 383 (2009)"
+    notes: "Measured AC device sensitivity — must NOT be compared directly to DC Ramsey T2* sensitivity."
+
+  - id: VAL-ODMR-OFF-AXIS-EXTERNAL-TABLE
+    classification: "DATA_UNAVAILABLE"
+    observable: "Full digitized angle-dependent ODMR spectrum table with point-by-point experimental error bars"
+    value: null
+    uncertainty: null
+    digitization_uncertainty: null
+    unit: "Hz"
+    conditions: "Continuous theta in [0, 90] deg with optical readout contrast weights"
+    material_isotope: "Single-crystal 14NV- / 15NV- with resolved 13C"
+    doi: null
+    url: null
+    source_location: null
+    notes: "No raw digitized experimental ODMR curve table is stored locally in this repo. Do NOT fabricate experimental spectral points."
+
+  - id: VAL-T1-AB-INITIO-CURVE
+    classification: "DATA_UNAVAILABLE"
+    observable: "First-principles predicted T1(T) curve without phenomenological A1/A2/A3 fitting"
+    value: null
+    uncertainty: null
+    digitization_uncertainty: null
+    unit: "s"
+    conditions: "100-500 K"
+    material_isotope: "Low-impurity diamond NV-"
+    doi: "10.1103/PhysRevLett.108.197601"
+    url: "https://doi.org/10.1103/PhysRevLett.108.197601"
+    source_location: "Jarmola et al., PRL 108, 197601 (2012)"
+    notes: "Requires G06C defect-supercell spin-phonon matrix elements; cannot be derived from bulk diamond or G06A zero-coupling control."

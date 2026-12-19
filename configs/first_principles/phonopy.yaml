@@ -1,0 +1,33 @@
+# Phonopy harmonic finite-displacement settings for bulk diamond (G06B)
+supercell_dim: [2, 2, 2]   # 2x2x2 primitive cell = 16 C atoms (cubic 3x3x3 optional for extended)
+displacement_angstrom: 0.01
+mesh: [12, 12, 12]
+band_n_points: 41
+band_labels: ["Gamma", "X", "W", "K", "Gamma", "L"]
+band_paths:
+  - [[0.0, 0.0, 0.0], [0.5, 0.0, 0.5]]
+  - [[0.5, 0.0, 0.5], [0.5, 0.25, 0.75]]
+  - [[0.5, 0.25, 0.75], [0.375, 0.375, 0.75]]
+  - [[0.375, 0.375, 0.75], [0.0, 0.0, 0.0]]
+  - [[0.0, 0.0, 0.0], [0.5, 0.5, 0.5]]
+stability_min_freq_thz: -0.15
+asr_acoustic_tol_thz: 0.5
+profiles:
+  smoke:
+    supercell_dim: [2, 2, 2]
+    mesh: [8, 8, 8]
+    band_n_points: 15
+    k_mesh_supercell: [2, 2, 2]
+    ecutwfc_ry: 40.0
+  standard:
+    supercell_dim: [2, 2, 2]
+    mesh: [16, 16, 16]
+    band_n_points: 41
+    k_mesh_supercell: [3, 3, 3]
+    ecutwfc_ry: 55.0
+  extended:
+    supercell_dim: [3, 3, 3]
+    mesh: [20, 20, 20]
+    band_n_points: 51
+    k_mesh_supercell: [2, 2, 2]
+    ecutwfc_ry: 60.0

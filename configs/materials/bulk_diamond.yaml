@@ -1,0 +1,72 @@
+material_id: bulk_diamond_c
+display_name: "Bulk pristine cubic diamond (Fd-3m)"
+role: "first_principles_bulk_reference_no_defect_coupling"
+crystal:
+  formula: "C"
+  space_group: "Fd-3m (No. 227)"
+  structure_type: "diamond_cubic_primitive_2atom"
+  lattice_constant_angstrom:
+    value: 3.567
+    uncertainty: 0.001
+    unit: "angstrom"
+    temperature_k: 300.0
+    doi: "10.1016/j.physrep.2013.02.001"
+  primitive_vectors_in_a0:
+    - [0.0, 0.5, 0.5]
+    - [0.5, 0.0, 0.5]
+    - [0.5, 0.5, 0.0]
+  basis_fractional_primitive:
+    - [0.0, 0.0, 0.0]
+    - [0.25, 0.25, 0.25]
+isotopes:
+  natural_carbon_amu: 12.011
+  c12_amu: 12.000000
+  c13_amu: 13.003355
+  selected_mass_amu: 12.011
+xc_functional: "PBE (GGA)"
+pseudopotential:
+  element: "C"
+  expected_filename: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  source_name: "Quantum ESPRESSO PSlibrary 1.0.0 (SSSP Efficiency)"
+  license: "GNU GPL / open scientific redistribution (PSlibrary)"
+  download_url: "https://pseudopotentials.quantum-espresso.org/upf_files/C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  sha256: "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657"
+experimental_benchmarks:
+  lattice_constant_angstrom:
+    value: 3.567
+    uncertainty: 0.001
+    unit: "angstrom"
+    pbe_tolerance_rel: 0.015
+    doi: "10.1016/j.physrep.2013.02.001"
+  bulk_modulus_gpa:
+    value: 442.0
+    uncertainty: 4.0
+    unit: "GPa"
+    pbe_tolerance_rel: 0.10
+    doi: "10.1038/nmat831"
+    source: "Occelli, Loubeyre, LeToullec, Nat. Mater. 2, 151 (2003)"
+  optical_phonon_gamma_cm_inv:
+    value: 1332.5
+    uncertainty: 0.5
+    unit: "cm^-1"
+    pbe_tolerance_rel: 0.04
+    doi: "10.1103/PhysRevB.1.1687"
+    source: "Solin & Ramdas, Phys. Rev. B 1, 1687 (1970)"
+  indirect_band_gap_ev:
+    value: 5.47
+    uncertainty: 0.02
+    unit: "eV"
+    note: "Experimental quasiparticle gap; semi-local DFT-PBE Kohn-Sham gap systematically underestimates by ~25-30%."
+    doi: "10.1098/rspa.1959.0202"
+    source: "Clark, Dean, Mitchell, Proc. R. Soc. A 253, 390 (1959)"
+units:
+  energy_qe: "Ry"
+  energy_output: "eV"
+  length: "angstrom"
+  force: "eV/angstrom"
+  frequency: "THz / cm^-1"
+  pressure: "GPa"
+limitations:
+  - "Bulk pristine diamond contains NO nitrogen-vacancy defect and does NOT determine NV- spin-phonon coupling."
+  - "Semi-local PBE Kohn-Sham band gap is NOT the quasiparticle band gap (GW/HSE required for accurate gap)."
+  - "Harmonic Phonopy calculations neglect zero-point renormalization and anharmonic finite-T shifts."

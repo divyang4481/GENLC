@@ -79,3 +79,39 @@ Record date, experiment ID, commit (or uncommitted snapshot), config, command, e
 - Key checks: `D_gs = 2.87054 GHz` vs `2.870(1) GHz`; `14N` upper spacing `2.1425 MHz` vs `2.14(2) MHz`; `15N` upper spacing `3.0255 MHz` vs `3.03(3) MHz`; `dD/dT = -74.2 kHz/K` (Acosta 2010); center-of-mass `B_GSLAC = 0.10240 T` vs `0.10241(10) T` (`10 uT` err; first quadrupole-shifted hyperfine avoided crossing at `0.10224 T`, min gap `69.6 kHz`); `13C` axial proxy `124.6 MHz` vs `130 MHz`; Jarmola `T1(300 K) = 5.27 ms` (`Delta = 73(4) meV`, decoupled rate `0.0`).
 - Sensing (simulated shot-noise, `C=0.30, N_ph=0.05, t_I=1 us, t_R=0.3 us`): natural `T2*=1.5 us` -> `248.0 nT/sqrt(Hz)`; iso-pure Ramsey `T2*=100 us` -> `20.0 nT/sqrt(Hz)`; `T2=1.8 ms` AC proxy -> `4.66 nT/sqrt(Hz)` vs Balasubramanian 2009 measured `4.0(1.0) nT/sqrt(Hz)`.
 - Metrics & artifacts: `reports/g06a_nv_calibration.json`, `artifacts/g06a/g06a_results.json`, `artifacts/g06a/dft_inputs/*`, `research/experiments/G06A.md`, `research/applications.md`, `notebooks/08_g06a_diamond_nv.ipynb` (`16s` clean kernel). Status: passed (DFT/Phonopy honestly `NOT_RUN`).
+
+## G06A-R scientific validation repair — 2026-12-18/19
+- Branch & base commit: `g06ar-g05d-g06b-execution` (off `main` `71a7b92`).
+- Runtime: Python 3.14.2, numpy 2.4.6, scipy 1.17.1, qutip 5.3.0, PyYAML 6.0.3, CPU (`seed: 42`). Historical reports untouched.
+- Commands: `$env:PYTHONPATH='src'; python -m genlc.run --params params.yaml --stage g06ar`.
+- Outcome: `33.5s` first run / `51s` rerun (`rss=258.4 MB`). `G06AR_1..5` **PASS**, `G06AR_6` **DATA_UNAVAILABLE** (off-axis digitized ODMR table & ab initio defect $T_1(T)$).
+- Baseline repro: fresh G06A matches historical (`d_gs_diff=0.0 Hz`, `t1_diff=0.0 s`); fresh G05C(smoke) `PASS` (`qutip_diff=1.11e-10`); G05B explicitly labeled `HISTORICAL_REPORT_VERIFICATION` (`is_fresh_reproduction=false`).
+- Validation repair: 5 `CALIBRATION`, 1 `INTERNAL_CONSISTENCY`, 2 `ANALYTICAL_VERIFICATION`, 2 `INDEPENDENT_VALIDATION` (`2/2` pass strict `1σ`: `13C` axial projection `131.35 ± 1.25 MHz` vs `129 ± 3 MHz`, `z=0.78`; `14N` quadrupole GSLAC shift `-0.16 mT` vs `-0.17 ± 0.03 mT`, `z=0.33`), 2 `DATA_UNAVAILABLE`.
+- Non-axial $^{13}\text{C}$ & 2nd-order check: PAS `[120.5, 128.4, 197.8] MHz` rotated `109.47°` (`ortho_err=2.99e-18`, `eig_inv_err=4.21e-8 Hz`, `C3v spread=1.49e-8 Hz`), `14N+2×13C` `dim=36` (`herm_err=0.0`). Off-axis $\theta=90^\circ$ differs from axial proxy by `+93.9 MHz`. Exact `14N` $m_s=0$ splitting `5,007,450.43 Hz` vs analytic `|P|-A_perp^2/D = 5,007,459.93 Hz` (`err=9.50 Hz`).
+- Sensing repair: `AC/DC = π/2` (`2.22e-16` err), zero-overhead `tau_opt/T2* = 0.5045`. Simulated DC natural `248.0 nT/√Hz`, DC iso `20.0 nT/√Hz`, AC Hahn-echo iso `7.31 nT/√Hz` vs measured `4.0 ± 1.0 nT/√Hz` (Balasubramanian 2009), XY16 DD (assumed scaling) `2.90 nT/√Hz`.
+- Outputs: `reports/g06ar_validation.json`, `data/experimental/{calibration,validation}/*.yaml`, `notebooks/09_independent_validation.ipynb`.
+
+## G05D open-system solver closure — 2026-12-18/19
+- Branch & base commit: `g06ar-g05d-g06b-execution` (off `main` `71a7b92`).
+- Runtime: Conda `ml` Python 3.11.14, numpy 2.3.5, scipy 1.17.1, qutip 5.3.0, torch `2.5.1+cu121`, NVIDIA RTX 4050 Laptop GPU (`profile: standard`, `seed: 42`).
+- Commands: `$env:PYTHONPATH='src'; C:\Users\dpanc\miniconda3\envs\ml\python.exe -m genlc.run --params params.yaml --stage g05d`.
+- Outcome: **4/4 gates PASS** (`404.5 s`, `peak_traced=147.8 MB`, `rss=832.1 MB`).
+- Solvers (`G05D_1`): Matrix-free RK45 (`max_rho_diff=1.14e-9`), Arnoldi Krylov (`1.46e-9`), RK4 (`7.52e-7`) vs QuTiP `mesolve`; `trace_err <= 8.88e-16`; `9.59x` operator memory reduction at `dim=24`. RTX 4050 CUDA matches CPU to `2.84e-16` (`VRAM=1.13 MB`), measured slower than CPU BLAS (`0.065x` at `dim=24`, `0.228x` at `dim=80`).
+- MCWF (`G05D_2`): SEM log-log slope `-0.479` (expected `-0.500`), top-$N$ (`1000` traj) `|err|=0.0020`, `trace_err < 1e-8`.
+- Open mode closure (`G05D_3`): `N_ph=3`, `M=1..5` (`dim=16..224`): `quench_p_e_mean = [0.4682, 0.3741, 0.3113, 0.2941, 0.2841]` (last diff `0.00995 <= 0.01`); `bell_c_mean = [0.1506, 0.0752, 0.0811, 0.0707, 0.0714]` (last diff `0.00071`); `quench_c_max` last diff `6.24e-7`. MCWF 120-traj extension: `M=6` (`dim=336`) `p_e=0.2752 ± 0.0052`, `M=7` (`dim=480`) `p_e=0.2742 ± 0.0053`.
+- Bath audit (`G05D_4`): `secular_eigenbasis` `||L(rho_G)||_F=5.01e-16`, `drift_t20=2.12e-10`, `first_law_res=2.81e-5` vs `local_uniform` (`6.07e-3`, `0.0800`) and `local_freq_be` (`5.58e-3`, `0.0600`).
+- Outputs: `reports/g05d_convergence.json`, `notebooks/10_open_system_closure.ipynb`.
+
+## G06B first-principles bulk diamond (QE v7.6 + Phonopy) — 2026-12-19
+- Branch & base commit: `g06ar-g05d-g06b-execution` (off `main` `71a7b92`).
+- Runtime: Conda `ml` Python 3.11.14 driving WSL2 Ubuntu 24.04 **Quantum ESPRESSO v7.6** (`/opt/qe_env/bin/pw.x`, conda-forge `qe-7.6-mpi_openmpi`, bypassing Ubuntu 24.04's buggy `6.7` `_FORTIFY_SOURCE` abort) + `python3-phonopy 2.21.2` + `python3-ase 3.22.1`. Pseudopotential: `C.pbe-n-kjpaw_psl.1.0.0.UPF` (PSlibrary 1.0.0, `858,332 B`, `sha256: 8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657`).
+- Commands: `$env:PYTHONPATH='src'; C:\Users\dpanc\miniconda3\envs\ml\python.exe -m genlc.run --params params.yaml --stage g06b --profile standard`.
+- Outcome: `139.5 s` total (`PARTIAL`: 4/5 `PASS`, `G06B_1` `UNRESOLVED`).
+- Convergence (`G06B_1`, **UNRESOLVED**): `ecut 30..70 Ry` last diff `2.69 meV/at`; `k 2..8` last diff `4.26 meV/at` (tol `1.0 meV/at`).
+- EOS (`G06B_2`, **PASS**): 7-pt Birch-Murnaghan (`RMSE=2.89e-5 eV`): $a_0 = 3.5732\text{ Å}$ vs exp `3.567 Å` (`+0.17%`), $B_0 = 433.7\text{ GPa}$ vs exp `442.0 GPa` (`-1.87%`), $B' = 3.74$.
+- Electronic bands (`G06B_3`, **PASS**): 81 k-pts (`Γ→X→W→K→Γ→L`), indirect Kohn-Sham PBE gap `4.135 eV` (min direct `5.588 eV`), honestly contrasted with `5.47 eV` experimental QP gap (`-1.335 eV` systematic PBE underestimate).
+- Phonons (`G06B_4`, **PASS**): 16-atom `2×2×2` primitive supercell, 1 sym-inequivalent displacement (`0.01 Å`, `55 Ry`, `3×3×3` k-mesh), `Γ` optical triplet `38.683 THz` = **`1290.3 cm⁻¹`** vs exp `1332.5 cm⁻¹` (`-3.16%`, spread `0.000 THz`), acoustic `Γ` max `4.78e-7 THz`, `ASR res=1.60e-14 eV/Å²`, `min_freq=-2.25e-7 THz` (dynamically stable).
+- Material graph (`G06B_5`, **PASS**): `16 atoms`, `48 DOFs`, `32 NN bonds` (`1.547 Å`), `NN mean FC = 17.83 eV/Å²`, `non-NN max FC = 7.21 eV/Å²`, `long-range/NN ratio = 0.404`. NV⁻ defect spin-phonon matrix elements remain explicit placeholders pending G06C.
+- Tests & notebooks: `55/55` unit tests PASS (`356.2 s`); `sync_agent_skills.py --check` PASS; notebooks 09–13 executed cleanly.
+- Outputs: `reports/g06b_material.json`, `configs/materials/bulk_diamond.yaml`, `configs/first_principles/{qe,phonopy}.yaml`, `notebooks/11..13_*.ipynb`.
+
