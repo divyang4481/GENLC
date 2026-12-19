@@ -208,3 +208,96 @@ stages:
     metrics:
       - reports/g07a_data_validation.json:
           cache: false
+  g05dr3:
+    cmd: python -m genlc.run --stage g05dr3 --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g05dr3
+    outs:
+      - artifacts/g05dr3
+    metrics:
+      - reports/g05dr3_quantum_closure.json:
+          cache: false
+  g06br3:
+    cmd: python -m genlc.run --stage g06br3 --params params.yaml
+    deps:
+      - src/genlc
+      - reports/g06br2_phonon_convergence.json
+    params:
+      - g06br3
+    outs:
+      - artifacts/g06br3
+    metrics:
+      - reports/g06br3_phonon_convergence.json:
+          cache: false
+  g06d:
+    cmd: python -m genlc.run --stage g06d --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g06d
+    outs:
+      - artifacts/g06d
+    metrics:
+      - reports/g06d_spin_hamiltonian.json:
+          cache: false
+  g06e:
+    cmd: python -m genlc.run --stage g06e --params params.yaml
+    deps:
+      - src/genlc
+      - reports/g06cr_defect_results.json
+    params:
+      - g06e
+    outs:
+      - artifacts/g06e
+    metrics:
+      - reports/g06e_spin_phonon.json:
+          cache: false
+  g06f:
+    cmd: python -m genlc.run --stage g06f --params params.yaml
+    deps:
+      - src/genlc
+      - configs/materials/diamond_nv_registry.yaml
+    params:
+      - g06f
+    outs:
+      - artifacts/g06f
+    metrics:
+      - reports/g06f_quantum_dynamics.json:
+          cache: false
+  g07b:
+    cmd: python -m genlc.run --stage g07b --params params.yaml
+    deps:
+      - src/genlc
+      - data/experimental
+    params:
+      - g07b
+    outs:
+      - artifacts/g07b
+    metrics:
+      - reports/g07b_independent_validation.json:
+          cache: false
+  g08a:
+    cmd: python -m genlc.run --stage g08a --params params.yaml
+    deps:
+      - src/genlc
+    params:
+      - g08a
+    outs:
+      - artifacts/g08a
+    metrics:
+      - reports/g08a_inverse_design.json:
+          cache: false
+  g08b:
+    cmd: python -m genlc.run --stage g08b --params params.yaml
+    deps:
+      - src/genlc
+      - data/materials/candidate_registry.yaml
+    params:
+      - g08b
+    outs:
+      - artifacts/g08b
+    metrics:
+      - reports/g08b_material_screening.json:
+          cache: false

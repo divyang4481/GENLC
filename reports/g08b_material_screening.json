@@ -1,0 +1,103 @@
+{
+  "milestone": "G08B",
+  "profile": "standard",
+  "status": "PASS",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:22:32.995657+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.1766194000010728,
+    "peak_traced_mb": 0.20959854125976562,
+    "rss_after_mb": 189.41796875
+  },
+  "scientific_gates": {
+    "G08B_1_registry_schema_complete": {
+      "status": "PASS",
+      "detail": "7 stable-isotope candidates validated; schema_errors=0."
+    },
+    "G08B_2_no_unapproved_secondary_dft": {
+      "status": "PASS",
+      "detail": "Secondary candidates (4H-SiC, hBN, SiV-, CaWO4:Yb) remain LITERATURE_SCREENED_ONLY (compute conserved)."
+    }
+  },
+  "registry_path": "data/materials/candidate_registry.yaml",
+  "n_candidates": 7,
+  "schema_errors": [],
+  "ranked_candidates": [
+    {
+      "id": "diamond_nv_isotopically_engineered",
+      "name": "Isotopically purified diamond NV- (12C-enriched)",
+      "feasibility_rank": 1,
+      "computational_cost_tier": "MODERATE (same DFT cell as NV-; PyCCE bath scales inversely with 13C concentration)",
+      "genlc_status": "MODELED_IN_G06F_AND_G08A",
+      "zfs_d_ghz": 2.87
+    },
+    {
+      "id": "diamond_nv_minus",
+      "name": "Diamond NV- center",
+      "feasibility_rank": 1,
+      "computational_cost_tier": "MODERATE (63-atom supercell tractable locally for PBE+PyZFS; HSE06/GIPAW/FNV need HPC)",
+      "genlc_status": "ACTIVE_CANONICAL_PLATFORM (G06A-G08A)",
+      "zfs_d_ghz": 2.87
+    },
+    {
+      "id": "hbn_vb_minus",
+      "name": "Hexagonal boron nitride boron vacancy (V_B-)",
+      "feasibility_rank": 2,
+      "computational_cost_tier": "MODERATE-HIGH (vdW + vacuum slab or bulk + dense nuclear CCE bath)",
+      "genlc_status": "LITERATURE_SCREENED_ONLY",
+      "zfs_d_ghz": 3.48
+    },
+    {
+      "id": "sic_4h_vv0",
+      "name": "4H-SiC neutral divacancy (VV0)",
+      "feasibility_rank": 2,
+      "computational_cost_tier": "HIGH (96-128 atom hexagonal supercell; multiple site configurations)",
+      "genlc_status": "LITERATURE_SCREENED_ONLY",
+      "zfs_d_ghz": 1.33
+    },
+    {
+      "id": "diamond_siv_minus",
+      "name": "Diamond SiV- center (group-IV split vacancy)",
+      "feasibility_rank": 3,
+      "computational_cost_tier": "MODERATE-HIGH (requires spin-orbit coupling + Jahn-Teller/HSE06)",
+      "genlc_status": "LITERATURE_SCREENED_ONLY",
+      "zfs_d_ghz": 0.0
+    },
+    {
+      "id": "sic_4h_vsi_minus",
+      "name": "4H-SiC silicon vacancy (V_Si-)",
+      "feasibility_rank": 3,
+      "computational_cost_tier": "HIGH (charged S=3/2 hexagonal supercell + FNV)",
+      "genlc_status": "LITERATURE_SCREENED_ONLY",
+      "zfs_d_ghz": 0.07
+    },
+    {
+      "id": "cawo4_yb171",
+      "name": "Stable-isotope rare-earth benchmark (171Yb3+ in CaWO4)",
+      "feasibility_rank": 4,
+      "computational_cost_tier": "VERY_HIGH (4f strong correlation, SOC, DFT+U/DMFT/quantum chemistry)",
+      "genlc_status": "LITERATURE_SCREENED_ONLY",
+      "zfs_d_ghz": 0.0
+    }
+  ]
+}

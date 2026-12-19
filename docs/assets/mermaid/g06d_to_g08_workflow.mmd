@@ -1,0 +1,11 @@
+flowchart LR
+  A["G06B-R2/R3: Bulk Diamond Phonons<br/>(QE v7.6 + Phonopy 54-atom)"] --> B["G06C-R: Relaxed 63-atom NV-<br/>(BFGS C3v + 4-atom Partial Hessian)"]
+  B --> C["G06D: First-Principles Spin Hamiltonian<br/>(QE HDF5 + PyZFS 1.3 + spglib/pymatgen)"]
+  C --> D["G06E: Spin-Phonon Coupling<br/>(Central FD dD/dQ_k via PyZFS)"]
+  C --> E["G06F: Quantum Dynamics & Coherence<br/>(QuTiP + PyCCE 13C Bath CCE-1/2/3)"]
+  D --> F["G07B: Independent Validation<br/>(Frozen SHA-256 Splits + CrossRef)"]
+  E --> F
+  A --> F
+  F --> G["G08A: Scoped Inverse Design<br/>(5-Layer Graph + SciPy Pareto)"]
+  H["G08B: Candidate Registry<br/>(Diamond, 4H-SiC, hBN, SiV-, CaWO4:Yb)"] --> G
+  I["T-GN01: Nuclear-Transition<br/>Literature Track (Separate)"]

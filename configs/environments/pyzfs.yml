@@ -1,0 +1,15 @@
+name: genlc-pyzfs
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - "numpy>=1.26,<2.0"
+  - scipy>=1.11
+  - h5py>=3.10
+  - lxml>=5.0
+  - ase>=3.22
+  - mpi4py>=3.1
+  - openmpi
+  - pip
+  - pip:
+      - "git+https://github.com/hema-ted/pyzfs.git@fde8e8eb1be40b2f0bb5b90be4a81a0cc3bea841"

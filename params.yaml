@@ -347,3 +347,44 @@ g06br2:
 g07a:
   active_profile: standard
   crossref_audit_path: "artifacts/g07a/crossref_audit.json"
+g05dr3:
+  active_profile: standard
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.00
+  g_en: 0.25
+  kappa_ref: 0.35
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph: 0.05
+  gamma_phi: 0.02
+  t_max: 30.0
+  n_times: 61
+  cache_dir: "artifacts/g05dr3/cache"
+g06br3:
+  active_profile: standard
+g06d:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06d/qe_work"
+  n_threads: 4
+g06e:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06e/qe_work"
+  n_threads: 4
+g06f:
+  active_profile: standard
+  seed: 42
+g07b:
+  active_profile: standard
+g08a:
+  active_profile: standard
+g08b:
+  active_profile: standard
+  registry_path: "data/materials/candidate_registry.yaml"

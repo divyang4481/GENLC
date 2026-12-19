@@ -1,0 +1,120 @@
+{
+  "milestone": "G07B",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:40:00.737056+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.16163439999945695,
+    "peak_traced_mb": 0.45728111267089844,
+    "rss_after_mb": 189.82421875
+  },
+  "scientific_gates": {
+    "G07B_1_expanded_registry_no_leakage": {
+      "status": "PASS",
+      "detail": "22 total records; INDEPENDENT_VALIDATION=11; leakage=0."
+    },
+    "G07B_2_independent_benchmark_matrix": {
+      "status": "PARTIAL",
+      "detail": "4/5 independent benchmarks within preregistered tolerance."
+    },
+    "G07B_3_blind_curve_availability": {
+      "status": "DATA_UNAVAILABLE",
+      "detail": "DATA_UNAVAILABLE records=3 (no fabricated digitized curves)."
+    }
+  },
+  "role_counts": {
+    "CALIBRATION": 6,
+    "INTERNAL_CONSISTENCY": 1,
+    "ANALYTICAL_VERIFICATION": 1,
+    "INDEPENDENT_VALIDATION": 11,
+    "BLIND_VALIDATION": 0,
+    "DATA_UNAVAILABLE": 3
+  },
+  "leakage_errors": [],
+  "freeze_manifest_path": "data/experimental/FREEZE_MANIFEST_G07B.json",
+  "independent_benchmarks": [
+    {
+      "id": "VAL-G07B-DIAMOND-LATTICE-A0",
+      "pred": 3.5729957052351637,
+      "exp": 3.567,
+      "unit": "A",
+      "rel_err_pct": 0.1680881759227242,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-DIAMOND-BULK-MODULUS",
+      "pred": 433.99266463812484,
+      "exp": 442.0,
+      "unit": "GPa",
+      "rel_err_pct": -1.8116143352658742,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-NV-ZFS-INDEP",
+      "pred": 2748.4254306229022,
+      "exp": 2870.0,
+      "unit": "MHz",
+      "rel_err_pct": -4.236047713487727,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-COHERENCE-T2-ISO-REF",
+      "pred": 2.6493145311187187,
+      "exp": 1.8,
+      "unit": "ms",
+      "rel_err_pct": 47.184140617706596,
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "VAL-G07B-NV-T2-NATURAL-1P1PCT",
+      "pred": 0.49192627735363925,
+      "exp": 0.35,
+      "unit": "ms",
+      "rel_err_pct": 40.550364958182655,
+      "status": "PASS"
+    }
+  ],
+  "hyperfine_orientation_profile": [
+    {
+      "theta_deg": 0.0,
+      "splitting_mhz": 131.35483749498277
+    },
+    {
+      "theta_deg": 30.0,
+      "splitting_mhz": 123.862011784447
+    },
+    {
+      "theta_deg": 45.0,
+      "splitting_mhz": 138.1668135305778
+    },
+    {
+      "theta_deg": 60.0,
+      "splitting_mhz": 157.82981223443545
+    },
+    {
+      "theta_deg": 90.0,
+      "splitting_mhz": 190.76424367964415
+    }
+  ]
+}

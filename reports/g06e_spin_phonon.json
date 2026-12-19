@@ -1,0 +1,188 @@
+{
+  "milestone": "G06E",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:26:06.230502+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 763.3336924000032,
+    "peak_traced_mb": 467.6406955718994,
+    "rss_after_mb": 757.59765625
+  },
+  "scientific_gates": {
+    "G06E_1_central_fd_spin_phonon_tensors": {
+      "status": "PASS",
+      "detail": "Computed central finite-difference dD/dQ_k for 3 localized NV- core modes via QE+PyZFS."
+    },
+    "G06E_2_displacement_linearity": {
+      "status": "PASS",
+      "detail": "A1 breathing mode 0.05 vs 0.10 A*sqrt(amu) rel_diff=0.001511399917786206."
+    },
+    "G06E_3_c3v_selection_rules": {
+      "status": "UNRESOLVED",
+      "detail": "A1 modes modulate axial D (|dE/dD| << 1); E mode splits transverse E_x, E_y (|dE/dD| >> 1)."
+    },
+    "G06E_4_hyperfine_derivative_dA_dQ": {
+      "status": "METHOD_UNAVAILABLE",
+      "detail": "dA/dQ_k requires QE-GIPAW (gipaw.x absent locally)."
+    }
+  },
+  "core_modes_source": "reports/g06cr_defect_results.json (4-atom clamped-host partial Hessian)",
+  "mode_couplings": [
+    {
+      "status": "PASS",
+      "mode_index": 0,
+      "freq_cm1": 654.3045126558397,
+      "freq_thz": 19.61555553058137,
+      "irrep_approx": "A1",
+      "nitrogen_weight": 0.9799406721763144,
+      "dq_ang_sqrt_amu": 0.05,
+      "q_zpf_ang_sqrt_amu": 0.1605122910132227,
+      "D_plus_mhz": 2745.0327482088455,
+      "D_minus_mhz": 2753.0372962597794,
+      "E_plus_mhz": -0.8586206389014137,
+      "E_minus_mhz": -1.2829506913690238,
+      "dD_tensor_dQ_mhz_per_A_sqrt_amu": [
+        [
+          -0.04652842382503186,
+          -8.526162334146647,
+          -44.846650326890085
+        ],
+        [
+          -8.526162334146647,
+          -0.7493173789285257,
+          -26.67136170732192
+        ],
+        [
+          -44.846650326890085,
+          -26.67136170732192,
+          0.7958458027535575
+        ]
+      ],
+      "dD_axial_dQ_mhz_per_A_sqrt_amu": -80.04417436835752,
+      "dD_axial_dQ_hz_per_m_sqrt_kg": -1.9642880774230908e+31,
+      "dEx_dQ_mhz_per_A_sqrt_amu": -18.553152023348503,
+      "dEy_dQ_mhz_per_A_sqrt_amu": 10.696385473312446,
+      "dE_norm_dQ_mhz_per_A_sqrt_amu": 21.4156977984648,
+      "g_axial_zpf_hz": 12848073.810126944,
+      "g_trans_zpf_hz": 3437482.717278415,
+      "g_total_zpf_over_omega": 6.780319433040592e-07,
+      "selection_rule_ratio_E_over_D": 0.26754848766271616
+    },
+    {
+      "status": "PASS",
+      "mode_index": 1,
+      "freq_cm1": 663.2875034387744,
+      "freq_thz": 19.884858815405327,
+      "irrep_approx": "E",
+      "nitrogen_weight": 0.002240736506265024,
+      "dq_ang_sqrt_amu": 0.05,
+      "q_zpf_ang_sqrt_amu": 0.159421666164759,
+      "D_plus_mhz": 2748.5748205089776,
+      "D_minus_mhz": 2748.144759001472,
+      "E_plus_mhz": -29.063572617447164,
+      "E_minus_mhz": -28.74718818137012,
+      "dD_tensor_dQ_mhz_per_A_sqrt_amu": [
+        [
+          -24.964909032776816,
+          223.190750695303,
+          341.037880606782
+        ],
+        [
+          223.190750695303,
+          15.443699863044884,
+          -559.9631331835371
+        ],
+        [
+          341.037880606782,
+          -559.9631331835371,
+          9.521209169731932
+        ]
+      ],
+      "dD_axial_dQ_mhz_per_A_sqrt_amu": 4.265498118547839,
+      "dD_axial_dQ_hz_per_m_sqrt_kg": 1.0467553903393548e+30,
+      "dEx_dQ_mhz_per_A_sqrt_amu": -226.5295225739868,
+      "dEy_dQ_mhz_per_A_sqrt_amu": -531.8581384637572,
+      "dE_norm_dQ_mhz_per_A_sqrt_amu": 578.0905673402149,
+      "g_axial_zpf_hz": 680012.8170815412,
+      "g_trans_zpf_hz": 92160161.43950787,
+      "g_total_zpf_over_omega": 4.634816421462016e-06,
+      "selection_rule_ratio_E_over_D": 135.5270946730653
+    },
+    {
+      "status": "PASS",
+      "mode_index": 3,
+      "freq_cm1": 711.6293750869162,
+      "freq_thz": 21.33411164711419,
+      "irrep_approx": "A1",
+      "nitrogen_weight": 0.017843852330982565,
+      "dq_ang_sqrt_amu": 0.05,
+      "q_zpf_ang_sqrt_amu": 0.1539115875770414,
+      "D_plus_mhz": 2704.001777180725,
+      "D_minus_mhz": 2798.064075975246,
+      "E_plus_mhz": -0.1257618723953442,
+      "E_minus_mhz": -0.04262732669650404,
+      "dD_tensor_dQ_mhz_per_A_sqrt_amu": [
+        [
+          0.3606558467121959,
+          -314.8406124046778,
+          -312.74368537309783
+        ],
+        [
+          -314.8406124046778,
+          0.3284750220753999,
+          -313.03869534645855
+        ],
+        [
+          -312.74368537309783,
+          -313.03869534645855,
+          -0.6891308687875959
+        ]
+      ],
+      "dD_axial_dQ_mhz_per_A_sqrt_amu": -940.6229931242342,
+      "dD_axial_dQ_hz_per_m_sqrt_kg": -2.3082935707990217e+32,
+      "dEx_dQ_mhz_per_A_sqrt_amu": 1.6441801309946413,
+      "dEy_dQ_mhz_per_A_sqrt_amu": -0.16103428365008188,
+      "dE_norm_dQ_mhz_per_A_sqrt_amu": 1.6520473188344973,
+      "g_axial_zpf_hz": 144772778.18321937,
+      "g_trans_zpf_hz": 254269.22559421218,
+      "g_total_zpf_over_omega": 6.785986867813253e-06,
+      "selection_rule_ratio_E_over_D": 0.001756333122739538
+    }
+  ],
+  "linearity_check": {
+    "status": "PASS",
+    "mode_index": 3,
+    "dq_1_ang_sqrt_amu": 0.05,
+    "dq_2_ang_sqrt_amu": 0.1,
+    "dD_dQ_1x": -940.6229931242342,
+    "dD_dQ_2x": -939.2013356097584,
+    "rel_diff": 0.001511399917786206
+  },
+  "limitations": [
+    "4-atom clamped-host core modes (12 DOFs) are DISCRETE localized defect modes, NOT a converged continuum bulk phonon bath.",
+    "Absolute physical continuum spectral density J(omega) is NOT reported because bulk defect-supercell eigenvectors and full matrix elements are unavailable.",
+    "Nuclear hyperfine derivatives dA/dQ_k are METHOD_UNAVAILABLE (require gipaw.x).",
+    "Every D(Q) evaluation uses PyZFS pseudo-wavefunctions without PAW core reconstruction."
+  ]
+}

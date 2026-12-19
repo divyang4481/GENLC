@@ -1,0 +1,232 @@
+{
+  "milestone": "G06BR3",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:22:15.685539+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 6.13573479999468,
+    "peak_traced_mb": 13.913331985473633,
+    "rss_after_mb": 195.703125
+  },
+  "scientific_gates": {
+    "G06BR3_1_q_point_dos_convergence": {
+      "status": "PASS",
+      "detail": "q=24->32: \u0394mean_freq=0.00002 THz, \u0394ZPVE=0.00011 meV/at (tol 0.05 THz / 0.1 meV/at)."
+    },
+    "G06BR3_2_asr_and_dynamical_stability": {
+      "status": "PASS",
+      "detail": "54-atom raw ASR=4.09e-14, sym ASR=4.18e-14 eV/A^2, min_freq=0.0000 THz."
+    },
+    "G06BR3_3_displacement_and_cutoff_consistency": {
+      "status": "PASS",
+      "detail": "Cutoff 60->70 Ry BZ RMSE=0.014226036028561154 THz; disp 0.005->0.01=0.010027105228738176, 0.01->0.02=0.005554558180223981 THz."
+    },
+    "G06BR3_4_supercell_size_convergence": {
+      "status": "RESOURCE_LIMITED",
+      "detail": "Matched 60 Ry 16 vs 54 atom BZ RMSE=0.8098192467566406 THz (> 0.5 THz threshold); 128-atom 4x4x4 is RESOURCE_LIMITED on 7.8 GiB WSL2."
+    }
+  },
+  "q_mesh_dos_sweep": [
+    {
+      "q_mesh": [
+        10,
+        10,
+        10
+      ],
+      "n_qpoints": 1000,
+      "min_freq_thz": 8.588917602958946e-07,
+      "mean_freq_thz": 28.88276245569043,
+      "rms_freq_thz": 29.960896543313915,
+      "zpve_mev_per_atom": 179.1742614888608,
+      "dos_peak_thz": 36.224999999999994,
+      "integrated_dos_norm": 1.0000000000000004
+    },
+    {
+      "q_mesh": [
+        16,
+        16,
+        16
+      ],
+      "n_qpoints": 4096,
+      "min_freq_thz": 8.588917602958946e-07,
+      "mean_freq_thz": 28.88350498859782,
+      "rms_freq_thz": 29.96089654331391,
+      "zpve_mev_per_atom": 179.17886779289827,
+      "dos_peak_thz": 36.644999999999996,
+      "integrated_dos_norm": 1.0000000000000002
+    },
+    {
+      "q_mesh": [
+        24,
+        24,
+        24
+      ],
+      "n_qpoints": 13824,
+      "min_freq_thz": 8.588917602958946e-07,
+      "mean_freq_thz": 28.883611482488536,
+      "rms_freq_thz": 29.96089654331391,
+      "zpve_mev_per_atom": 179.17952842791377,
+      "dos_peak_thz": 36.435,
+      "integrated_dos_norm": 1.0000000000000002
+    },
+    {
+      "q_mesh": [
+        32,
+        32,
+        32
+      ],
+      "n_qpoints": 32768,
+      "min_freq_thz": 8.588917602958946e-07,
+      "mean_freq_thz": 28.883629360102432,
+      "rms_freq_thz": 29.96089654331391,
+      "zpve_mev_per_atom": 179.17963933171916,
+      "dos_peak_thz": 36.644999999999996,
+      "integrated_dos_norm": 1.0000000000000002
+    }
+  ],
+  "q_mesh_convergence_diffs": [
+    {
+      "from_q": 10,
+      "to_q": 16,
+      "delta_mean_freq_thz": 0.0007425329073917908,
+      "delta_rms_freq_thz": 3.552713678800501e-15,
+      "delta_zpve_mev_per_atom": 0.004606304037480413,
+      "dos_l1_diff": 0.421141276041667
+    },
+    {
+      "from_q": 16,
+      "to_q": 24,
+      "delta_mean_freq_thz": 0.00010649389071559767,
+      "delta_rms_freq_thz": 0.0,
+      "delta_zpve_mev_per_atom": 0.0006606350154925167,
+      "dos_l1_diff": 0.21950954861111108
+    },
+    {
+      "from_q": 24,
+      "to_q": 32,
+      "delta_mean_freq_thz": 1.7877613895933564e-05,
+      "delta_rms_freq_thz": 0.0,
+      "delta_zpve_mev_per_atom": 0.00011090380539258149,
+      "dos_l1_diff": 0.12210271387924386
+    }
+  ],
+  "preserved_thresholds": {
+    "electronic_mev_per_atom": 1.0,
+    "bz_dispersion_rmse_thz": 0.5,
+    "displacement_rmse_thz": 0.25,
+    "asr_ev_a2": 1e-10,
+    "min_freq_thz": -0.05
+  },
+  "preserved_br2_comparisons": {
+    "size_effect_matched_60ry_16_vs_54": {
+      "comparable": true,
+      "n_qpoints": 205,
+      "all_branches_rmse_thz": 0.8098192467566406,
+      "all_branches_max_abs_diff_thz": 2.0105133901622985,
+      "acoustic_rmse_thz": 0.9230777930369042,
+      "acoustic_max_abs_diff_thz": 1.9426763817237749,
+      "optical_rmse_thz": 0.6778951341004772,
+      "optical_max_abs_diff_thz": 2.0105133901622985,
+      "gamma_optical_a_thz": 38.70879831799217,
+      "gamma_optical_b_thz": 38.71702593628157,
+      "gamma_optical_diff_thz": 0.008227618289403438,
+      "gamma_optical_diff_cm1": 0.2744438089848397
+    },
+    "cutoff_effect_16_60ry_vs_70ry": {
+      "comparable": true,
+      "n_qpoints": 205,
+      "all_branches_rmse_thz": 0.014226036028561154,
+      "all_branches_max_abs_diff_thz": 0.02614954480714715,
+      "acoustic_rmse_thz": 0.007344997252601012,
+      "acoustic_max_abs_diff_thz": 0.02614954480714715,
+      "optical_rmse_thz": 0.018729955086201455,
+      "optical_max_abs_diff_thz": 0.02614954480714715,
+      "gamma_optical_a_thz": 38.70879831799217,
+      "gamma_optical_b_thz": 38.73166123279548,
+      "gamma_optical_diff_thz": 0.02286291480331215,
+      "gamma_optical_diff_cm1": 0.7626247599743494
+    },
+    "cutoff_k_effect_16_70ry_k3_vs_90ry_k4": {
+      "comparable": true,
+      "n_qpoints": 205,
+      "all_branches_rmse_thz": 0.033661174765404235,
+      "all_branches_max_abs_diff_thz": 0.07602624114751677,
+      "acoustic_rmse_thz": 0.014952788182608995,
+      "acoustic_max_abs_diff_thz": 0.028025951166140928,
+      "optical_rmse_thz": 0.04519472866098658,
+      "optical_max_abs_diff_thz": 0.07602624114751677,
+      "gamma_optical_a_thz": 38.73166123279548,
+      "gamma_optical_b_thz": 38.65563499164797,
+      "gamma_optical_diff_thz": -0.07602624114750967,
+      "gamma_optical_diff_cm1": -2.535962470475203
+    },
+    "disp_effect_16_0p005_vs_0p01": {
+      "comparable": true,
+      "n_qpoints": 205,
+      "all_branches_rmse_thz": 0.010027105228738176,
+      "all_branches_max_abs_diff_thz": 0.06300295082759533,
+      "acoustic_rmse_thz": 0.013671721031708918,
+      "acoustic_max_abs_diff_thz": 0.06300295082759533,
+      "optical_rmse_thz": 0.0037642691943463487,
+      "optical_max_abs_diff_thz": 0.01265902357337012,
+      "gamma_optical_a_thz": 38.73118366681474,
+      "gamma_optical_b_thz": 38.73166123279548,
+      "gamma_optical_diff_thz": 0.00047756598074499834,
+      "gamma_optical_diff_cm1": 0.01592988665578227
+    },
+    "disp_effect_16_0p01_vs_0p02": {
+      "comparable": true,
+      "n_qpoints": 205,
+      "all_branches_rmse_thz": 0.005554558180223981,
+      "all_branches_max_abs_diff_thz": 0.016849473501725498,
+      "acoustic_rmse_thz": 0.004696013107959472,
+      "acoustic_max_abs_diff_thz": 0.016849473501725498,
+      "optical_rmse_thz": 0.00629711791574996,
+      "optical_max_abs_diff_thz": 0.010090824744782623,
+      "gamma_optical_a_thz": 38.73166123279548,
+      "gamma_optical_b_thz": 38.73621691624024,
+      "gamma_optical_diff_thz": 0.004555683444756653,
+      "gamma_optical_diff_cm1": 0.15196124481351525
+    }
+  },
+  "supercell_128_estimate": {
+    "status": "RESOURCE_LIMITED",
+    "supercell_dim": [
+      4,
+      4,
+      4
+    ],
+    "n_atoms": 128,
+    "n_electrons": 512,
+    "n_dofs": 384,
+    "wsl2_ram_gb": 7.8,
+    "estimated_peak_ram_gb": "10-18 GB (O(N^2-N^3) plane-wave FFT + diagonalization)",
+    "reason": "Exceeds 7.8 GiB WSL2 RAM ceiling without HPC / larger allocation; honestly reported RESOURCE_LIMITED rather than PASS."
+  },
+  "preserved_historical_reports": [
+    "reports/g06b_material.json",
+    "reports/g06br_convergence.json",
+    "reports/g06br2_phonon_convergence.json"
+  ]
+}

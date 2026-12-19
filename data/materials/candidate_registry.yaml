@@ -1,0 +1,147 @@
+# Literature-supported solid-state quantum material candidate registry (T-G08B)
+# Nonradioactive stable-isotope hosts ONLY. No expensive DFT launched automatically.
+schema_version: "1.0"
+scope: "NONRADIOACTIVE_STABLE_ISOTOPE_SOLID_STATE_QUANTUM_DEFECTS"
+
+candidates:
+  - id: diamond_nv_minus
+    name: "Diamond NV- center"
+    host: "Diamond (C)"
+    crystal_structure: "Cubic Fd-3m (diamond lattice), 3D"
+    defect_symmetry: "C3v"
+    charge_state: -1
+    spin_multiplicity: "Triplet (S=1, 3A2 ground state)"
+    formation_energy_evidence: "Well-established thermodynamically stable charge state in n-type/intrinsic diamond (Gali 2008; Doherty 2013)"
+    electronic_stability: "Wide bandgap ~5.47 eV (Clark 1964); ZPL 1.945 eV (637 nm); photoionization to NV0 under strong green excitation"
+    phonon_stability: "Dynamically stable (G06B-R 54-atom 1291.46 cm^-1); localized core modes 654-925 cm^-1 (G06C-R)"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 2.870
+      hyperfine_14n_mhz: [-2.14, -2.70]
+      quadrupole_14n_mhz: -5.01
+    nuclear_spin_bath: "13C natural 1.1% (I=1/2); 14N (I=1) or 15N (I=1/2)"
+    experimental_validation_status: "MATURE_REFERENCE (Doherty 2013; Balasubramanian 2009; Acosta 2010; Jarmola 2012)"
+    computational_cost_tier: "MODERATE (63-atom supercell tractable locally for PBE+PyZFS; HSE06/GIPAW/FNV need HPC)"
+    applications: ["DC/AC magnetometry", "Nanoscale thermometry", "Electrometry", "Quantum registers"]
+    feasibility_rank: 1
+    genlc_status: "ACTIVE_CANONICAL_PLATFORM (G06A-G08A)"
+
+  - id: diamond_nv_isotopically_engineered
+    name: "Isotopically purified diamond NV- (12C-enriched)"
+    host: "Diamond (12C enriched, <=0.3% 13C)"
+    crystal_structure: "Cubic Fd-3m, 3D"
+    defect_symmetry: "C3v"
+    charge_state: -1
+    spin_multiplicity: "Triplet (S=1, 3A2)"
+    formation_energy_evidence: "Identical chemical formation energy to natural diamond; isotope shifts mass/phonon frequencies slightly"
+    electronic_stability: "Same as natural NV- (~5.47 eV gap)"
+    phonon_stability: "Dynamically stable; slight optical-phonon blue-shift with lower 13C mass fraction"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 2.870
+      hyperfine_14n_mhz: [-2.14, -2.70]
+      quadrupole_14n_mhz: -5.01
+    nuclear_spin_bath: "Depleted 13C (0.01% - 0.3% I=1/2); T2=1.8(1) ms at 0.3% (Balasubramanian 2009)"
+    experimental_validation_status: "HIGH (Balasubramanian 2009)"
+    computational_cost_tier: "MODERATE (same DFT cell as NV-; PyCCE bath scales inversely with 13C concentration)"
+    applications: ["Ultra-sensitive AC magnetometry", "Long-lived room-temperature quantum memory"]
+    feasibility_rank: 1
+    genlc_status: "MODELED_IN_G06F_AND_G08A"
+
+  - id: diamond_siv_minus
+    name: "Diamond SiV- center (group-IV split vacancy)"
+    host: "Diamond (C)"
+    crystal_structure: "Cubic Fd-3m, 3D"
+    defect_symmetry: "D3d (inversion symmetric)"
+    charge_state: -1
+    spin_multiplicity: "Doublet (S=1/2)"
+    formation_energy_evidence: "Split-vacancy geometry energetically favored for Si in diamond"
+    electronic_stability: "ZPL 738 nm; inversion symmetry strongly suppresses first-order electric-field / Stark noise"
+    phonon_stability: "Dynamically stable; strong phonon-mediated orbital relaxation limits RT spin T1 unless mK-cooled"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 0.0
+      note: "S=1/2 has no ZFS; strong spin-orbit coupling (~50 GHz ground-state splitting)"
+    nuclear_spin_bath: "13C (1.1%) + optional 29Si (4.7%, I=1/2)"
+    experimental_validation_status: "HIGH (photonic interface benchmark; requires dilution-fridge T for long spin coherence)"
+    computational_cost_tier: "MODERATE-HIGH (requires spin-orbit coupling + Jahn-Teller/HSE06)"
+    applications: ["Spin-photon entanglement", "Nanophotonic quantum networks"]
+    feasibility_rank: 3
+    genlc_status: "LITERATURE_SCREENED_ONLY"
+
+  - id: sic_4h_vv0
+    name: "4H-SiC neutral divacancy (VV0)"
+    host: "4H-SiC (hexagonal polytype)"
+    crystal_structure: "Hexagonal P6_3mc, 3D (h/k inequivalent sites)"
+    defect_symmetry: "C3v (axial hh, kk) / C1h (basal hk, kh)"
+    charge_state: 0
+    spin_multiplicity: "Triplet (S=1)"
+    formation_energy_evidence: "Thermodynamically favored divacancy configurations in semi-insulating 4H-SiC (Koehl 2011; Christle 2015)"
+    electronic_stability: "Bandgap ~3.26 eV; telecom-adjacent NIR optical transitions (~1078-1132 nm)"
+    phonon_stability: "Stable 3D covalent lattice; multiple inequivalent sites increase phonon-mode complexity"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 1.33
+      note: "Site-dependent ~1.22-1.37 GHz (Koehl 2011)"
+    nuclear_spin_bath: "Dual-species: 29Si (4.7%, I=1/2) + 13C (1.1%, I=1/2)"
+    experimental_validation_status: "HIGH (Koehl 2011; Christle 2015; ms-scale T2)"
+    computational_cost_tier: "HIGH (96-128 atom hexagonal supercell; multiple site configurations)"
+    applications: ["CMOS-compatible quantum sensing", "Telecom-band spin-photon interfaces"]
+    feasibility_rank: 2
+    genlc_status: "LITERATURE_SCREENED_ONLY"
+
+  - id: sic_4h_vsi_minus
+    name: "4H-SiC silicon vacancy (V_Si-)"
+    host: "4H-SiC"
+    crystal_structure: "Hexagonal P6_3mc, 3D"
+    defect_symmetry: "C3v"
+    charge_state: -1
+    spin_multiplicity: "Quartet (S=3/2)"
+    formation_energy_evidence: "Stable radiation/implant defect in 4H-SiC (Widmann 2015; Nagy 2019)"
+    electronic_stability: "NIR ZPL (~861-917 nm); optically addressable at room temperature"
+    phonon_stability: "Dynamically stable 4H-SiC host"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 0.070
+      note: "2D ~ 70 MHz (V2 site, Widmann 2015)"
+    nuclear_spin_bath: "29Si (4.7%) + 13C (1.1%)"
+    experimental_validation_status: "HIGH (Widmann 2015; Nagy 2019)"
+    computational_cost_tier: "HIGH (charged S=3/2 hexagonal supercell + FNV)"
+    applications: ["Zero-field/low-MW magnetometry", "Wafer-scale integrated sensors"]
+    feasibility_rank: 3
+    genlc_status: "LITERATURE_SCREENED_ONLY"
+
+  - id: hbn_vb_minus
+    name: "Hexagonal boron nitride boron vacancy (V_B-)"
+    host: "hBN (2D layered van der Waals)"
+    crystal_structure: "Hexagonal P6_3/mmc, 2D layered"
+    defect_symmetry: "D3h"
+    charge_state: -1
+    spin_multiplicity: "Triplet (S=1, 3A2')"
+    formation_energy_evidence: "Readily formed by ion/neutron/electron irradiation (Gottscholl 2020; Ivady 2020)"
+    electronic_stability: "Wide gap ~6 eV; broad NIR emission ~850 nm"
+    phonon_stability: "2D flexural ZA modes + weak interlayer vdW coupling require dispersion correction (D3/vdW-DF)"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 3.48
+      note: "RT ~3.48 GHz (Gottscholl 2020; Ivady 2020)"
+    nuclear_spin_bath: "100% dense magnetic host: 14N (I=1), 11B (80%, I=3/2), 10B (20%, I=3)"
+    experimental_validation_status: "HIGH (Gottscholl 2020; Ivady 2020; Gottscholl 2021)"
+    computational_cost_tier: "MODERATE-HIGH (vdW + vacuum slab or bulk + dense nuclear CCE bath)"
+    applications: ["Atomic-proximity 2D sensing", "Direct testbed for isotope engineering (10B vs 11B)"]
+    feasibility_rank: 2
+    genlc_status: "LITERATURE_SCREENED_ONLY"
+
+  - id: cawo4_yb171
+    name: "Stable-isotope rare-earth benchmark (171Yb3+ in CaWO4)"
+    host: "CaWO4 (scheelite)"
+    crystal_structure: "Tetragonal I4_1/a, 3D"
+    defect_symmetry: "S4"
+    charge_state: 0
+    spin_multiplicity: "Effective Kramers doublet (S_eff=1/2) + 171Yb (I=1/2)"
+    formation_energy_evidence: "Isovalent-to-near-isovalent rare-earth substitution (charge-compensated); literature benchmark only"
+    electronic_stability: "Intra-4f optical transitions shielded by 5s/5p shells"
+    phonon_stability: "Heavy-atom ionic host; low optical-phonon cutoff"
+    spin_hamiltonian_params:
+      zfs_d_ghz: 0.0
+      note: "S_eff=1/2; clock-transition hyperfine coupling enables magnetic-noise insensitivity"
+    nuclear_spin_bath: "Very dilute (183W 14.3% I=1/2, low gyromagnetic ratio); Ca/O predominantly I=0"
+    experimental_validation_status: "EMERGING_LITERATURE_ONLY (no local dataset curated in GENLC)"
+    computational_cost_tier: "VERY_HIGH (4f strong correlation, SOC, DFT+U/DMFT/quantum chemistry)"
+    applications: ["Long-coherence rare-earth quantum memory", "Clock-transition spin qubit benchmark"]
+    feasibility_rank: 4
+    genlc_status: "LITERATURE_SCREENED_ONLY"

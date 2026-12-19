@@ -1,0 +1,111 @@
+# Expanded independent experimental validation records (G07B)
+# Strictly non-circular: NONE of these records are used to calibrate Hamiltonian parameters.
+schema_version: "1.0"
+material_id: "diamond_nv_minus_and_bulk"
+dataset_role: "INDEPENDENT_VALIDATION"
+
+records:
+  - id: VAL-G07B-NV-ZFS-INDEP
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Room-temperature ground-state ZFS D_gs benchmark for ab initio G06D PyZFS (NOT calibrated)"
+    value: 2870.0
+    uncertainty: 1.0
+    digitization_uncertainty: 0.0
+    unit: "MHz"
+    temperature_k: 297.0
+    conditions: "Single NV- / ensemble at zero field, low strain"
+    material_isotope: "Diamond NV- (natural abundance)"
+    doi: "10.1016/j.physrep.2013.02.001"
+    url: "https://doi.org/10.1016/j.physrep.2013.02.001"
+    source_location: "Doherty et al., Phys. Rep. 528, 1 (2013), Sec. 3.1"
+    notes: "For G06A-R this was a calibration input; for ab initio G06D (PyZFS from first principles) it is strictly an INDEPENDENT validation target (never used as fit input)."
+
+  - id: VAL-G07B-DIAMOND-LATTICE-A0
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Cubic diamond room-temperature lattice constant a0"
+    value: 3.567
+    uncertainty: 0.001
+    digitization_uncertainty: 0.0
+    unit: "Angstrom"
+    temperature_k: 298.0
+    conditions: "Ambient pressure"
+    material_isotope: "Single-crystal natural diamond"
+    doi: "10.1103/PhysRevB.68.104101"
+    url: "https://doi.org/10.1103/PhysRevB.68.104101"
+    source_location: "Occelli et al., PRB 68, 104101 (2003)"
+    notes: "Independent benchmark for G06B-R Birch-Murnaghan EOS (computed 3.5730 A, +0.17%)."
+
+  - id: VAL-G07B-DIAMOND-BULK-MODULUS
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Diamond bulk modulus B0"
+    value: 442.0
+    uncertainty: 3.0
+    digitization_uncertainty: 0.0
+    unit: "GPa"
+    temperature_k: 298.0
+    conditions: "High-pressure XRD EOS fit"
+    material_isotope: "Single-crystal natural diamond"
+    doi: "10.1103/PhysRevB.68.104101"
+    url: "https://doi.org/10.1103/PhysRevB.68.104101"
+    source_location: "Occelli et al., PRB 68, 104101 (2003)"
+    notes: "Independent benchmark for G06B-R EOS (computed 433.99 GPa, -1.81%)."
+
+  - id: VAL-G07B-DIAMOND-GAMMA-PHONON
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Diamond Gamma-point optical phonon frequency (Raman)"
+    value: 1332.5
+    uncertainty: 0.5
+    digitization_uncertainty: 0.0
+    unit: "cm^-1"
+    temperature_k: 300.0
+    conditions: "First-order Raman scattering"
+    material_isotope: "Single-crystal natural diamond"
+    doi: "10.1103/PhysRevB.1.1687"
+    url: "https://doi.org/10.1103/PhysRevB.1.1687"
+    source_location: "Solin & Ramdas, PRB 1, 1687 (1970)"
+    notes: "Independent benchmark for G06B-R/R2/R3 54-atom phonon calculation (1291.46 cm^-1, -3.08%)."
+
+  - id: VAL-G07B-NV-T2-NATURAL-1P1PCT
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Typical Hahn-echo T2 in low-N natural-abundance (1.1% 13C) CVD diamond"
+    value: 0.35
+    uncertainty: 0.15
+    digitization_uncertainty: 0.0
+    unit: "ms"
+    temperature_k: 300.0
+    conditions: "Single NV-, B || [111] (> 200 G), low P1 density"
+    material_isotope: "1.1% 13C natural-abundance CVD diamond"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+    source_location: "Balasubramanian et al., Nat. Mater. 8, 383 (2009) (natural-abundance comparison)"
+    notes: "Independent benchmark for G06F PyCCE nuclear-spin bath simulation at 1.1% 13C."
+
+  - id: VAL-G07B-SIC-VV0-ZFS
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "4H-SiC neutral divacancy (VV0, PL1/kk) zero-field splitting D"
+    value: 1.336
+    uncertainty: 0.005
+    digitization_uncertainty: 0.0
+    unit: "GHz"
+    temperature_k: 20.0
+    conditions: "Single/ensemble VV0 in 4H-SiC"
+    material_isotope: "4H-SiC natural abundance"
+    doi: "10.1038/nature10562"
+    url: "https://doi.org/10.1038/nature10562"
+    source_location: "Koehl et al., Nature 479, 84 (2011)"
+    notes: "Cross-material reference registry entry for T-G08B."
+
+  - id: VAL-G07B-HBN-VB-ZFS
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "hBN boron vacancy (V_B-) zero-field splitting D at room temperature"
+    value: 3.48
+    uncertainty: 0.02
+    digitization_uncertainty: 0.0
+    unit: "GHz"
+    temperature_k: 300.0
+    conditions: "ODMR at room temperature"
+    material_isotope: "Natural hBN (80% 11B, 20% 10B, 100% 14N)"
+    doi: "10.1038/s41563-020-0619-6"
+    url: "https://doi.org/10.1038/s41563-020-0619-6"
+    source_location: "Gottscholl et al., Nat. Mater. 19, 540 (2020)"
+    notes: "Cross-material reference registry entry for T-G08B."

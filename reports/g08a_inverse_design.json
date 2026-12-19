@@ -1,0 +1,320 @@
+{
+  "milestone": "G08A",
+  "profile": "standard",
+  "status": "SCOPED_BASELINE_DESIGN",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:39:31.238268+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.04669589999684831,
+    "peak_traced_mb": 0.4035825729370117,
+    "rss_after_mb": 189.56640625
+  },
+  "scientific_gates": {
+    "G08A_1_hierarchical_graph_built": {
+      "status": "PASS",
+      "detail": "5-layer physically attributed NV- graph assembled from upstream reports."
+    },
+    "G08A_2_constrained_pareto_front": {
+      "status": "PASS_SCOPED_BASELINE_DESIGN",
+      "detail": "14 Pareto points (matched controls); T1-knee at 0.186% 13C (T2=3.87 ms, eta_AC=15.43 nT/sqrt(Hz), vs natural 39.01 nT/sqrt(Hz))."
+    }
+  },
+  "matched_controls": {
+    "temperature_k": 300.0,
+    "optical_contrast_C": 0.3,
+    "avg_photons_per_readout_nph": 0.05,
+    "init_readout_overhead_us": 0.3,
+    "t1_ref_ms_jarmola2012": 5.27,
+    "defect_density_regime": "single_nv_low_p1",
+    "protocol": "hahn_echo_ac"
+  },
+  "scaling_law": {
+    "source": "fitted_from_G06F_PyCCE_sweep",
+    "amplitude_A_ms": 0.0026401402415830067,
+    "exponent_alpha": 1.232259868377624,
+    "rel_uncertainty": 0.22
+  },
+  "hierarchical_graph": {
+    "layers": [
+      {
+        "name": "1_atomic_structure_graph",
+        "n_nodes": 63,
+        "attributes": "3D coordinates, C/N species, PBC cell 7.146 A, C3v (R3m) symmetry verified by spglib/pymatgen",
+        "source": "reports/g06cr_defect_results.json & reports/g06d_spin_hamiltonian.json"
+      },
+      {
+        "name": "2_electronic_interaction_graph",
+        "n_nodes": 4,
+        "attributes": "Lowdin spin density (N=0.0026, 3xC=0.5480 mu_B), PyZFS D=2748.4254306229022 MHz (pseudo-wfc)",
+        "source": "reports/g06cr_defect_results.json & reports/g06d_spin_hamiltonian.json"
+      },
+      {
+        "name": "3_nuclear_spin_graph",
+        "n_nodes": 190,
+        "attributes": "14N/15N core + random 13C bath with dipolar J_ij tensors (PyCCE CCE-2)",
+        "source": "reports/g06f_quantum_dynamics.json"
+      },
+      {
+        "name": "4_phonon_graph",
+        "n_nodes": 12,
+        "attributes": "4-atom core clamped-host localized modes (654-925 cm^-1) + 54-atom bulk FC (162 DOFs, LR/NN=0.228)",
+        "source": "reports/g06cr_defect_results.json & reports/g06br2_phonon_convergence.json"
+      },
+      {
+        "name": "5_cross_domain_coupling_graph",
+        "n_edges": 3,
+        "attributes": "Ab initio dD/dQ_k (PyZFS central FD); dA/dQ_k pending gipaw.x",
+        "source": "reports/g06e_spin_phonon.json"
+      }
+    ],
+    "note": "Graph descriptors NEVER replace the underlying physical Hamiltonians."
+  },
+  "reference_natural_1p1pct": {
+    "c_13c": 0.011585592222997276,
+    "c_13c_pct": 1.1585592222997276,
+    "t2_bath_only_ms": 0.6417750854794961,
+    "t2_combined_ms": 0.6049405706378347,
+    "t2_combined_ci_band_ms": [
+      0.47788786009303535,
+      0.7288247405821617
+    ],
+    "eta_ac_nt_sqrt_hz": 39.01490692630847,
+    "purification_decades_below_nat": 0.0,
+    "t1_limited_fraction": 0.0573947410472329
+  },
+  "reference_conventional_0p3pct": {
+    "c_13c": 0.0026845189431514995,
+    "c_13c_pct": 0.26845189431514993,
+    "t2_bath_only_ms": 3.8898392881771566,
+    "t2_combined_ms": 2.8412586778412,
+    "t2_combined_ci_band_ms": [
+      2.355898843407651,
+      3.272272764799741
+    ],
+    "eta_ac_nt_sqrt_hz": 17.994445830911236,
+    "purification_decades_below_nat": 0.61252621227445,
+    "t1_limited_fraction": 0.26956913452003795
+  },
+  "diminishing_returns_knee": {
+    "c_13c": 0.0018625310924907234,
+    "c_13c_pct": 0.18625310924907235,
+    "t2_bath_only_ms": 6.1033582108186675,
+    "t2_combined_ms": 3.865169200060405,
+    "t2_combined_ci_band_ms": [
+      3.2794050486757804,
+      4.363473770114143
+    ],
+    "eta_ac_nt_sqrt_hz": 15.432200463802552,
+    "purification_decades_below_nat": 0.7712891537059808,
+    "t1_limited_fraction": 0.3667143453567747
+  },
+  "pareto_frontier": [
+    {
+      "c_13c": 0.0001,
+      "c_13c_pct": 0.01,
+      "t2_bath_only_ms": 224.21593276141806,
+      "t2_combined_ms": 10.066778306757843,
+      "t2_combined_ci_band_ms": [
+        9.94089229323964,
+        10.148947283959053
+      ],
+      "eta_ac_nt_sqrt_hz": 9.55831134544557,
+      "purification_decades_below_nat": 2.041392685158225,
+      "t1_limited_fraction": 0.955102306144008
+    },
+    {
+      "c_13c": 0.0001441328391227846,
+      "c_13c_pct": 0.01441328391227846,
+      "t2_bath_only_ms": 142.89902610413324,
+      "t2_combined_ms": 9.815988626748672,
+      "t2_combined_ci_band_ms": [
+        9.62942237250148,
+        9.939104739582422
+      ],
+      "eta_ac_nt_sqrt_hz": 9.679277858854139,
+      "purification_decades_below_nat": 1.8826297437266946,
+      "t1_limited_fraction": 0.9313082188566103
+    },
+    {
+      "c_13c": 0.00020774275313594525,
+      "c_13c_pct": 0.020774275313594527,
+      "t2_bath_only_ms": 91.07350851483969,
+      "t2_combined_ms": 9.446724099741363,
+      "t2_combined_ci_band_ms": [
+        9.178205112185735,
+        9.626790860069837
+      ],
+      "eta_ac_nt_sqrt_hz": 9.866315827156033,
+      "purification_decades_below_nat": 1.7238668022951638,
+      "t1_limited_fraction": 0.8962736337515526
+    },
+    {
+      "c_13c": 0.0002994255281666755,
+      "c_13c_pct": 0.02994255281666755,
+      "t2_bath_only_ms": 58.04367027077085,
+      "t2_combined_ms": 8.920203340512307,
+      "t2_combined_ci_band_ms": [
+        8.549612731906247,
+        9.174454528455112
+      ],
+      "eta_ac_nt_sqrt_hz": 10.153389061406692,
+      "purification_decades_below_nat": 1.5651038608636334,
+      "t1_limited_fraction": 0.8463191025153992
+    },
+    {
+      "c_13c": 0.00043157051480502293,
+      "c_13c_pct": 0.04315705148050229,
+      "t2_bath_only_ms": 36.99283922890707,
+      "t2_combined_ms": 8.202845270718864,
+      "t2_combined_ci_band_ms": [
+        7.720016478678782,
+        8.544507311333323
+      ],
+      "eta_ac_nt_sqrt_hz": 10.589449717897194,
+      "purification_decades_below_nat": 1.4063409194321028,
+      "t1_limited_fraction": 0.7782585645843325
+    },
+    {
+      "c_13c": 0.000622034835805297,
+      "c_13c_pct": 0.0622034835805297,
+      "t2_bath_only_ms": 23.576561368912785,
+      "t2_combined_ms": 7.283763276763662,
+      "t2_combined_ci_band_ms": [
+        6.699948724427967,
+        7.713486613507437
+      ],
+      "eta_ac_nt_sqrt_hz": 11.242679654189347,
+      "purification_decades_below_nat": 1.2475779780005722,
+      "t1_limited_fraction": 0.6910591344178049
+    },
+    {
+      "c_13c": 0.000896556469178926,
+      "c_13c_pct": 0.0896556469178926,
+      "t2_bath_only_ms": 15.025995775629818,
+      "t2_combined_ms": 6.19471257310089,
+      "t2_combined_ci_band_ms": [
+        5.54942412027202,
+        6.6922340951507975
+      ],
+      "eta_ac_nt_sqrt_hz": 12.194500462511721,
+      "purification_decades_below_nat": 1.0888150365690419,
+      "t1_limited_fraction": 0.5877336407116595
+    },
+    {
+      "c_13c": 0.0012922322933665792,
+      "c_13c_pct": 0.12922322933665792,
+      "t2_bath_only_ms": 9.576483419967738,
+      "t2_combined_ms": 5.017583498031777,
+      "t2_combined_ci_band_ms": [
+        4.3715538389671575,
+        5.541122643839229
+      ],
+      "eta_ac_nt_sqrt_hz": 13.538936194337971,
+      "purification_decades_below_nat": 0.9300520951375116,
+      "t1_limited_fraction": 0.47605156527815723
+    },
+    {
+      "c_13c": 0.0018625310924907234,
+      "c_13c_pct": 0.18625310924907235,
+      "t2_bath_only_ms": 6.1033582108186675,
+      "t2_combined_ms": 3.865169200060405,
+      "t2_combined_ci_band_ms": [
+        3.2794050486757804,
+        4.363473770114143
+      ],
+      "eta_ac_nt_sqrt_hz": 15.432200463802552,
+      "purification_decades_below_nat": 0.7712891537059808,
+      "t1_limited_fraction": 0.3667143453567747
+    },
+    {
+      "c_13c": 0.0026845189431514995,
+      "c_13c_pct": 0.26845189431514993,
+      "t2_bath_only_ms": 3.8898392881771566,
+      "t2_combined_ms": 2.8412586778412,
+      "t2_combined_ci_band_ms": [
+        2.355898843407651,
+        3.272272764799741
+      ],
+      "eta_ac_nt_sqrt_hz": 17.994445830911236,
+      "purification_decades_below_nat": 0.61252621227445,
+      "t1_limited_fraction": 0.26956913452003795
+    },
+    {
+      "c_13c": 0.0038692733695532278,
+      "c_13c_pct": 0.3869273369553228,
+      "t2_bath_only_ms": 2.4791023507396313,
+      "t2_combined_ms": 2.007030751648654,
+      "t2_combined_ci_band_ms": [
+        1.6339335175469123,
+        2.3501249487642015
+      ],
+      "eta_ac_nt_sqrt_hz": 21.42560447299399,
+      "purification_decades_below_nat": 0.4537632708429197,
+      "t1_limited_fraction": 0.19042037491922714
+    },
+    {
+      "c_13c": 0.0055768935609589,
+      "c_13c_pct": 0.55768935609589,
+      "t2_bath_only_ms": 1.5800006144528553,
+      "t2_combined_ms": 1.374026867331548,
+      "t2_combined_ci_band_ms": [
+        1.1033859300326594,
+        1.6295767172144386
+      ],
+      "eta_ac_nt_sqrt_hz": 25.879242587413184,
+      "purification_decades_below_nat": 0.29500032941138926,
+      "t1_limited_fraction": 0.1303630803919875
+    },
+    {
+      "c_13c": 0.008038135024265826,
+      "c_13c_pct": 0.8038135024265826,
+      "t2_bath_only_ms": 1.006978167289708,
+      "t2_combined_ms": 0.9191625488042923,
+      "t2_combined_ci_band_ms": [
+        0.730970870675526,
+        1.1002690362787682
+      ],
+      "eta_ac_nt_sqrt_hz": 31.64299618738751,
+      "purification_decades_below_nat": 0.13623738797985893,
+      "t1_limited_fraction": 0.08720707294158371
+    },
+    {
+      "c_13c": 0.011585592222997276,
+      "c_13c_pct": 1.1585592222997276,
+      "t2_bath_only_ms": 0.6417750854794961,
+      "t2_combined_ms": 0.6049405706378347,
+      "t2_combined_ci_band_ms": [
+        0.47788786009303535,
+        0.7288247405821617
+      ],
+      "eta_ac_nt_sqrt_hz": 39.01490692630847,
+      "purification_decades_below_nat": 0.0,
+      "t1_limited_fraction": 0.0573947410472329
+    }
+  ],
+  "limitations": [
+    "SCOPED_BASELINE_DESIGN: does NOT claim discovery of a new material or quantum phase.",
+    "Isotope scaling uses G06F PyCCE nuclear-bath T2 combined with phenomenological Jarmola 2012 T1 = 5.27 ms (300 K).",
+    "Purification cost is a dimensionless decade-scaling proxy (-log10(c/1.1%)), not a vendor dollar price."
+  ]
+}

@@ -118,6 +118,23 @@ flowchart TD
 | **G06C-R local modes** | 4-atom partial Hessian (approx.) | `654.3 cm⁻¹` (`98%` N, `PR=0.260`), `−18.2%` N softening | Clamped-host core | **APPROX** [`g06cr_defect_results.json`](reports/g06cr_defect_results.json) |
 | **G06B-R2 matched phonons** | `16` vs `54` atom at `60 Ry` | `Γ` diff `0.27 cm⁻¹`, **BZ RMSE `0.810 THz`**; `54`-atom `LR/NN = 0.228` | `< 0.5 THz` BZ | **UNRESOLVED** [`g06br2_phonon_convergence.json`](reports/g06br2_phonon_convergence.json) |
 | **G07A literature & splits** | Live CrossRef + SHA-256 freeze | **`41/41`** DOIs resolved, **2 mismatches fixed**, **`0`** leakage | Non-circular splits | **PARTIAL** [`g07a_data_validation.json`](reports/g07a_data_validation.json) |
+| **G05D-R3 open closure** | Cross-solver + SHA-256 + adaptive MCWF | Solvers **`< 1e-6`**; `[5,3]→[6,3]`, `[4,4]→[4,5]`, `[5,3]→[5,4]` `CONVERGED`; **`[4,4]→[5,4]` `0.01019`** (`ub=0.01491`) | `|Δ| + 1.96·SEM ≤ 0.01` | **UNRESOLVED** [`g05dr3_quantum_closure.json`](reports/g05dr3_quantum_closure.json) |
+| **G06B-R3 phonon DOS** | `q`-mesh `10³→32³` + ASR + scaling | `q=24→32`: `Δmean = 0.00002 THz`, `ΔZPVE = 0.00011 meV/at`; `128`-atom est. `10–18 GB` | `≤ 0.05 THz`, `≤ 0.5 THz` BZ | **RESOURCE_LIMITED** [`g06br3_phonon_convergence.json`](reports/g06br3_phonon_convergence.json) |
+| **G06D PyZFS ZFS** | Relaxed 63-at NV⁻ `60 Ry` (GPU exact) | **`D = 2748.43 MHz`** (`−4.24%`), `E = −0.177 MHz`, `0.0005°` vs `[111]`, `45→60 Ry`: `2.22 MHz` | `2870.0 ± 1.0 MHz` (indep.) | **PARTIAL** (`gipaw.x` unavail.) [`g06d_spin_hamiltonian.json`](reports/g06d_spin_hamiltonian.json) |
+| **G06E ab initio `∂D/∂Q`** | Central FD (`±ΔQ`) via QE+PyZFS | `m3` ($A_1$): **`−940.62 MHz/(Å√amu)`** (`E/D=0.0018`, `0.15%` lin.); `m1` ($E$): **`578.09`** (`E/D=135.5`) | Linearity `≤ 15%`, $C_{3v}$ rules | **PARTIAL** (`dA/dQ` unavail.) [`g06e_spin_phonon.json`](reports/g06e_spin_phonon.json) |
+| **G06F PyCCE+QuTiP** | Real $^{13}\text{C}$ bath CCE-1/2/3 & FID | `CCE-1=5.567→2=0.527→3=0.505 ms`; `1.1%` $T_2=0.492\text{ ms}$ ($T_2^*=1.24\text{ μs}$); `0.3%` `3.54 ms` (`+2T₁=2.65 ms`) | `1.8 ± 0.1 ms` (`0.3%`) | **PARTIAL** [`g06f_quantum_dynamics.json`](reports/g06f_quantum_dynamics.json) |
+| **G07B validation** | Expanded non-circular splits | `47/47` CrossRef DOIs resolved; `0` leakage; `BLIND`/`DATA_UNAVAILABLE` isolated | Frozen SHA-256 manifest | **PARTIAL** [`g07b_independent_validation.json`](reports/g07b_independent_validation.json) |
+| **G08A inverse design** | 5-layer graph + SciPy Pareto (300 K) | $T_1$ knee at **`0.186%` $^{13}\text{C}$** (`η_AC = 15.4` vs nat. `39.0 nT/√Hz`) | Matched 300 K controls | **SCOPED_BASELINE** [`g08a_inverse_design.json`](reports/g08a_inverse_design.json) |
+| **G08B screening** | Literature-supported registry | **`7`** stable-isotope hosts validated (`0` schema errors; no secondary DFT) | Schema complete | **PASS** [`g08b_material_screening.json`](reports/g08b_material_screening.json) |
+
+![G06D First-Principles PyZFS Benchmark](docs/assets/plots/g06d_pyzfs_benchmark.svg)
+![G06E Ab Initio Spin-Phonon Coupling](docs/assets/plots/g06e_spin_phonon_modes.svg)
+![G06F PyCCE Nuclear-Spin Bath Coherence](docs/assets/plots/g06f_pycce_coherence.svg)
+![G08A Scoped Pareto Design Frontier](docs/assets/plots/g08a_pareto_frontier.svg)
+![GENLC vs GHQM](docs/assets/svg/genlc_vs_ghqm.svg)
+![Hierarchical Material Graph](docs/assets/svg/hierarchical_material_graph.svg)
+![Pareto Optimization Framework](docs/assets/svg/pareto_optimization_framework.svg)
+![Validation Pipeline G07B](docs/assets/svg/validation_pipeline_g07b.svg)
 
 ![G06C-R NV- Relaxation and Lowdin Spin Localization](docs/assets/plots/g06cr_nv_relax_and_spin.svg)
 ![G05D-R2 Time-Grid Quadrature Error Decomposition](docs/assets/plots/g05dr2_quadrature_error.svg)
@@ -243,6 +260,10 @@ Stages gracefully return `NOT_RUN` when external binaries or UPFs are absent, ke
 | 21 | [`21_quantum_convergence.ipynb`](notebooks/21_quantum_convergence.ipynb) | Time-grid quadrature, joint `(M, N_ph)` & mixed-state correlations (G05D-R2) |
 | 22 | [`22_phonon_convergence.ipynb`](notebooks/22_phonon_convergence.ipynb) | Matched `60 Ry` 16 vs 54 BZ convergence & shell FC decay (G06B-R2) |
 | 23 | [`23_experimental_benchmark.ipynb`](notebooks/23_experimental_benchmark.ipynb) | CrossRef audit, frozen splits & SiC/hBN comparison (G07A) |
+| 24 | [`24_pyzfs_spin_hamiltonian.ipynb`](notebooks/24_pyzfs_spin_hamiltonian.ipynb) | Relaxed NV⁻ PyZFS `D` tensor, symmetry & cutoff sensitivity (G06D) |
+| 25 | [`25_pycce_coherence.ipynb`](notebooks/25_pycce_coherence.ipynb) | PyCCE $^{13}\text{C}$ bath $T_2$, Ramsey $T_2^*$ & CCE convergence (G06F) |
+| 26 | [`26_inverse_design_pareto.ipynb`](notebooks/26_inverse_design_pareto.ipynb) | 5-layer graph Pareto design & candidate screening (G08A / G08B) |
+| 27 | [`27_ab_initio_spin_phonon.ipynb`](notebooks/27_ab_initio_spin_phonon.ipynb) | Central FD `∂D/∂Qₖ`, linearity & $C_{3v}$ selection rules (G06E) |
 
 ---
 
@@ -271,6 +292,6 @@ All agent clients share canonical policy in [`AGENTS.md`](AGENTS.md) and Git-tra
 
 ---
 
-- Theory chapters: **`docs/theory/00..10_*.md`** (11 chapters) and [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md).
+- Theory chapters: **`docs/theory/00..13_*.md`** (14 chapters), [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md), [`docs/materials/README.md`](docs/materials/README.md), [`docs/mathematics/README.md`](docs/mathematics/README.md), and separate nuclear-transition literature track [`research/nuclear_track/T_GN01_nuclear_transitions.md`](research/nuclear_track/T_GN01_nuclear_transitions.md).
 - CI workflows: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (lightweight unit tests & non-DFT stages), [`docs-validation.yml`](.github/workflows/docs-validation.yml) (docs & consistency), [`local-dft-manual.yml`](.github/workflows/local-dft-manual.yml) (manual self-hosted DFT reproduction).
 - Alternative host literature comparison: [`research/literature/MATERIAL_COMPARISON.md`](research/literature/MATERIAL_COMPARISON.md) (Diamond $\text{NV}^-$, 4H-SiC, hBN).

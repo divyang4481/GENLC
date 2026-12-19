@@ -21,6 +21,14 @@
 | G06B-R2 | Matched phonon convergence | Matched `60 Ry` `16` vs `54` BZ RMSE **`0.810 THz`** (`UNRESOLVED`), `54`-atom `LR/NN = 0.228`, `128`-atom `RESOURCE_LIMIT` |
 | G07A | Independent validation & literature audit | `41/41` CrossRef DOIs resolved (2 mismatches fixed), SHA-256 frozen splits (`0` leakage), SiC/hBN comparison |
 | G07 | Blind experimental validation | awaiting open-licensed digitized ODMR/strain curves & GIPAW/ZFS HPC runs |
-| G08 | Material inverse design | AI-assisted search over validated physical configurations |
+| G05D-R3 | Complete open-system numerical closure | Cross-solver `<1e-6`, SHA-256 fingerprints, adaptive MCWF CI95 bounds; `[4,4]→[5,4]` `UNRESOLVED_EXCEEDS_TOL` |
+| G06B-R3 | Extended bulk phonon convergence | `q=24→32` DOS converged (`0.00002 THz`); `128`-atom honestly `RESOURCE_LIMITED` |
+| G06D | First-principles spin Hamiltonian | Relaxed 63-atom NV⁻ `PyZFS 60 Ry`: **`D = 2748.43 MHz` (`-4.24%` vs `2870 MHz`)**, `C3v` verified; `gipaw.x` `METHOD_UNAVAILABLE` |
+| G06E | Ab initio spin–phonon coupling | Central FD `∂D/∂Qₖ` via QE+PyZFS: `m3` (`A1`) `-940.62`, `m1` (`E`) `578.09 MHz/(Å√amu)`, `0.15%` linearity; `dA/dQ` `METHOD_UNAVAILABLE` |
+| G06F | Quantum dynamics & coherence | `PyCCE 1.1.1` + `QuTiP 5.3.0`: `CCE-1/2/3` converged (`0.527→0.505 ms`), `T2*` vs `T2` vs `T1` separated |
+| G07B | Expanded independent validation | `47/47` CrossRef DOIs resolved, frozen SHA-256 manifest, `0` leakage |
+| G08A | Scoped inverse materials design | 5-layer graph + SciPy Pareto (`T1` knee `0.186%` $^{13}\text{C}$, `SCOPED_BASELINE_DESIGN`) |
+| G08B | Comparative material screening | 7 stable-isotope hosts registered (`0` schema errors; no secondary DFT) |
+| T-GN01 | Nuclear-transition literature track | Separate literature-only review (nonradioactive pipeline preserved) |
 
-G01–G05, G05B, G05C, G05D, G05D-R, **G05D-R2 (`4/5 PASS`, joint `(M, N_ph)` honestly `UNRESOLVED`)**, G06A, G06A-R, G06B, **G06B-R (`5/5 PASS`)**, **G06B-R2 (`16` vs `54` BZ RMSE `0.810 THz` `UNRESOLVED`)**, G06C, **G06C-R (`5 PASS`, partial Hessian `APPROX`, GIPAW/ZFS `METHOD_UNAVAILABLE`)**, **G07A (`PARTIAL` — `41/41` CrossRef verified, 2 fixes)**, and DOC-01/DOC-02 are complete. Next: HPC `gipaw.x` + PyZFS + FNV + HSE06 for NV⁻, `extended` MCWF / TT-MPS for `(5,5)`, and open-licensed experimental curve digitization for blind G07 evaluation. No experiment assumes nuclear energy generation.
+G01–G05, G05B–G05D-R3, G06A–G06F, G07A–G07B, G08A–G08B, and T-GN01 are executed and documented on branch `g06d-physical-coupling-material-design`. Remaining honest blockers: `gipaw.x` (hyperfine/`g`/`dA/dQ`), `128`-atom `4×4×4` diamond phonons (`RESOURCE_LIMITED`), `(5,5)`/`(6,4)` open-system points (`RESOURCE_LIMITED`), and open-licensed raw blind experimental curves (`DATA_UNAVAILABLE`). No experiment assumes nuclear energy generation.

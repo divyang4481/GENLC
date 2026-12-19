@@ -1,0 +1,948 @@
+{
+  "milestone": "G06D",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T17:18:40.631442+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6af633919c83fd058c8ed1e43a4db73647e842d",
+      "branch": "g06d-physical-coupling-material-design",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 391.1294465000028,
+    "peak_traced_mb": 775.6677684783936,
+    "rss_after_mb": 772.703125
+  },
+  "scientific_gates": {
+    "G06D_1_toolchain_and_symmetry": {
+      "status": "PASS",
+      "detail": "spglib=R3m (3m), pymatgen=3m, PyZFS=1.3 active."
+    },
+    "G06D_2_zfs_ab_initio_benchmark": {
+      "status": "PASS",
+      "detail": "relaxed_60ry_pyzfs_pseudo_wfc: D=2748.43 MHz vs independent exp 2870.0 MHz (-4.2%); 45->60 Ry shift=2.22 MHz."
+    },
+    "G06D_3_hyperfine_and_g_tensor_gipaw": {
+      "status": "METHOD_UNAVAILABLE",
+      "detail": "gipaw.x absent from /opt/qe_env/bin/ and not packaged on conda-forge; requires compiling dceresoli/qe-gipaw v7.6 against QE source with gfortran."
+    },
+    "G06D_4_charged_defect_and_singlet_caveats": {
+      "status": "PASS",
+      "detail": "Makov-Payne monopole estimate=0.502 eV (FNV pending); tot_mag=0 state explicitly NOT claimed as pure quantum singlet."
+    }
+  },
+  "pseudopotentials": {
+    "C": {
+      "exists": true,
+      "path": "data\\pseudopotentials\\C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "size_bytes": 858332,
+      "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657",
+      "is_upf": true
+    },
+    "N": {
+      "exists": true,
+      "path": "data\\pseudopotentials\\N.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "size_bytes": 867018,
+      "sha256": "abe5bd581a36b8873ea610a60244f5609cc3c8f2044ae382b8bff0142616fd2c",
+      "is_upf": true
+    }
+  },
+  "symmetry_audit": {
+    "versions": {
+      "ase": "3.30.0",
+      "pymatgen": "2026.10.24",
+      "spglib": "2.8.0",
+      "pyzfs": "1.3"
+    },
+    "symprec_angstrom": 0.01,
+    "ase_formula": "C62N",
+    "spglib_spacegroup": "R3m",
+    "spglib_number": 160,
+    "spglib_pointgroup": "3m",
+    "spglib_n_operations": 6,
+    "pymatgen_spacegroup": "R3m",
+    "pymatgen_number": 160,
+    "pymatgen_pointgroup": "3m",
+    "c3v_verified": true
+  },
+  "gipaw_audit": {
+    "available": false,
+    "status": "METHOD_UNAVAILABLE",
+    "reason": "gipaw.x absent from /opt/qe_env/bin/ and not packaged on conda-forge; requires compiling dceresoli/qe-gipaw v7.6 against QE source with gfortran."
+  },
+  "charged_defect_finite_size": {
+    "charge_q": -1.0,
+    "box_length_a": 7.1459914105,
+    "diamond_static_eps_r": 5.7,
+    "makov_payne_monopole_ev": 0.5015211389105594,
+    "fnv_correction_applied": false,
+    "singlet_state_caveat": "A collinear tot_magnetization=0 DFT state is a single-determinant constrained state, NOT a proven pure many-body quantum singlet."
+  },
+  "independent_zfs_benchmark": {
+    "exp_D_mhz": 2870.0,
+    "exp_unc_mhz": 1.0,
+    "exp_ref": "Doherty et al., Phys. Rep. 528, 1 (2013) \u2014 NOT used as calibration input",
+    "computed_best_source": "relaxed_60ry_pyzfs_pseudo_wfc",
+    "computed_best_D_mhz": 2748.4254306229022,
+    "abs_err_mhz": -121.57456937709776,
+    "rel_err_pct": -4.236047713487727,
+    "cutoff_45_vs_60_diff_mhz": 2.2188690266439153
+  },
+  "scf_relaxed_45ry": {
+    "status": "PASS",
+    "source": "fresh_qe_scf",
+    "outdir": "artifacts\\g06d\\qe_work\\tmp_nv63_rel_45ry",
+    "prefix": "nv63_rel_45ry",
+    "ecutwfc_ry": 45.0,
+    "wall_time_s": 100.34459770000103,
+    "parsed": {
+      "total_energy_ry": -1169.22047727,
+      "total_energy_ev": -15908.0550068562,
+      "max_force_ev_per_angstrom": 0.002163388073329606
+    },
+    "h5_validation": {
+      "outdir": "C:\\workspace\\Physics\\GENLC\\artifacts\\g06d\\qe_work\\tmp_nv63_rel_45ry",
+      "prefix": "nv63_rel_45ry",
+      "valid_for_pyzfs_qeh5": true,
+      "files_present": {
+        "prefix_xml": true,
+        "save_dir": true,
+        "data_file_schema_xml": true,
+        "charge_density_hdf5": true,
+        "wfcup1_hdf5": true,
+        "wfcdw1_hdf5": true,
+        "paw_txt": true
+      },
+      "file_sizes_mb": {
+        "charge-density.hdf5": 5.962,
+        "wfcup1.hdf5": 13.463,
+        "wfcdw1.hdf5": 13.463,
+        "paw.txt": 0.112
+      },
+      "has_paw_augmentation_file": true,
+      "paw_warning": "paw.txt is present (PAW pseudopotentials used), but PyZFS ignores PAW core reconstruction and integrates normalized pseudo-wavefunctions only."
+    }
+  },
+  "scf_relaxed_60ry": {
+    "status": "PASS",
+    "source": "fresh_qe_scf",
+    "outdir": "artifacts\\g06d\\qe_work\\tmp_nv63_rel_60ry",
+    "prefix": "nv63_rel_60ry",
+    "ecutwfc_ry": 60.0,
+    "wall_time_s": 123.51540720000048,
+    "parsed": {
+      "total_energy_ry": -1169.23889789,
+      "total_energy_ev": -15908.305632159057,
+      "max_force_ev_per_angstrom": 0.0024027198190450256
+    },
+    "h5_validation": {
+      "outdir": "C:\\workspace\\Physics\\GENLC\\artifacts\\g06d\\qe_work\\tmp_nv63_rel_60ry",
+      "prefix": "nv63_rel_60ry",
+      "valid_for_pyzfs_qeh5": true,
+      "files_present": {
+        "prefix_xml": true,
+        "save_dir": true,
+        "data_file_schema_xml": true,
+        "charge_density_hdf5": true,
+        "wfcup1_hdf5": true,
+        "wfcdw1_hdf5": true,
+        "paw_txt": true
+      },
+      "file_sizes_mb": {
+        "charge-density.hdf5": 9.179,
+        "wfcup1.hdf5": 20.817,
+        "wfcdw1.hdf5": 20.817,
+        "paw.txt": 0.112
+      },
+      "has_paw_augmentation_file": true,
+      "paw_warning": "paw.txt is present (PAW pseudopotentials used), but PyZFS ignores PAW core reconstruction and integrates normalized pseudo-wavefunctions only."
+    }
+  },
+  "pyzfs_unrelaxed_45ry": {
+    "status": "PASS",
+    "backend": "cuda_NVIDIA GeForce RTX 4050 Laptop GPU",
+    "fftgrid_mode": "wave",
+    "fft_shape": [
+      40,
+      40,
+      40
+    ],
+    "n_up": 128,
+    "n_dn": 126,
+    "n_orbs": 254,
+    "shims_used": {
+      "numpy2_aliases": true,
+      "windows_resource": true,
+      "pkg_resources": true,
+      "serial_mpi4py": true
+    },
+    "load_time_s": 0.13531269999657525,
+    "zfs_compute_time_s": 42.65211350000027,
+    "total_time_s": 42.89935239999613,
+    "pyzfs_native_rhog_diff": 0.0,
+    "frontier_identity_err_mhz": 1.0231815394945443e-12,
+    "full_manifold_zfs": {
+      "D_tensor_mhz": [
+        [
+          0.013966986724646885,
+          1191.8897737600273,
+          1191.872142844295
+        ],
+        [
+          1191.8897737600273,
+          -0.010315049155006362,
+          1191.9157364696584
+        ],
+        [
+          1191.872142844295,
+          1191.9157364696584,
+          -0.0036519375748564897
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.013966986726385541,
+          1191.8897737600273,
+          1191.872142844295
+        ],
+        [
+          1191.8897737600273,
+          -0.010315049153267706,
+          1191.9157364696584
+        ],
+        [
+          1191.872142844295,
+          1191.9157364696584,
+          -0.003651937573117834
+        ]
+      ],
+      "trace_mhz": -5.2159665475670636e-12,
+      "eigenvalues_mhz": [
+        -1191.860045035176,
+        -1191.9250570316344,
+        2383.7851020668104
+      ],
+      "principal_axes_cols": [
+        [
+          0.8016873766913932,
+          0.154808706035174,
+          -0.5773487807117869
+        ],
+        [
+          -0.26677485924476707,
+          -0.7716838467511816,
+          -0.5773518988781746
+        ],
+        [
+          -0.5349098284090569,
+          0.616877868948963,
+          -0.5773501279746799
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773487807117869,
+        0.5773518988781746,
+        0.5773501279746799
+      ],
+      "angle_z_vs_111_deg": 0.00012671278054562126,
+      "D_mhz": 3575.6776531002156,
+      "E_mhz": -0.03250599822922595,
+      "abs_E_over_D": 9.090863713915128e-06
+    },
+    "direct_spin_density_only": {
+      "D_tensor_mhz": [
+        [
+          0.015340716097355465,
+          490.1169870254194,
+          490.1003445760785
+        ],
+        [
+          490.1169870254194,
+          -0.009021226073296817,
+          490.1108266312952
+        ],
+        [
+          490.1003445760785,
+          490.1108266312952,
+          -0.00631949002119607
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.015340716096401271,
+          490.1169870254194,
+          490.1003445760785
+        ],
+        [
+          490.1169870254194,
+          -0.00902122607425101,
+          490.1108266312952
+        ],
+        [
+          490.1003445760785,
+          490.1108266312952,
+          -0.006319490022150262
+        ]
+      ],
+      "trace_mhz": 2.862578230011792e-12,
+      "eigenvalues_mhz": [
+        -490.09556847522066,
+        -490.1232037677097,
+        980.2187722429305
+      ],
+      "principal_axes_cols": [
+        [
+          0.7437173455274507,
+          0.3369642028939567,
+          -0.5773557273723393
+        ],
+        [
+          -0.08004615309871976,
+          -0.8125633949920041,
+          -0.577350277122273
+        ],
+        [
+          -0.6636845058728575,
+          0.4756005204865837,
+          -0.577344803022589
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773557273723393,
+        0.577350277122273,
+        0.577344803022589
+      ],
+      "angle_z_vs_111_deg": 0.00044258920925900516,
+      "D_mhz": 1470.3281583643957,
+      "E_mhz": -0.013817646244518755,
+      "abs_E_over_D": 9.397661444428577e-06
+    },
+    "frontier_2orb": {
+      "D_tensor_mhz": [
+        [
+          0.04786792440448763,
+          841.423671846214,
+          841.4844806791082
+        ],
+        [
+          841.423671846214,
+          0.0025307435179849768,
+          841.5373183953853
+        ],
+        [
+          841.4844806791082,
+          841.5373183953853,
+          -0.05039866792205285
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.047867924404347714,
+          841.423671846214,
+          841.4844806791082
+        ],
+        [
+          841.423671846214,
+          0.0025307435178450587,
+          841.5373183953853
+        ],
+        [
+          841.4844806791082,
+          841.5373183953853,
+          -0.05039866792219277
+        ]
+      ],
+      "trace_mhz": 4.1975450892905997e-13,
+      "eigenvalues_mhz": [
+        -841.3877608423053,
+        -841.5758864537862,
+        1682.963647296091
+      ],
+      "principal_axes_cols": [
+        [
+          0.7840975120289442,
+          0.2277274082365156,
+          0.5773485248685574
+        ],
+        [
+          -0.5892640980143544,
+          0.5651853879263361,
+          0.5773502403791706
+        ],
+        [
+          -0.1948304761102555,
+          -0.7929096447972092,
+          0.5773520423157907
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773485248685574,
+        0.5773502403791706,
+        0.5773520423157907
+      ],
+      "angle_z_vs_111_deg": 0.00014251883671531173,
+      "D_mhz": 2524.4454709441366,
+      "E_mhz": -0.09406280574046377,
+      "abs_E_over_D": 3.7260779376345375e-05
+    },
+    "wavefunction_validation": {
+      "outdir": "C:\\workspace\\Physics\\GENLC\\artifacts\\g06cr\\qe_work\\tmp_nv63t",
+      "prefix": "nv63_t",
+      "valid_for_pyzfs_qeh5": true,
+      "files_present": {
+        "prefix_xml": true,
+        "save_dir": true,
+        "data_file_schema_xml": true,
+        "charge_density_hdf5": true,
+        "wfcup1_hdf5": true,
+        "wfcdw1_hdf5": true,
+        "paw_txt": true
+      },
+      "file_sizes_mb": {
+        "charge-density.hdf5": 5.962,
+        "wfcup1.hdf5": 13.463,
+        "wfcdw1.hdf5": 13.463,
+        "paw.txt": 0.112
+      },
+      "has_paw_augmentation_file": true,
+      "paw_warning": "paw.txt is present (PAW pseudopotentials used), but PyZFS ignores PAW core reconstruction and integrates normalized pseudo-wavefunctions only."
+    },
+    "limitations": [
+      "PyZFS integrates normalized PSEUDO-WAVEFUNCTIONS without all-electron PAW core reconstruction.",
+      "Single-determinant collinear PBE GGA orbitals; no HSE06 exact exchange or multi-reference correlation.",
+      "Includes exact direct spin-density plus same-spin and opposite-spin flip-flop exchange (exact closed-shell singlet cancellation, matching PyZFS ZFSCalculation.solve())."
+    ]
+  },
+  "pyzfs_relaxed_45ry": {
+    "status": "PASS",
+    "backend": "cuda_NVIDIA GeForce RTX 4050 Laptop GPU",
+    "fftgrid_mode": "wave",
+    "fft_shape": [
+      40,
+      40,
+      40
+    ],
+    "n_up": 128,
+    "n_dn": 126,
+    "n_orbs": 254,
+    "shims_used": {
+      "numpy2_aliases": false,
+      "windows_resource": false,
+      "pkg_resources": false,
+      "serial_mpi4py": false
+    },
+    "load_time_s": 0.11111849999724654,
+    "zfs_compute_time_s": 45.198015099995246,
+    "total_time_s": 45.46538270000019,
+    "pyzfs_native_rhog_diff": 0.0,
+    "frontier_identity_err_mhz": 1.2505552149377763e-12,
+    "full_manifold_zfs": {
+      "D_tensor_mhz": [
+        [
+          0.003228111748583852,
+          916.8423226119303,
+          916.9169529923274
+        ],
+        [
+          916.8423226119303,
+          0.03337328926688074,
+          916.8850240432821
+        ],
+        [
+          916.9169529923274,
+          916.8850240432821,
+          -0.036601401013854395
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.0032281117480471196,
+          916.8423226119303,
+          916.9169529923274
+        ],
+        [
+          916.8423226119303,
+          0.03337328926634401,
+          916.8850240432821
+        ],
+        [
+          916.9169529923274,
+          916.8850240432821,
+          -0.036601401014391126
+        ]
+      ],
+      "trace_mhz": 1.610198085977288e-12,
+      "eigenvalues_mhz": [
+        -916.8179317250099,
+        -916.9449347080206,
+        1833.7628664330307
+      ],
+      "principal_axes_cols": [
+        [
+          0.6005452855441306,
+          0.5531836174121552,
+          0.5773501930696141
+        ],
+        [
+          -0.7793437687579651,
+          0.24349635933212477,
+          0.5773498186456216
+        ],
+        [
+          0.17879779111848637,
+          -0.7966789870573988,
+          0.5773507958532207
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773501930696141,
+        0.5773498186456216,
+        0.5773507958532207
+      ],
+      "angle_z_vs_111_deg": 3.992704200372046e-05,
+      "D_mhz": 2750.644299649546,
+      "E_mhz": -0.0635014915053489,
+      "abs_E_over_D": 2.3086042609522243e-05
+    },
+    "direct_spin_density_only": {
+      "D_tensor_mhz": [
+        [
+          0.004089741589607268,
+          513.6184196597186,
+          513.6606326804155
+        ],
+        [
+          513.6184196597186,
+          0.027484228295477003,
+          513.6419208044247
+        ],
+        [
+          513.6606326804155,
+          513.6419208044247,
+          -0.03157396987820307
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.004089741587313536,
+          513.6184196597186,
+          513.6606326804155
+        ],
+        [
+          513.6184196597186,
+          0.027484228293183272,
+          513.6419208044247
+        ],
+        [
+          513.6606326804155,
+          513.6419208044247,
+          -0.03157396988049681
+        ]
+      ],
+      "trace_mhz": 6.88119700109624e-12,
+      "eigenvalues_mhz": [
+        -513.5987443101752,
+        -513.6819044855721,
+        1027.2806487957473
+      ],
+      "principal_axes_cols": [
+        [
+          0.6021012895875508,
+          0.5514885539581058,
+          0.577351203281162
+        ],
+        [
+          -0.7786538943496142,
+          0.24568613077024648,
+          0.5773529578700752
+        ],
+        [
+          0.1765563646295083,
+          -0.7971817233230717,
+          0.5773466463992576
+        ]
+      ],
+      "principal_z_axis": [
+        0.577351203281162,
+        0.5773529578700752,
+        0.5773466463992576
+      ],
+      "angle_z_vs_111_deg": 0.0002639707405484095,
+      "D_mhz": 1540.920973193621,
+      "E_mhz": -0.04158008769843491,
+      "abs_E_over_D": 2.69839196310363e-05
+    },
+    "frontier_2orb": {
+      "D_tensor_mhz": [
+        [
+          -0.005872328351083207,
+          572.7352094711347,
+          572.8134746559804
+        ],
+        [
+          572.7352094711347,
+          0.041867390995595,
+          572.7654182541938
+        ],
+        [
+          572.8134746559804,
+          572.7654182541938,
+          -0.03599506264446362
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          -0.005872328351099264,
+          572.7352094711347,
+          572.8134746559804
+        ],
+        [
+          572.7352094711347,
+          0.04186739099557894,
+          572.7654182541938
+        ],
+        [
+          572.8134746559804,
+          572.7654182541938,
+          -0.03599506264447968
+        ]
+      ],
+      "trace_mhz": 4.816980148092398e-14,
+      "eigenvalues_mhz": [
+        -572.7031231729496,
+        -572.8396117479402,
+        1145.5427349208899
+      ],
+      "principal_axes_cols": [
+        [
+          0.5384546876014151,
+          0.6137859449649083,
+          -0.5773502950233907
+        ],
+        [
+          -0.8007816253305704,
+          0.15942254621416324,
+          -0.5773501886130485
+        ],
+        [
+          0.26232677700340074,
+          -0.7732084230801726,
+          -0.5773503239324291
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773502950233907,
+        0.5773501886130485,
+        0.5773503239324291
+      ],
+      "angle_z_vs_111_deg": 5.72728773124927e-06,
+      "D_mhz": 1718.3141023813348,
+      "E_mhz": -0.06824428749530398,
+      "abs_E_over_D": 3.971583972960896e-05
+    },
+    "wavefunction_validation": {
+      "outdir": "C:\\workspace\\Physics\\GENLC\\artifacts\\g06d\\qe_work\\tmp_nv63_rel_45ry",
+      "prefix": "nv63_rel_45ry",
+      "valid_for_pyzfs_qeh5": true,
+      "files_present": {
+        "prefix_xml": true,
+        "save_dir": true,
+        "data_file_schema_xml": true,
+        "charge_density_hdf5": true,
+        "wfcup1_hdf5": true,
+        "wfcdw1_hdf5": true,
+        "paw_txt": true
+      },
+      "file_sizes_mb": {
+        "charge-density.hdf5": 5.962,
+        "wfcup1.hdf5": 13.463,
+        "wfcdw1.hdf5": 13.463,
+        "paw.txt": 0.112
+      },
+      "has_paw_augmentation_file": true,
+      "paw_warning": "paw.txt is present (PAW pseudopotentials used), but PyZFS ignores PAW core reconstruction and integrates normalized pseudo-wavefunctions only."
+    },
+    "limitations": [
+      "PyZFS integrates normalized PSEUDO-WAVEFUNCTIONS without all-electron PAW core reconstruction.",
+      "Single-determinant collinear PBE GGA orbitals; no HSE06 exact exchange or multi-reference correlation.",
+      "Includes exact direct spin-density plus same-spin and opposite-spin flip-flop exchange (exact closed-shell singlet cancellation, matching PyZFS ZFSCalculation.solve())."
+    ]
+  },
+  "pyzfs_relaxed_60ry": {
+    "status": "PASS",
+    "backend": "cuda_NVIDIA GeForce RTX 4050 Laptop GPU",
+    "fftgrid_mode": "wave",
+    "fft_shape": [
+      48,
+      48,
+      48
+    ],
+    "n_up": 128,
+    "n_dn": 126,
+    "n_orbs": 254,
+    "shims_used": {
+      "numpy2_aliases": false,
+      "windows_resource": false,
+      "pkg_resources": false,
+      "serial_mpi4py": false
+    },
+    "load_time_s": 0.10582900000008522,
+    "zfs_compute_time_s": 68.41640339999867,
+    "total_time_s": 68.73391779999656,
+    "pyzfs_native_rhog_diff": 0.0,
+    "frontier_identity_err_mhz": 1.2505552149377763e-12,
+    "full_manifold_zfs": {
+      "D_tensor_mhz": [
+        [
+          0.04151665289900934,
+          916.2135953217949,
+          916.0135310030892
+        ],
+        [
+          916.2135953217949,
+          -0.09690510330599578,
+          916.1983040292453
+        ],
+        [
+          916.0135310030892,
+          916.1983040292453,
+          0.05538845042820806
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.041516652891935464,
+          916.2135953217949,
+          916.0135310030892
+        ],
+        [
+          916.2135953217949,
+          -0.09690510331306965,
+          916.1983040292453
+        ],
+        [
+          916.0135310030892,
+          916.1983040292453,
+          0.05538845042113418
+        ]
+      ],
+      "trace_mhz": 2.1221621682165903e-11,
+      "eigenvalues_mhz": [
+        -915.9646131530176,
+        -916.3190072622502,
+        1832.2836204152682
+      ],
+      "principal_axes_cols": [
+        [
+          0.691849459764286,
+          0.43360653171617736,
+          -0.5773471232083289
+        ],
+        [
+          0.029585076860628,
+          -0.8159557464606428,
+          -0.5773568593556377
+        ],
+        [
+          -0.7214354082320997,
+          0.38236317222102195,
+          -0.5773468249484539
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773471232083289,
+        0.5773568593556377,
+        0.5773468249484539
+      ],
+      "angle_z_vs_111_deg": 0.00046260903896975234,
+      "D_mhz": 2748.4254306229022,
+      "E_mhz": -0.17719705461632884,
+      "abs_E_over_D": 6.447220748360234e-05
+    },
+    "direct_spin_density_only": {
+      "D_tensor_mhz": [
+        [
+          0.03522173717882375,
+          511.997962218863,
+          511.8861438436223
+        ],
+        [
+          511.997962218863,
+          -0.08360300713662563,
+          511.99261529691205
+        ],
+        [
+          511.8861438436223,
+          511.99261529691205,
+          0.04838126996264625
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.03522173717720896,
+          511.997962218863,
+          511.8861438436223
+        ],
+        [
+          511.997962218863,
+          -0.08360300713824043,
+          511.99261529691205
+        ],
+        [
+          511.8861438436223,
+          511.99261529691205,
+          0.04838126996103146
+        ]
+      ],
+      "trace_mhz": 4.84436796233112e-12,
+      "eigenvalues_mhz": [
+        -511.8441355975897,
+        -512.0736786868816,
+        1023.9178142844714
+      ],
+      "principal_axes_cols": [
+        [
+          0.6945373498376158,
+          0.4292829832320628,
+          -0.5773508378689008
+        ],
+        [
+          0.024505684244859993,
+          -0.816131633303908,
+          -0.5773461947223583
+        ],
+        [
+          -0.719039179127419,
+          0.38684011868997803,
+          -0.5773537749523175
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773508378689008,
+        0.5773461947223583,
+        0.5773537749523175
+      ],
+      "angle_z_vs_111_deg": 0.0003096857218114889,
+      "D_mhz": 1535.8767214267073,
+      "E_mhz": -0.11477154464597561,
+      "abs_E_over_D": 7.472705526740582e-05
+    },
+    "frontier_2orb": {
+      "D_tensor_mhz": [
+        [
+          0.027596371490268178,
+          572.8141210276559,
+          572.6568438378202
+        ],
+        [
+          572.8141210276559,
+          -0.09021601447578258,
+          572.777927911805
+        ],
+        [
+          572.6568438378202,
+          572.777927911805,
+          0.06261964298535613
+        ]
+      ],
+      "D_tensor_traceless_mhz": [
+        [
+          0.02759637149032093,
+          572.8141210276559,
+          572.6568438378202
+        ],
+        [
+          572.8141210276559,
+          -0.09021601447572983,
+          572.777927911805
+        ],
+        [
+          572.6568438378202,
+          572.777927911805,
+          0.06261964298540888
+        ]
+      ],
+      "trace_mhz": -1.5826229216031606e-13,
+      "eigenvalues_mhz": [
+        -572.6082928299975,
+        -572.8909690235795,
+        1145.4992618535769
+      ],
+      "principal_axes_cols": [
+        [
+          0.6577315230523387,
+          0.4837935324201576,
+          -0.5773500338370795
+        ],
+        [
+          0.09011087691746189,
+          -0.8115082864931862,
+          -0.5773511330326274
+        ],
+        [
+          -0.7478430807625466,
+          0.32771652222815767,
+          -0.5773496406981339
+        ]
+      ],
+      "principal_z_axis": [
+        0.5773500338370795,
+        0.5773511330326274,
+        0.5773496406981339
+      ],
+      "angle_z_vs_111_deg": 6.267535996668248e-05,
+      "D_mhz": 1718.2488927803652,
+      "E_mhz": -0.14133809679100295,
+      "abs_E_over_D": 8.225705681224e-05
+    },
+    "wavefunction_validation": {
+      "outdir": "C:\\workspace\\Physics\\GENLC\\artifacts\\g06d\\qe_work\\tmp_nv63_rel_60ry",
+      "prefix": "nv63_rel_60ry",
+      "valid_for_pyzfs_qeh5": true,
+      "files_present": {
+        "prefix_xml": true,
+        "save_dir": true,
+        "data_file_schema_xml": true,
+        "charge_density_hdf5": true,
+        "wfcup1_hdf5": true,
+        "wfcdw1_hdf5": true,
+        "paw_txt": true
+      },
+      "file_sizes_mb": {
+        "charge-density.hdf5": 9.179,
+        "wfcup1.hdf5": 20.817,
+        "wfcdw1.hdf5": 20.817,
+        "paw.txt": 0.112
+      },
+      "has_paw_augmentation_file": true,
+      "paw_warning": "paw.txt is present (PAW pseudopotentials used), but PyZFS ignores PAW core reconstruction and integrates normalized pseudo-wavefunctions only."
+    },
+    "limitations": [
+      "PyZFS integrates normalized PSEUDO-WAVEFUNCTIONS without all-electron PAW core reconstruction.",
+      "Single-determinant collinear PBE GGA orbitals; no HSE06 exact exchange or multi-reference correlation.",
+      "Includes exact direct spin-density plus same-spin and opposite-spin flip-flop exchange (exact closed-shell singlet cancellation, matching PyZFS ZFSCalculation.solve())."
+    ]
+  },
+  "limitations": [
+    "PyZFS computes spin-spin dipolar ZFS strictly from normalized PSEUDO-WAVEFUNCTIONS without PAW all-electron core reconstruction.",
+    "Hyperfine tensors (Fermi-contact + dipolar A) and electronic g-tensor require QE-GIPAW (gipaw.x absent locally -> METHOD_UNAVAILABLE).",
+    "PBE GGA functional at Gamma point in a 63-atom supercell without FNV correction or HSE06 exact exchange.",
+    "Spin-orbit contribution to NV- ZFS is small (~few MHz) and excluded from dipolar-only PyZFS."
+  ]
+}
