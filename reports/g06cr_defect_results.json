@@ -1,0 +1,1429 @@
+{
+  "milestone": "G06CR",
+  "profile": "standard",
+  "status": "PARTIAL_PHYSICS_EXECUTED",
+  "a0_source": "reports/g06br_convergence.json",
+  "a0_angstrom": 3.5729957052351637,
+  "provenance": {
+    "timestamp_utc": "2026-12-19T06:28:54.730914+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "0efd123bc16ac08b428488588d407cb152f70f8f",
+      "branch": "g06cr-g05dr2-g07a",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 2311.1959941000005,
+    "peak_traced_mb": 24.320124626159668,
+    "rss_after_mb": 93.68359375
+  },
+  "pseudopotentials": {
+    "C": {
+      "exists": true,
+      "path": "data\\pseudopotentials\\C.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "size_bytes": 858332,
+      "sha256": "8a25fbf64c4fa257c68c01dc9a96e5b23c6a5ac0b09f45f271e1c946a65ed657",
+      "is_upf": true,
+      "element": "C",
+      "pseudo_type": "PAW",
+      "functional": "SLA  PW   PBX  PBC",
+      "relativistic": "scalar",
+      "z_valence": 4.0,
+      "wfc_cutoff_ry": 40.1867666283,
+      "rho_cutoff_ry": 326.2605925982,
+      "has_gipaw": true,
+      "paw_as_gipaw": true,
+      "core_correction": true,
+      "generated": "Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3",
+      "date": "6Sep2018"
+    },
+    "N": {
+      "exists": true,
+      "path": "data\\pseudopotentials\\N.pbe-n-kjpaw_psl.1.0.0.UPF",
+      "size_bytes": 867018,
+      "sha256": "abe5bd581a36b8873ea610a60244f5609cc3c8f2044ae382b8bff0142616fd2c",
+      "is_upf": true,
+      "element": "N",
+      "pseudo_type": "PAW",
+      "functional": "SLA  PW   PBX  PBC",
+      "relativistic": "scalar",
+      "z_valence": 5.0,
+      "wfc_cutoff_ry": 43.91651705523,
+      "rho_cutoff_ry": 320.2708079763,
+      "has_gipaw": true,
+      "paw_as_gipaw": true,
+      "core_correction": true,
+      "generated": "Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3",
+      "date": "6Sep2018"
+    },
+    "compatible": true
+  },
+  "runtime_detection": {
+    "available": true,
+    "mode": "wsl2",
+    "pw_x": "/opt/qe_env/bin/pw.x",
+    "wsl_distro": "Ubuntu",
+    "version_line": "Program PWSCF v.7.6 starts on 19Dec2026 at  6:29: 5"
+  },
+  "qe_tools_audit": {
+    "pw.x": true,
+    "dos.x": true,
+    "dos_sp.x": true,
+    "projwfc.x": true,
+    "pp.x": true,
+    "ph.x": true,
+    "q2r.x": true,
+    "matdyn.x": true,
+    "epw.x": true,
+    "wannier90.x": true,
+    "hp.x": true,
+    "gipaw.x": false
+  },
+  "scientific_gates": {
+    "G06CR_1_env_and_pseudopotentials": {
+      "status": "PASS",
+      "detail": "C & N PSlibrary 1.0.0 PAW UPFs verified (both PBE, has_gipaw=True); QE v7.6 active; gipaw.x=absent."
+    },
+    "G06CR_2_nv_electronic_ground_state": {
+      "status": "PASS",
+      "detail": "63-atom NV- triplet converged (tot_mag=2.0 mu_B, abs_mag=2.19 mu_B, n_elec=254.0); E(S=0)-E(S=1)=0.5824586341404938 eV."
+    },
+    "G06CR_3_structural_relaxation": {
+      "status": "PASS",
+      "detail": "BFGS converged=True (5 steps), dE_relax=-0.9882 eV, max_F=0.0003107563217930473 eV/A, C3v preserved=True."
+    },
+    "G06CR_4_defect_electronic_structure": {
+      "status": "PASS",
+      "detail": "a1/e levels resolved (charge/spin consistent=True); DOS=PASS; Lowdin PDOS=PASS (core spin frac=0.6928968187173883); spin cube=PASS."
+    },
+    "G06CR_5_local_vibrational_modes": {
+      "status": "PASS_PARTIAL_HESSIAN_APPROX",
+      "detail": "Full 63-atom Hessian=RESOURCE_LIMIT (~3.93 h). Embedded 4-atom partial Hessian=PASS_PARTIAL_HESSIAN_APPROX."
+    },
+    "G06CR_6_hyperfine_zfs_spin_phonon": {
+      "status": "METHOD_UNAVAILABLE",
+      "detail": "gipaw.x absent; ZFS dipolar integrals & dD/dQ unavailable in standard pw.x."
+    },
+    "G06CR_7_spectral_density_interface": {
+      "status": "PASS",
+      "detail": "Populated only with verified G06C-R / G06B-R / G06A-R values; uncomputed couplings remain explicit placeholders."
+    }
+  },
+  "electronic_ground_state": {
+    "pristine_64_45ry": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 8,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -16045.434791872876,
+      "total_energy_ry": -1179.31770523,
+      "total_energy_ev": -16045.434791872876,
+      "energy_per_atom_ev": -250.7099186230137,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": null,
+      "absolute_magnetization_mu_b": null,
+      "n_electrons": 256.0,
+      "fermi_up_ev": 16.0127,
+      "fermi_down_ev": 16.0127,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.00043790268510723445,
+      "mean_force_ev_per_angstrom": 0.00024081512195294746,
+      "wall_time_str": "1m59.40s CPU     33.98s",
+      "wall_s": 36.19209090000004,
+      "execution_mode": "fresh"
+    },
+    "nv63_triplet_uniform_45ry": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 11,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -15907.066777064469,
+      "total_energy_ry": -1169.14784372,
+      "total_energy_ev": -15907.066777064469,
+      "energy_per_atom_ev": -252.49312344546775,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": 2.0,
+      "absolute_magnetization_mu_b": 2.19,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.4608,
+      "fermi_down_ev": 15.4608,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.0012722823628887401,
+      "mean_force_ev_per_angstrom": 0.0005665715421704697,
+      "wall_time_str": "5m11.29s CPU   1m29.50s",
+      "wall_s": 95.4890233999995,
+      "execution_mode": "fresh"
+    },
+    "nv63_triplet_locinit_45ry": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 11,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -15907.066776656296,
+      "total_energy_ry": -1169.14784369,
+      "total_energy_ev": -15907.066776656296,
+      "energy_per_atom_ev": -252.49312343898885,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": 2.0,
+      "absolute_magnetization_mu_b": 2.19,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.4609,
+      "fermi_down_ev": 15.4609,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.003988303095050536,
+      "mean_force_ev_per_angstrom": 0.0010986638843094052,
+      "wall_time_str": "5m11.60s CPU   1m30.75s",
+      "wall_s": 94.57304470000054,
+      "execution_mode": "fresh"
+    },
+    "nv63_singlet_45ry": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 17,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -15906.484318430328,
+      "total_energy_ry": -1169.1050338,
+      "total_energy_ev": -15906.484318430328,
+      "energy_per_atom_ev": -252.48387807032267,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": -0.0,
+      "absolute_magnetization_mu_b": 0.0,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.4291,
+      "fermi_down_ev": 15.4292,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.0016295284226953682,
+      "mean_force_ev_per_angstrom": 0.0007184645855319667,
+      "wall_time_str": "4m58.70s CPU   1m26.71s",
+      "wall_s": 90.25485149999986,
+      "execution_mode": "fresh"
+    },
+    "singlet_minus_triplet_ev": 0.5824586341404938,
+    "locinit_minus_uniform_ev": 4.0817212720867246e-07
+  },
+  "structural_relaxation": {
+    "relax_scf_summary": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 6,
+      "n_scf_steps_completed": 6,
+      "bfgs_converged": true,
+      "bfgs_steps": 5,
+      "initial_energy_ev": -15907.066777064469,
+      "total_energy_ry": -1169.22047732,
+      "total_energy_ev": -15908.055007536486,
+      "energy_per_atom_ev": -252.50880964343628,
+      "relaxation_energy_ev": -0.9882304720176762,
+      "total_magnetization_mu_b": 2.0,
+      "absolute_magnetization_mu_b": 2.26,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.5116,
+      "fermi_down_ev": 15.5116,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.0003107563217930473,
+      "mean_force_ev_per_angstrom": 0.00016339055269593683,
+      "wall_time_str": "21m35.66s CPU   6m10.30s",
+      "wall_s": 374.37430360000144,
+      "execution_mode": "fresh"
+    },
+    "geometry_comparison": {
+      "ideal_nn_distance_angstrom": 1.5471525241731738,
+      "displacement_n_angstrom": 0.1547469833614228,
+      "displacements_first_shell_c_angstrom": [
+        0.12342028223219903,
+        0.12342028223219903,
+        0.12342028223219903
+      ],
+      "max_atomic_displacement_angstrom": 0.1547469833614228,
+      "mean_atomic_displacement_angstrom": 0.020726389418256632,
+      "v_n_dist_unrelaxed_a": 1.5471525241731738,
+      "v_n_dist_relaxed_a": 1.7018995075345966,
+      "v_n_shift_pct": 10.00205092540067,
+      "v_c_dists_unrelaxed_a": [
+        1.5471525241731738,
+        1.5471525241731738,
+        1.5471525241731738
+      ],
+      "v_c_dists_relaxed_a": [
+        1.6696251128581063,
+        1.6696251128581063,
+        1.6696251128581063
+      ],
+      "v_c_mean_shift_pct": 7.915999668512567,
+      "n_c_dists_unrelaxed_a": [
+        2.526489492322195,
+        2.526489492322195,
+        2.526489492322195
+      ],
+      "n_c_dists_relaxed_a": [
+        2.762113434889988,
+        2.762113434889988,
+        2.762113434889988
+      ],
+      "n_c_mean_relaxed_a": 2.762113434889988,
+      "c_c_dists_unrelaxed_a": [
+        2.526489492322195,
+        2.526489492322195,
+        2.526489492322195
+      ],
+      "c_c_dists_relaxed_a": [
+        2.717207864384929,
+        2.717207864384929,
+        2.717207864384929
+      ],
+      "c_c_mean_relaxed_a": 2.7172078643849296,
+      "n_backbond_unrelaxed_a": [
+        1.5471525241731743,
+        1.5471525241731743,
+        1.5471525241731743
+      ],
+      "n_backbond_relaxed_a": [
+        1.473944636825689,
+        1.473944636825689,
+        1.473944636825689
+      ],
+      "n_backbond_mean_strain_pct": -4.731782174262892,
+      "n_v_c_angles_relaxed_deg": [
+        110.01541638499884,
+        110.01541638499884,
+        110.01541638499884
+      ],
+      "c_v_c_angles_relaxed_deg": [
+        108.92158541047304,
+        108.92158541047306,
+        108.92158541047304
+      ],
+      "c3v_symmetry_preserved": true,
+      "c3v_nc_spread_a": 0.0,
+      "c3v_cc_spread_a": 0.0,
+      "c3v_vc_spread_a": 0.0,
+      "bulk_atoms_max_disp_a": 0.041789515760604634,
+      "available": true
+    }
+  },
+  "defect_electronic_structure": {
+    "relaxed_45ry_scf": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 12,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -15908.055007400428,
+      "total_energy_ry": -1169.22047731,
+      "total_energy_ev": -15908.055007400428,
+      "energy_per_atom_ev": -252.50880964127663,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": 2.0,
+      "absolute_magnetization_mu_b": 2.25,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.5809,
+      "fermi_down_ev": 15.5809,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.0005585850337442876,
+      "mean_force_ev_per_angstrom": 0.0003182649548687931,
+      "wall_time_str": "4m 4.62s CPU   1m10.40s",
+      "wall_s": 74.93183940000017,
+      "execution_mode": "fresh"
+    },
+    "relaxed_60ry_scf": {
+      "job_done": true,
+      "scf_converged": true,
+      "scf_iterations_last": 11,
+      "n_scf_steps_completed": 1,
+      "bfgs_converged": false,
+      "bfgs_steps": null,
+      "initial_energy_ev": -15908.305632295112,
+      "total_energy_ry": -1169.2388979,
+      "total_energy_ev": -15908.305632295112,
+      "energy_per_atom_ev": -252.51278781420814,
+      "relaxation_energy_ev": 0.0,
+      "total_magnetization_mu_b": 2.0,
+      "absolute_magnetization_mu_b": 2.25,
+      "n_electrons": 254.0,
+      "fermi_up_ev": 15.5808,
+      "fermi_down_ev": 15.5808,
+      "homo_ev": null,
+      "lumo_ev": null,
+      "max_force_ev_per_angstrom": 0.0027263979206086264,
+      "mean_force_ev_per_angstrom": 0.0014213667091071051,
+      "wall_time_str": "6m35.97s CPU   1m57.62s",
+      "wall_s": 121.68449039999905,
+      "execution_mode": "fresh"
+    },
+    "defect_levels_45ry": {
+      "available": true,
+      "n_occ_up": 128,
+      "n_occ_down": 126,
+      "charge_and_spin_consistent": true,
+      "homo_up_ev": 14.7699,
+      "lumo_up_ev": 17.2661,
+      "homo_down_ev": 14.1447,
+      "lumo_down_ev": 15.9323,
+      "spin_up_gap_ev": 2.4962000000000018,
+      "spin_down_gap_ev": 1.7875999999999994,
+      "host_vbm_up_ev": 12.3834,
+      "host_cbm_up_ev": 17.2661,
+      "host_vbm_down_ev": 12.5129,
+      "host_cbm_down_ev": 17.2946,
+      "a1_up_ev": 13.736,
+      "a1_down_ev": 14.1447,
+      "e_doublet_up_ev": [
+        14.7698,
+        14.7699
+      ],
+      "e_doublet_down_ev": [
+        15.9323,
+        15.9323
+      ],
+      "e_doublet_splitting_up_mev": 0.09999999999976694,
+      "e_doublet_splitting_down_mev": 0.0,
+      "a1_to_e_up_ev": 1.0338499999999993,
+      "a1_to_e_down_ev": 1.7875999999999994,
+      "e_spin_exchange_splitting_ev": 1.1624499999999998,
+      "near_gap_up_levels": [
+        {
+          "band_index_1based": 123,
+          "energy_ev": 12.1481,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 124,
+          "energy_ev": 12.3834,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 125,
+          "energy_ev": 12.3834,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 126,
+          "energy_ev": 13.736,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 127,
+          "energy_ev": 14.7698,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 128,
+          "energy_ev": 14.7699,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 129,
+          "energy_ev": 17.2661,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 130,
+          "energy_ev": 17.278,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 131,
+          "energy_ev": 17.278,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 132,
+          "energy_ev": 17.4496,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 133,
+          "energy_ev": 17.4561,
+          "occ": 0.0
+        }
+      ],
+      "near_gap_down_levels": [
+        {
+          "band_index_1based": 121,
+          "energy_ev": 10.34,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 122,
+          "energy_ev": 11.2799,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 123,
+          "energy_ev": 12.4159,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 124,
+          "energy_ev": 12.5129,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 125,
+          "energy_ev": 12.5129,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 126,
+          "energy_ev": 14.1447,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 127,
+          "energy_ev": 15.9323,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 128,
+          "energy_ev": 15.9323,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 129,
+          "energy_ev": 17.2946,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 130,
+          "energy_ev": 17.2957,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 131,
+          "energy_ev": 17.2957,
+          "occ": 0.0
+        }
+      ],
+      "caveat": "Kohn-Sham PBE eigenvalues at Gamma are NOT quasiparticle levels or measured optical transitions (e.g. ZPL = 1.945 eV requires constrained-DFT/HSE06/TDDFT/GW+BSE)."
+    },
+    "defect_levels_60ry": {
+      "available": true,
+      "n_occ_up": 128,
+      "n_occ_down": 126,
+      "charge_and_spin_consistent": true,
+      "homo_up_ev": 14.7699,
+      "lumo_up_ev": 17.2656,
+      "homo_down_ev": 14.1443,
+      "lumo_down_ev": 15.9317,
+      "spin_up_gap_ev": 2.4956999999999994,
+      "spin_down_gap_ev": 1.7873999999999999,
+      "host_vbm_up_ev": 12.3833,
+      "host_cbm_up_ev": 17.2656,
+      "host_vbm_down_ev": 12.5127,
+      "host_cbm_down_ev": 17.2941,
+      "a1_up_ev": 13.7358,
+      "a1_down_ev": 14.1443,
+      "e_doublet_up_ev": [
+        14.7697,
+        14.7699
+      ],
+      "e_doublet_down_ev": [
+        15.9317,
+        15.9319
+      ],
+      "e_doublet_splitting_up_mev": 0.19999999999953388,
+      "e_doublet_splitting_down_mev": 0.20000000000131024,
+      "a1_to_e_up_ev": 1.0340000000000007,
+      "a1_to_e_down_ev": 1.7874999999999996,
+      "e_spin_exchange_splitting_ev": 1.161999999999999,
+      "near_gap_up_levels": [
+        {
+          "band_index_1based": 123,
+          "energy_ev": 12.1479,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 124,
+          "energy_ev": 12.3833,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 125,
+          "energy_ev": 12.3833,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 126,
+          "energy_ev": 13.7358,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 127,
+          "energy_ev": 14.7697,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 128,
+          "energy_ev": 14.7699,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 129,
+          "energy_ev": 17.2656,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 130,
+          "energy_ev": 17.2775,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 131,
+          "energy_ev": 17.2775,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 132,
+          "energy_ev": 17.4491,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 133,
+          "energy_ev": 17.4556,
+          "occ": 0.0
+        }
+      ],
+      "near_gap_down_levels": [
+        {
+          "band_index_1based": 121,
+          "energy_ev": 10.3402,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 122,
+          "energy_ev": 11.2796,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 123,
+          "energy_ev": 12.4157,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 124,
+          "energy_ev": 12.5127,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 125,
+          "energy_ev": 12.5127,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 126,
+          "energy_ev": 14.1443,
+          "occ": 1.0
+        },
+        {
+          "band_index_1based": 127,
+          "energy_ev": 15.9317,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 128,
+          "energy_ev": 15.9319,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 129,
+          "energy_ev": 17.2941,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 130,
+          "energy_ev": 17.2952,
+          "occ": 0.0
+        },
+        {
+          "band_index_1based": 131,
+          "energy_ev": 17.2952,
+          "occ": 0.0
+        }
+      ],
+      "caveat": "Kohn-Sham PBE eigenvalues at Gamma are NOT quasiparticle levels or measured optical transitions (e.g. ZPL = 1.945 eV requires constrained-DFT/HSE06/TDDFT/GW+BSE)."
+    },
+    "dos_summary": {
+      "status": "PASS",
+      "n_points": 601,
+      "e_min_ev": -8.995,
+      "e_max_ev": 21.005,
+      "spin_resolved": true
+    },
+    "projwfc_lowdin_summary": {
+      "status": "PASS",
+      "spilling_parameter": 0.004,
+      "n_site_polarization_mu_b": 0.0026,
+      "first_shell_c_polarizations_mu_b": [
+        0.548,
+        0.548,
+        0.548
+      ],
+      "first_shell_c_sum_mu_b": 1.6440000000000001,
+      "bulk_max_abs_polarization_mu_b": 0.0366,
+      "first_shell_plus_n_abs_spin_fraction": 0.6928968187173883,
+      "sum_all_polarizations_mu_b": 1.9762000000000004
+    },
+    "spin_density_cube_summary": {
+      "status": "PASS",
+      "grid_shape": [
+        81,
+        81,
+        81
+      ],
+      "dv_bohr3": 0.004633741957749695,
+      "integrated_total_spin_mu_b": 2.000013333081932,
+      "integrated_abs_spin_mu_b": 2.254611524982641,
+      "positive_spin_mu_b": 2.127312429032287,
+      "negative_spin_mu_b": -0.12729909595035452,
+      "max_spin_density_e_bohr3": 0.13834,
+      "min_spin_density_e_bohr3": -0.0040288,
+      "effective_spin_volume_fraction": 0.004482002159616621
+    }
+  },
+  "local_vibrational_modes": {
+    "status": "PASS_PARTIAL_HESSIAN_APPROX",
+    "full_hessian_cost_estimate": {
+      "n_atoms": 63,
+      "n_dofs": 189,
+      "single_sided_displacements": 189,
+      "central_displacements": 378,
+      "symmetry_reduced_c3v_estimate": 36,
+      "measured_single_scf_wall_s": 74.93183940000017,
+      "estimated_full_hessian_hours_no_sym": 3.93,
+      "estimated_full_hessian_hours_central": 7.87,
+      "status": "RESOURCE_LIMIT",
+      "justification_for_partial_hessian": "Full 63-atom spin-polarized Hessian requires 189-378 SCFs (~4.5-9 hours). An embedded 4-atom first-shell partial Hessian (N + 3 first-shell C = 12 DOFs, single-sided +0.015 A displacements) captures local dangling-bond modes & force-constant changes relative to pristine diamond in ~12 SCFs."
+    },
+    "nv_core_partial_hessian": {
+      "n_active_atoms": 4,
+      "active_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active_symbols": [
+        "N",
+        "C",
+        "C",
+        "C"
+      ],
+      "displacement_angstrom": 0.015,
+      "raw_asymmetry_rel_fro": 0.054012991149623046,
+      "force_constant_matrix_ev_a2": [
+        [
+          36.79555746267059,
+          -7.309929713130844,
+          -7.324782120286923,
+          -0.13571140641460344,
+          0.3315009283307142,
+          0.3174884149434154,
+          -0.3570834069001863,
+          -0.1278609707798843,
+          -0.6947464129834803,
+          -0.35834324755335634,
+          -0.6816423561215965,
+          -0.13913954424635847
+        ],
+        [
+          -7.309929713130844,
+          36.80918431055183,
+          -7.317968696346311,
+          -0.1258126584254107,
+          -0.34364510659970654,
+          -0.6885500538525829,
+          0.33185231245846913,
+          -0.12427856674570026,
+          0.32487605197084757,
+          -0.6825936643699086,
+          -0.3441079052069934,
+          -0.1323175499611659
+        ],
+        [
+          -7.324782120286923,
+          -7.317968696346311,
+          36.77963376244209,
+          -0.14061364351401318,
+          -0.6892014000406165,
+          -0.37250145679850477,
+          -0.6958091357113243,
+          -0.1358399615832942,
+          -0.37221006508280563,
+          0.31558579844679135,
+          0.32305913892001736,
+          -0.15013529634171285
+        ],
+        [
+          -0.13571140641460344,
+          -0.1258126584254107,
+          -0.14061364351401318,
+          36.33485001946104,
+          9.357830691064681,
+          9.343569637684581,
+          -0.33981416257272024,
+          -0.2714742348966831,
+          -0.537900536836107,
+          -0.3409111666788819,
+          -0.52470220618385,
+          -0.28276137870773665
+        ],
+        [
+          0.3315009283307142,
+          -0.34364510659970654,
+          -0.6892014000406165,
+          9.357830691064681,
+          38.65986451902479,
+          -7.2173185696059825,
+          0.3179169321723848,
+          -0.3279270946411096,
+          0.3733156395335465,
+          0.37914347384753017,
+          0.5052560943332194,
+          -0.5307100177340007
+        ],
+        [
+          0.3174884149434154,
+          -0.6885500538525829,
+          -0.37250145679850477,
+          9.343569637684581,
+          -7.2173185696059825,
+          38.63225086879,
+          0.36602227629648765,
+          -0.5328268928451094,
+          0.4781052427057193,
+          0.3030730953608854,
+          0.3723814719743933,
+          -0.3534838621768435
+        ],
+        [
+          -0.3570834069001863,
+          0.33185231245846913,
+          -0.6958091357113243,
+          -0.33981416257272024,
+          0.3179169321723848,
+          0.36602227629648765,
+          38.6463062339002,
+          9.356133762837963,
+          -7.2238920238983715,
+          0.49086648578442754,
+          0.3794434359078087,
+          -0.537369175472185
+        ],
+        [
+          -0.1278609707798843,
+          -0.12427856674570026,
+          -0.1358399615832942,
+          -0.2714742348966831,
+          -0.3279270946411096,
+          -0.5328268928451094,
+          9.356133762837963,
+          36.34480875986228,
+          9.34944889406604,
+          -0.5268447923286969,
+          -0.32822705670138813,
+          -0.2778934229866445
+        ],
+        [
+          -0.6947464129834803,
+          0.32487605197084757,
+          -0.37221006508280563,
+          -0.537900536836107,
+          0.3733156395335465,
+          0.4781052427057193,
+          -7.2238920238983715,
+          9.34944889406604,
+          38.63281651153224,
+          0.3655937590675183,
+          0.31082925720523125,
+          -0.3531581890828268
+        ],
+        [
+          -0.35834324755335634,
+          -0.6825936643699086,
+          0.31558579844679135,
+          -0.3409111666788819,
+          0.37914347384753017,
+          0.3030730953608854,
+          0.49086648578442754,
+          -0.5268447923286969,
+          0.3655937590675183,
+          38.644626446362636,
+          -7.211413602190785,
+          9.343261105279723
+        ],
+        [
+          -0.6816423561215965,
+          -0.3441079052069934,
+          0.32305913892001736,
+          -0.52470220618385,
+          0.5052560943332194,
+          0.3723814719743933,
+          0.3794434359078087,
+          -0.32822705670138813,
+          0.31082925720523125,
+          -7.211413602190785,
+          38.65921317283675,
+          9.350803008509583
+        ],
+        [
+          -0.13913954424635847,
+          -0.1323175499611659,
+          -0.15013529634171285,
+          -0.28276137870773665,
+          -0.5307100177340007,
+          -0.3534838621768435,
+          -0.537369175472185,
+          -0.2778934229866445,
+          -0.3531581890828268,
+          9.343261105279723,
+          9.350803008509583,
+          36.321925939835324
+        ]
+      ],
+      "frequencies_thz": [
+        19.61555553058138,
+        19.884858815405323,
+        19.88522577465619,
+        21.334111647114185,
+        27.734756365972896,
+        27.734783900923706,
+        30.529908569679133,
+        30.56171451898488,
+        30.562418014051918,
+        30.75373947590617,
+        31.201532570571416,
+        31.201577476234192
+      ],
+      "frequencies_cm1": [
+        654.30451265584,
+        663.2875034387743,
+        663.2997438819993,
+        711.629375086916,
+        925.1319045935019,
+        925.1328230606105,
+        1018.3681475127306,
+        1019.4290797982123,
+        1019.4525458681014,
+        1025.8343429915112,
+        1040.771113052334,
+        1040.772610944033
+      ],
+      "participation_ratios_core": [
+        0.26029603058405454,
+        0.502170504339697,
+        0.5024439987013797,
+        0.7767211788170634,
+        0.2545277616111995,
+        0.25452546388852954,
+        0.7499983096298286,
+        0.5055655774513333,
+        0.503961982365459,
+        0.7512231824428736,
+        0.5050390456153495,
+        0.502244316756888
+      ],
+      "nitrogen_weight_per_mode": [
+        0.9799406721763138,
+        0.002240736506264472,
+        0.0033450004804943855,
+        0.01784385233098354,
+        0.9910496622398294,
+        0.9910546264320971,
+        1.7672134419527306e-09,
+        0.0016124385393080235,
+        0.0016222004866677834,
+        0.001107883910922135,
+        0.005089479984030162,
+        0.005093445145875884
+      ],
+      "atom_weights_per_mode": [
+        [
+          0.9799406721763138,
+          0.002240736506264472,
+          0.0033450004804943855,
+          0.01784385233098354,
+          0.9910496622398294,
+          0.9910546264320971,
+          1.7672134419527306e-09,
+          0.0016124385393080235,
+          0.0016222004866677834,
+          0.001107883910922135,
+          0.005089479984030162,
+          0.005093445145875884
+        ],
+        [
+          0.006460229927129531,
+          0.6547927901651994,
+          0.01021849947556683,
+          0.3274051189129262,
+          0.0025534088662780095,
+          0.0034207266050662365,
+          0.3334817526258035,
+          0.6615058000374663,
+          0.002641307363147338,
+          0.33311232967968746,
+          0.6225923813775311,
+          0.04181565496419705
+        ],
+        [
+          0.010473489098941973,
+          0.24313258155794581,
+          0.4193135871803595,
+          0.32598783044148016,
+          0.004733938089760757,
+          0.0013910624284295232,
+          0.3326593675302705,
+          0.15953841408154062,
+          0.5103977410821112,
+          0.32303676467241604,
+          0.04822129836472297,
+          0.6211139254720206
+        ],
+        [
+          0.003125608797614284,
+          0.0998338917705903,
+          0.5671229128635791,
+          0.32876319831461087,
+          0.001662990804132145,
+          0.004133584534407384,
+          0.3338588780767125,
+          0.17734334734168436,
+          0.485338751068073,
+          0.342743021736974,
+          0.32409684027371477,
+          0.3319769744179063
+        ]
+      ],
+      "on_site_force_constant_traces_ev_a2": [
+        110.3843755356645,
+        113.62696540727583,
+        113.62393150529472,
+        113.6257655590347
+      ]
+    },
+    "pristine_core_partial_hessian": {
+      "n_active_atoms": 4,
+      "active_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "active_symbols": [
+        "C",
+        "C",
+        "C",
+        "C"
+      ],
+      "displacement_angstrom": 0.015,
+      "raw_asymmetry_rel_fro": 0.003763774180832147,
+      "force_constant_matrix_ev_a2": [
+        [
+          44.99012671363041,
+          0.0005913537759777484,
+          0.0004542282627075459,
+          1.4836980535835895,
+          0.8887104515041815,
+          0.8946497002976972,
+          -1.3429729955900445,
+          -0.8220931630886014,
+          -1.4835523577257401,
+          -1.3422273756116376,
+          -1.4808184178049153,
+          -0.8316748083283567
+        ],
+        [
+          0.0005913537759777484,
+          44.97442584236097,
+          -0.009101705943309682,
+          -0.8307834924921005,
+          -1.3560256303844518,
+          -1.4811355205543526,
+          0.8802429510597466,
+          1.4733622180208483,
+          0.8730438616130609,
+          -1.4843836811499407,
+          -1.358793851683594,
+          -0.8408793584066192
+        ],
+        [
+          0.0004542282627075459,
+          -0.009101705943309682,
+          44.964998463323646,
+          -0.8318033634970475,
+          -1.4849407535476007,
+          -1.3478066699328188,
+          -1.4837151942727482,
+          -0.8323175841718109,
+          -1.3603622247416218,
+          0.8838682068168274,
+          0.8783403345631224,
+          1.4649975617113657
+        ],
+        [
+          1.4836980535835895,
+          -0.8307834924921005,
+          -0.8318033634970475,
+          44.947737789340756,
+          0.014132498211410232,
+          0.02008031734950526,
+          -1.345064159667415,
+          1.577114809498915,
+          0.8350600944372149,
+          -1.344318539689008,
+          0.8381711295195327,
+          1.5677731339073824
+        ],
+        [
+          0.8887104515041815,
+          -1.3560256303844518,
+          -1.4849407535476007,
+          0.014132498211410232,
+          44.91390206894134,
+          0.010781493480869661,
+          1.5179022987999256,
+          -1.3500692409017772,
+          -0.8203019610715092,
+          -0.8112173958173584,
+          1.5199249001206612,
+          0.829866465622106
+        ],
+        [
+          0.8946497002976972,
+          -1.4811355205543526,
+          -1.3478066699328188,
+          0.02008031734950526,
+          0.010781493480869661,
+          44.92473498448969,
+          -0.8086291517543833,
+          0.8433904693683796,
+          1.5242443537886727,
+          1.5283066971193024,
+          -0.8130857309356649,
+          -1.3508234312247633
+        ],
+        [
+          -1.3429729955900445,
+          0.8802429510597466,
+          -1.4837151942727482,
+          -1.345064159667415,
+          1.5179022987999256,
+          -0.8086291517543833,
+          44.91637032818021,
+          0.01413249821141023,
+          0.0015855137471867146,
+          1.5293522791579877,
+          -0.8180222494133922,
+          0.8316405269500393
+        ],
+        [
+          -0.8220931630886014,
+          1.4733622180208483,
+          -0.8323175841718109,
+          1.577114809498915,
+          -1.3500692409017772,
+          0.8433904693683796,
+          0.01413249821141023,
+          44.94943471756748,
+          0.007301933581638275,
+          0.8402194418740061,
+          -1.3528374622009196,
+          1.567190350475984
+        ],
+        [
+          -1.4835523577257401,
+          0.8730438616130609,
+          -1.3603622247416218,
+          0.8350600944372149,
+          -0.8203019610715092,
+          1.5242443537886727,
+          0.0015855137471867146,
+          0.007301933581638275,
+          44.90815993807314,
+          -0.8153825832829408,
+          1.5102232700567946,
+          -1.3633789860335663
+        ],
+        [
+          -1.3422273756116376,
+          -1.4843836811499407,
+          0.8838682068168274,
+          -1.344318539689008,
+          -0.8112173958173584,
+          1.5283066971193024,
+          1.5293522791579877,
+          0.8402194418740061,
+          -0.8153825832829408,
+          44.92902015677938,
+          0.00619635913089727,
+          0.007996131492568677
+        ],
+        [
+          -1.4808184178049153,
+          -1.358793851683594,
+          0.8783403345631224,
+          0.8381711295195327,
+          1.5199249001206612,
+          -0.8130857309356649,
+          -0.8180222494133922,
+          -1.3528374622009196,
+          1.5102232700567946,
+          0.00619635913089727,
+          44.90576024159091,
+          0.000925597214573866
+        ],
+        [
+          -0.8316748083283567,
+          -0.8408793584066192,
+          1.4649975617113657,
+          1.5677731339073824,
+          0.829866465622106,
+          -1.3508234312247633,
+          0.8316405269500393,
+          1.567190350475984,
+          -1.3633789860335663,
+          0.007996131492568677,
+          0.000925597214573866,
+          44.92722038441771
+        ]
+      ],
+      "frequencies_thz": [
+        28.61398773155664,
+        28.61739842945244,
+        28.61913397978664,
+        29.412103088980015,
+        29.412889701103115,
+        29.49276106078082,
+        31.164424428096826,
+        31.164632540724828,
+        31.20343550914854,
+        31.510907342037918,
+        31.676948322565636,
+        31.677298777622468
+      ],
+      "frequencies_cm1": [
+        954.4599065087732,
+        954.5736751461716,
+        954.6315668746947,
+        981.0821695982837,
+        981.1084081547729,
+        983.7726299754398,
+        1039.533318637613,
+        1039.5402605277588,
+        1040.8345882517174,
+        1051.090744773027,
+        1056.6292757963115,
+        1056.6409657188738
+      ],
+      "participation_ratios_core": [
+        0.7534978165608368,
+        0.8307412906367069,
+        0.8023213076029269,
+        0.7039549169112557,
+        0.6691589840397064,
+        0.6023157287856926,
+        0.9623381785756407,
+        0.9687992968440987,
+        0.9732154200274356,
+        0.9943954093467101,
+        0.9988155820147766,
+        0.9986273038330125
+      ],
+      "nitrogen_weight_per_mode": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "atom_weights_per_mode": [
+        [
+          0.0036741820569856057,
+          0.36819724974488455,
+          0.3716389449458693,
+          0.07755507969170838,
+          0.07532499716222477,
+          0.600637703639127,
+          0.289415836319188,
+          0.2875663782169709,
+          0.18008788008432042,
+          0.21752987017476816,
+          0.2639452228018098,
+          0.26442665516214264
+        ],
+        [
+          0.3485515060061212,
+          0.23670025761811875,
+          0.16611880913239124,
+          0.1689231161795456,
+          0.46656134456467296,
+          0.1118231481720904,
+          0.24316469339664942,
+          0.22112886358298275,
+          0.2847086640971052,
+          0.25980854231864675,
+          0.24918924774081466,
+          0.24332180719086183
+        ],
+        [
+          0.3084189112677672,
+          0.07247760725163746,
+          0.37085471160043265,
+          0.24131900577224585,
+          0.3795823878393102,
+          0.12868222582220193,
+          0.2955678841090826,
+          0.19194574195827976,
+          0.2584257533808552,
+          0.2603942642296739,
+          0.2406875955860563,
+          0.25164391118245705
+        ],
+        [
+          0.33935540066912623,
+          0.32262488538535933,
+          0.09138753432130778,
+          0.5122027983565014,
+          0.07853127043379282,
+          0.15885692236658003,
+          0.17185158617508028,
+          0.2993590162417666,
+          0.2767777024377185,
+          0.26226732327691143,
+          0.2461779338713185,
+          0.24060762646453776
+        ]
+      ],
+      "on_site_force_constant_traces_ev_a2": [
+        134.92955101931503,
+        134.7863748427718,
+        134.77396498382083,
+        134.762000782788
+      ]
+    },
+    "force_constant_change_summary": {
+      "nv_on_site_traces_ev_a2": [
+        110.3843755356645,
+        113.62696540727583,
+        113.62393150529472,
+        113.6257655590347
+      ],
+      "pristine_on_site_traces_ev_a2": [
+        134.92955101931503,
+        134.7863748427718,
+        134.77396498382083,
+        134.762000782788
+      ],
+      "nv_max_freq_cm1": 1040.772610944033,
+      "pristine_max_freq_cm1": 1056.6409657188738,
+      "nv_min_freq_cm1": 654.30451265584,
+      "pristine_min_freq_cm1": 954.4599065087732
+    },
+    "caveat": "Embedded 4-atom clamped-host partial Hessian (12 DOFs, single-sided +0.015 A) captures approximate local defect modes relative to the identical pristine core, NOT fully converged periodic defect phonons."
+  },
+  "coupling_readiness": {
+    "gipaw_hyperfine_tensors": {
+      "status": "METHOD_UNAVAILABLE",
+      "gipaw_x_installed": false,
+      "upfs_support_gipaw": true,
+      "reason": "Both C and N PSlibrary PAW UPFs contain GIPAW reconstruction data, but gipaw.x is absent from /opt/qe_env/bin/."
+    },
+    "zero_field_splitting_D_tensor": {
+      "status": "METHOD_UNAVAILABLE",
+      "reason": "Standard QE pw.x does not compute electron spin-spin dipolar ZFS integrals D_{ij}; requires PyZFS / VASP / custom PAW dipolar integration."
+    },
+    "strain_and_displacement_derivatives_dD_dQ": {
+      "status": "RESOURCE_LIMIT",
+      "reason": "Requires converged ZFS tensor evaluation across displaced defect supercells and full defect phonon eigenvectors."
+    },
+    "mode_dependent_spin_phonon_coupling": {
+      "status": "METHOD_UNAVAILABLE",
+      "reason": "Cannot be derived from bulk phonon frequencies or standard DFT Kohn-Sham eigenvalues alone."
+    }
+  },
+  "spectral_interface": {
+    "interface_version": "2.0",
+    "populated_ab_initio_g06cr": {
+      "defect_geometry_relaxed": true,
+      "n_c_mean_relaxed_angstrom": 2.762113434889988,
+      "c3v_symmetry_preserved": true,
+      "total_magnetization_mu_b": 2.0,
+      "lowdin_first_shell_plus_n_spin_fraction": 0.6928968187173883,
+      "partial_hessian_core_freqs_cm1": [
+        654.30451265584,
+        663.2875034387743,
+        663.2997438819993,
+        711.629375086916,
+        925.1319045935019,
+        925.1328230606105,
+        1018.3681475127306,
+        1019.4290797982123,
+        1019.4525458681014,
+        1025.8343429915112,
+        1040.771113052334,
+        1040.772610944033
+      ],
+      "partial_hessian_units": "cm^-1 (convert via omega_rad_s = 2*pi*c*nu_cm1)",
+      "mode_normalization": "Mass-weighted eigenvectors normalized sum_{i,alpha} |e_{i,alpha,nu}|^2 = 1"
+    },
+    "populated_literature_reference_g06ar": {
+      "D_gs_ghz": 2.87,
+      "dD_dT_khz_per_k": -74.2,
+      "hyperfine_13c_first_shell_pas_mhz": [
+        120.5,
+        128.4,
+        197.8
+      ],
+      "note": "External literature inputs (NOT ab initio predictions from G06C-R)."
+    },
+    "populated_bulk_host_g06br": {
+      "source": "reports/g06br_convergence.json",
+      "a0_angstrom": 3.5729957052351637,
+      "gamma_optical_54atom_cm1": 1291.46,
+      "role": "Host continuum phonon baseline ONLY."
+    },
+    "unpopulated_ab_initio_terms": {
+      "hyperfine_A_ij_ab_initio": "METHOD_UNAVAILABLE (gipaw.x absent)",
+      "zfs_D_ij_ab_initio": "METHOD_UNAVAILABLE (spin-spin dipolar integral absent)",
+      "spin_phonon_g_k_dD_dQ": "METHOD_UNAVAILABLE / RESOURCE_LIMIT",
+      "J_omega_spin_phonon_absolute": "NOT_POPULATED (never filled with arbitrary constants)"
+    }
+  },
+  "caveat": "PBE periodic 63-atom supercell omits charged-defect FNV finite-size correction, hybrid exchange (HSE06), excited-state 3E relaxation, GIPAW hyperfine tensors, and spin-spin dipolar ZFS integrals."
+}

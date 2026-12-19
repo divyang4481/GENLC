@@ -16,7 +16,11 @@
 | G05D-R | Joint quantum convergence & audit | corrected G05D classification, 2D `(M, N_ph)` sweep (`UNRESOLVED`), MCWF `C(⟨ρ⟩)` bias audit, G06A-R tol audit |
 | DOC-01 | Physics/math docs & assets | 7 theory chapters, 12 SVGs, 4 report plots, 2 Mermaid sources, 33 verified BibTeX DOIs, rewritten `README.md` |
 | G06C | Defect NV⁻ first-principles model | 63-atom $C_{3v}$ verified + 64-atom pristine SCF live; NV⁻ SCF/Hessian/GIPAW `NOT_RUN`/`RESOURCE_LIMIT` |
-| G07 | Independent experimental validation | blind predictions vs curated external measurements & honest novelty assessment |
+| G06C-R | Actual NV⁻ defect DFT physics | `5 PASS`, partial Hessian `PASS_APPROX` (`654.3 cm⁻¹`, `-18.2%` N softening), BFGS `-0.9882 eV`, exact $C_{3v}$ Löwdin spin; GIPAW/ZFS `METHOD_UNAVAILABLE` |
+| G05D-R2 | Quantum numerical closure | `4/5 PASS` (quadrature bias fixed, 3000-traj MCWF, scale-aware float64 tol); joint `(M, N_ph)` honestly `UNRESOLVED` (`0.01096 > 0.01`) |
+| G06B-R2 | Matched phonon convergence | Matched `60 Ry` `16` vs `54` BZ RMSE **`0.810 THz`** (`UNRESOLVED`), `54`-atom `LR/NN = 0.228`, `128`-atom `RESOURCE_LIMIT` |
+| G07A | Independent validation & literature audit | `41/41` CrossRef DOIs resolved (2 mismatches fixed), SHA-256 frozen splits (`0` leakage), SiC/hBN comparison |
+| G07 | Blind experimental validation | awaiting open-licensed digitized ODMR/strain curves & GIPAW/ZFS HPC runs |
 | G08 | Material inverse design | AI-assisted search over validated physical configurations |
 
-G01–G05, G05B, G05C, G05D, G05D-R (joint `(M, N_ph)` honestly `UNRESOLVED`), G06A, G06A-R (`5/5` runnable `PASS`, 1 `DATA_UNAVAILABLE`), G06B (`4/5 PASS`), **G06B-R (`5/5 PASS`)**, and **DOC-01** are complete; **G06C** is scoped with live 64-atom pristine SCF (`NV⁻` SCF awaits `N` UPF; `gipaw.x`/Hessian deferred). Next: obtain `N` UPF / HPC resources for full G06C and curate digitized datasets for G07. No experiment assumes nuclear energy generation.
+G01–G05, G05B, G05C, G05D, G05D-R, **G05D-R2 (`4/5 PASS`, joint `(M, N_ph)` honestly `UNRESOLVED`)**, G06A, G06A-R, G06B, **G06B-R (`5/5 PASS`)**, **G06B-R2 (`16` vs `54` BZ RMSE `0.810 THz` `UNRESOLVED`)**, G06C, **G06C-R (`5 PASS`, partial Hessian `APPROX`, GIPAW/ZFS `METHOD_UNAVAILABLE`)**, **G07A (`PARTIAL` — `41/41` CrossRef verified, 2 fixes)**, and DOC-01/DOC-02 are complete. Next: HPC `gipaw.x` + PyZFS + FNV + HSE06 for NV⁻, `extended` MCWF / TT-MPS for `(5,5)`, and open-licensed experimental curve digitization for blind G07 evaluation. No experiment assumes nuclear energy generation.
