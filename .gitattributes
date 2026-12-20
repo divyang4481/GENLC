@@ -4,3 +4,5 @@
 # Pin CRLF for the frozen YAML splits so every platform reproduces the frozen bytes; manifests stay LF.
 data/experimental/**/*.yaml text eol=crlf
 data/experimental/*.json text eol=lf
+# Shell scripts run inside WSL2; keep LF on every checkout.
+*.sh text eol=lf
