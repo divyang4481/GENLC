@@ -1,0 +1,120 @@
+{
+  "milestone": "G09A",
+  "profile": "standard",
+  "status": "PASS_PROPOSAL_READY",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T20:17:58.715066+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "079dac61c5d6c2521cfcaba1d64f11a97e69147b",
+      "branch": "g06dr-g06g-material-validation",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.07611820000602165,
+    "peak_traced_mb": 0.8623132705688477,
+    "rss_after_mb": 227.93359375
+  },
+  "scientific_gates": {
+    "G09A_1_structure_export": {
+      "status": "PASS",
+      "detail": "Exported 63-atom NV- CIF, POSCAR, and pymatgen JSON to artifacts/g09a/structures."
+    },
+    "G09A_2_engineering_spec_complete": {
+      "status": "PASS",
+      "detail": "All 11 engineering specification sections populated with explicit provenance and non-radioactive constraints."
+    }
+  },
+  "engineering_spec": {
+    "candidate_id": "GENLC-DIA-NV-ISO-01",
+    "classification": "TESTABLE_ENGINEERING_PROPOSAL_NOT_FABRICATION_CLAIM",
+    "composition": {
+      "host_matrix": "Single-crystal synthetic diamond (12C-enriched C)",
+      "defect": "Substitutional 14N (or 15N) adjacent to lattice vacancy (NV-)",
+      "target_13c_concentration_range_pct": [
+        0.1,
+        0.3
+      ],
+      "nominal_t1_knee_13c_pct": 0.186,
+      "target_p1_impurity_max_ppm": 0.01,
+      "radioactive_species": "NONE (strictly stable isotopes: 12C, 13C, 14N/15N)"
+    },
+    "crystal_structure": {
+      "space_group_bulk": "Fd-3m (No. 227)",
+      "defect_space_group_supercell": "R3m (No. 160), point group C3v (3m)",
+      "dft_lattice_a0_angstrom": 3.5729957052351637,
+      "exp_lattice_a0_angstrom": 3.567,
+      "supercell_formula": "C62N",
+      "supercell_n_atoms": 63,
+      "exported_files": {
+        "cif": "artifacts/g09a/structures/diamond_nv63_candidate.cif",
+        "poscar": "artifacts/g09a/structures/diamond_nv63_candidate.POSCAR",
+        "pymatgen_json": "artifacts/g09a/structures/diamond_nv63_pymatgen.json"
+      }
+    },
+    "charge_and_spin_state": {
+      "defect_charge": -1,
+      "ground_state_manifold": "3A2 (S = 1)",
+      "nuclear_spin_options": [
+        "14N (I = 1, P = -5.01 MHz)",
+        "15N (I = 1/2, P = 0)"
+      ]
+    },
+    "elastic_and_lattice_properties": {
+      "bulk_modulus_b0_gpa": 433.99266463812484,
+      "b_prime": 3.7093027901393154,
+      "exp_bulk_modulus_gpa": 442.0,
+      "gamma_optical_phonon_cm1_pbe": 1291.46,
+      "gamma_optical_phonon_cm1_exp": 1332.5
+    },
+    "expected_quantum_observables": {
+      "zfs_D_mhz_pyzfs_60ry": 2748.4254306229022,
+      "zfs_D_mhz_exp": 2870.0,
+      "predicted_t2_hahn_echo_ms_at_0p186pct_300k": 3.542614229243834,
+      "predicted_t2_ci95_ms": [
+        3.331709048316036,
+        3.741528624499673
+      ],
+      "predicted_eta_ac_nt_sqrt_hz": 16.127537032093407,
+      "note": "Room-temperature Hahn echo T2 is capped by T1_ref = 5.27 ms (2*T1 ~ 10.5 ms); purifying below ~0.1% 13C yields diminishing RT gains unless cooled."
+    },
+    "stability_and_sensitivities": {
+      "thermal_stability": "High (diamond bulk stable > 1000 K in inert/vacuum; NV- stable under standard 800-900 C annealing)",
+      "critical_impurity": "Substitutional nitrogen P1 (N_s^0) must remain << 0.05 ppm so P1 dipolar dephasing does not mask 13C purification.",
+      "surface_depth_requirement_nm": "> 100 nm for bulk-like T2 (surface magnetic noise scales roughly as d^-4).",
+      "strain_requirement": "Axial/transverse static strain < 1e-4 to keep |E| << 1 MHz and preserve high spin-readout contrast.",
+      "spatial_isotope_geometry_status": "No spatial-depletion advantage claimed unless validated by G08C matched-control statistics."
+    },
+    "measurement_requirements": {
+      "bias_field_gauss": "200-500 G aligned within < 1 deg of [111] NV axis",
+      "pulse_sequence": "Hahn echo (AC) / XY8-N dynamical decoupling; Ramsey FID for DC",
+      "optical_excitation": "532 nm CW/pulsed with ~637-800 nm PL collection",
+      "temperature_k": "295-300 K (optional 77 K to suppress Orbach T1 limit)"
+    },
+    "growth_compatibility": {
+      "primary_method": "Microwave plasma CVD (MPCVD) using isotopically purified 12CH4 feedstock (99.7% - 99.9% 12C)",
+      "defect_formation": "Controlled N delta-doping or low-energy N+ ion implantation + high-vacuum annealing (800-1000 C)",
+      "secondary_platform_note": "4H-SiC (divacancy VV0 / silicon vacancy V_Si-) deferred as secondary platform until diamond GIPAW + full-Hessian validation matures."
+    },
+    "experimental_validation_questions_for_lab": [
+      "1. What are the independently measured [P1] (EPR/IR) and [13C] (SIMS/NMR) concentrations of the candidate CVD diamond plate?",
+      "2. Does measured Hahn-echo T2 at 0.18-0.30% 13C and 300 K agree with our CCE-2 + 2T1 bound once independently measured [P1] is included?",
+      "3. Does cooling from 300 K to 77 K unlock the full 13C-bath-limited T2 (> 5 ms at 0.186% 13C)?",
+      "4. Does delta-doped 12C core encapsulation (if fabricated) yield statistically higher T2 than uniformly mixed CVD diamond at matched average [13C]?"
+    ]
+  }
+}

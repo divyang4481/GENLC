@@ -30,5 +30,15 @@
 | G08A | Scoped inverse materials design | 5-layer graph + SciPy Pareto (`T1` knee `0.186%` $^{13}\text{C}$, `SCOPED_BASELINE_DESIGN`) |
 | G08B | Comparative material screening | 7 stable-isotope hosts registered (`0` schema errors; no secondary DFT) |
 | T-GN01 | Nuclear-transition literature track | Separate literature-only review (nonradioactive pipeline preserved) |
+| T-G06DR | QE-GIPAW 7.6 integration | Isolated `q-e@qe-7.6` + `qe-gipaw@7.6`; `KCl:O2-` (`-0.16%` K / `-1.63%` O); NV⁻ PAW $^{14}\text{N}$ `-2.305 MHz` (`-8.3%`), $^{13}\text{C}$ `A_dip_zz +54.24 MHz` (`+10.9%`); NC `-2.750 MHz`; `g_tensor` `DEFERRED_RESOURCE_TIME` |
+| T-G06ER | Symmetry-resolved spin–phonon tensors | Exact `C3v` projectors (`3A1+1A2+4E`), pure `m0` live `|dE/dD| = 0.00723 / 0.00307` (`37× / 87×` drop), SO(3) `5.92e-16`, `63`-at embedding (`0` imag, `ASR 1.82e-9`); `dA/dQ` `PENDING_G06DR` |
+| T-G06G | Advanced quantum spin–phonon | SymPy `6/6` allowed / `3/3` forbidden, `E` peak `70.0 meV` vs `73±4 meV`, QuTiP detailed balance `TD=1.77e-16`; ab initio `T1` deferred |
+| T-G06FR | Physical decoherence budget | Live PyCCE DD (`0.001→1.377 ms`), P1/surface/T/B separated, `+47.2%` G06F gap preserved |
+| T-G07C | Frozen independent predictive tests | `28` records (`16` indep., `0` leakage), `6 PASS / 1 UNRESOLVED / 1 DATA_UNAVAILABLE`, separated exp/num/model uncertainties |
+| T-G08C | Geometry vs isotope study | Live PyCCE 6-realization matched controls (`0/3` geom. wins `p<0.05`); Sobol `S_T`: P1 `0.635`, `13C` `0.617`, `R_dep` `0.003` |
+| T-G09A | Material engineering spec | `GENLC-DIA-NV-ISO-01` proposal + ASE/pymatgen CIF/POSCAR/JSON export |
+| T-G05DR4 | Remaining open-system convergence | `1000`-traj MCWF `[4,4]→[5,4]` `Δp_e=0.01141`, `CI95=0.00340` (`UNRESOLVED_EXCEEDS_TOL`); `[5,5]`/`[6,4]` `RESOURCE_LIMITED` |
+| T-ENG03 | Resource scheduler & isolated envs | `scheduler.py`, `qe_gipaw.yml`, `optimization.yml`, optional Slurm profiles |
+| T-DOC04 | Continuous documentation | Theory `14–16`, Mermaid, 4 new report-backed SVG plots, notebook `28`, `52` CrossRef DOIs |
 
-G01–G05, G05B–G05D-R3, G06A–G06F, G07A–G07B, G08A–G08B, and T-GN01 are executed and documented on branch `g06d-physical-coupling-material-design`. Remaining honest blockers: `gipaw.x` (hyperfine/`g`/`dA/dQ`), `128`-atom `4×4×4` diamond phonons (`RESOURCE_LIMITED`), `(5,5)`/`(6,4)` open-system points (`RESOURCE_LIMITED`), and open-licensed raw blind experimental curves (`DATA_UNAVAILABLE`). No experiment assumes nuclear energy generation.
+G01–G05, G05B–G05D-R4, G06A–G06G, G07A–G07C, G08A–G08C, G09A, and T-GN01 are executed and documented on branch `g06dr-g06g-material-validation` (branched from `main` `079dac6`). No experiment assumes nuclear energy generation or claims unverified geometry/material superiority.

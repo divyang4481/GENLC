@@ -1,0 +1,98 @@
+# Frozen expanded independent predictive validation dataset (T-G07C)
+# Strictly non-circular: NONE of these records are used as Hamiltonian calibration inputs.
+# Separates experimental measurement uncertainty from numerical and model uncertainty.
+schema_version: "1.0"
+material_id: "diamond_nv_minus_and_bulk"
+dataset_role: "INDEPENDENT_VALIDATION"
+
+records:
+  - id: VAL-G07C-SPIN-STRAIN-ORDER
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Ground-state NV- spin-strain coupling scale (axial/transverse h_41 scale)"
+    value: 5.0
+    uncertainty: 1.0
+    digitization_uncertainty: 0.0
+    unit: "GHz/strain"
+    temperature_k: 300.0
+    conditions: "Single NV- in mechanically strained diamond cantilever / DFT comparison"
+    material_isotope: "Diamond NV-"
+    doi: "10.1103/PhysRevB.98.075201"
+    cross_check_doi: "10.1103/PhysRevB.99.174102"
+    url: "https://doi.org/10.1103/PhysRevB.98.075201"
+    source_location: "Udvarhelyi et al., PRB 98, 075201 (2018); Barfuss et al., PRB 99, 174102 (2019)"
+    notes: "Order-of-magnitude spin-strain coupling benchmark; exact 6-parameter tensor pending strained-supercell QE+PyZFS calculation."
+
+  - id: VAL-G07C-P1-BATH-COHERENCE-SCALING
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Electronic P1 (N_s^0) spin-bath Hahn-echo decoherence scaling T2_P1 * [P1]"
+    value: 160.0
+    uncertainty: 30.0
+    digitization_uncertainty: 0.0
+    unit: "us*ppm"
+    temperature_k: 300.0
+    conditions: "NV- ensembles across 25 diamond samples, [N] from 0.01 to 300 ppm"
+    material_isotope: "Natural and 12C-enriched CVD/HPHT diamond"
+    doi: "10.1103/PhysRevB.102.134210"
+    url: "https://doi.org/10.1103/PhysRevB.102.134210"
+    source_location: "Bauch et al., PRB 102, 134210 (2020)"
+    notes: "Used as independent literature scaling in T-G06FR (NOT tuned to match Balasubramanian 2009 0.3% 13C sample)."
+
+  - id: VAL-G07C-SHALLOW-SURFACE-NOISE
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Depth scaling exponent alpha of shallow NV- Hahn-echo decoherence rate (1/T2 ~ d^-alpha)"
+    value: 4.0
+    uncertainty: 0.5
+    digitization_uncertainty: 0.0
+    unit: "dimensionless"
+    temperature_k: 300.0
+    conditions: "Single NV- centers calibrated at depths 5-50 nm below diamond surface"
+    material_isotope: "Single-crystal CVD diamond"
+    doi: "10.1103/PhysRevLett.113.027602"
+    url: "https://doi.org/10.1103/PhysRevLett.113.027602"
+    source_location: "Myers et al., PRL 113, 027602 (2014)"
+    notes: "Physically relevant only for shallow NV- defects (d <= 100 nm); negligible for bulk NV-."
+
+  - id: VAL-G07C-T1-LOCAL-MODE-ENERGY
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Dominant E-symmetry quasi-local vibrational energy driving NV- two-phonon T1(T)"
+    value: 73.0
+    uncertainty: 4.0
+    digitization_uncertainty: 0.0
+    unit: "meV"
+    temperature_k: 300.0
+    conditions: "Low-impurity diamond NV- ensemble T1(T) 100-500 K"
+    material_isotope: "Diamond NV-"
+    doi: "10.1103/PhysRevLett.108.197601"
+    cross_check_doi: "10.1103/PhysRevB.97.094304"
+    url: "https://doi.org/10.1103/PhysRevB.97.094304"
+    source_location: "Jarmola et al., PRL 108, 197601 (2012); Norambuena et al., PRB 97, 094304 (2018)"
+    notes: "Independent benchmark for T-G06G embedded 63-atom NV- E-symmetry spectral peak (NOT a fit input to DFT/PyZFS)."
+
+  - id: VAL-G07C-RAMSEY-NAT-1P1PCT
+    classification: "INDEPENDENT_VALIDATION"
+    observable: "Representative natural-abundance (1.1% 13C) NV- Ramsey FID T2*"
+    value: 1.5
+    uncertainty: 0.5
+    digitization_uncertainty: 0.0
+    unit: "us"
+    temperature_k: 300.0
+    conditions: "Low-N natural-abundance CVD diamond, single NV-"
+    material_isotope: "1.1% 13C diamond"
+    doi: "10.1038/nmat2420"
+    url: "https://doi.org/10.1038/nmat2420"
+    source_location: "Balasubramanian et al., Nat. Mater. 8, 383 (2009)"
+    notes: "Independent benchmark for G06F PyCCE Ramsey T2* (predicted 1.24 us at 1.1% 13C)."
+
+  - id: VAL-G07C-RAW-STRAIN-CURVES-UNAVAILABLE
+    classification: "DATA_UNAVAILABLE"
+    observable: "Open-licensed raw digitized point-by-point spin-strain ODMR shift tables with per-point errors"
+    value: null
+    uncertainty: null
+    digitization_uncertainty: null
+    unit: "MHz"
+    conditions: "Uniaxial/shear strain sweeps"
+    material_isotope: "Diamond NV-"
+    doi: "10.1103/PhysRevLett.113.020503"
+    url: "https://doi.org/10.1103/PhysRevLett.113.020503"
+    source_location: "Teissier et al., PRL 113, 020503 (2014) (no open CSV stored locally)"
+    notes: "DOI resolves, but raw digitized data table is NOT fabricated locally."

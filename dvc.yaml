@@ -301,3 +301,102 @@ stages:
     metrics:
       - reports/g08b_material_screening.json:
           cache: false
+  g06dr:
+    cmd: python -m genlc.run --stage g06dr --params params.yaml
+    deps:
+      - src/genlc/g06dr.py
+      - src/genlc/g06d.py
+    params:
+      - g06dr
+    outs:
+      - artifacts/g06dr
+    metrics:
+      - reports/g06dr_gipaw_hyperfine.json:
+          cache: false
+  g06er:
+    cmd: python -m genlc.run --stage g06er --params params.yaml
+    deps:
+      - src/genlc/g06er.py
+      - reports/g06cr_defect_results.json
+      - reports/g06e_spin_phonon.json
+    params:
+      - g06er
+    outs:
+      - artifacts/g06er
+    metrics:
+      - reports/g06er_spin_phonon_tensors.json:
+          cache: false
+  g06g:
+    cmd: python -m genlc.run --stage g06g --params params.yaml
+    deps:
+      - src/genlc/g06g.py
+      - reports/g06er_spin_phonon_tensors.json
+    params:
+      - g06g
+    outs:
+      - artifacts/g06g
+    metrics:
+      - reports/g06g_advanced_spin_phonon.json:
+          cache: false
+  g06fr:
+    cmd: python -m genlc.run --stage g06fr --params params.yaml
+    deps:
+      - src/genlc/g06fr.py
+      - reports/g06f_quantum_dynamics.json
+    params:
+      - g06fr
+    outs:
+      - artifacts/g06fr
+    metrics:
+      - reports/g06fr_decoherence_budget.json:
+          cache: false
+  g07c:
+    cmd: python -m genlc.run --stage g07c --params params.yaml
+    deps:
+      - src/genlc/g07c.py
+      - data/experimental
+      - reports/g06g_advanced_spin_phonon.json
+      - reports/g06f_quantum_dynamics.json
+    params:
+      - g07c
+    outs:
+      - artifacts/g07c
+    metrics:
+      - reports/g07c_independent_validation.json:
+          cache: false
+  g08c:
+    cmd: python -m genlc.run --stage g08c --params params.yaml
+    deps:
+      - src/genlc/g08c.py
+      - reports/g08a_inverse_design.json
+    params:
+      - g08c
+    outs:
+      - artifacts/g08c
+    metrics:
+      - reports/g08c_geometry_vs_isotope.json:
+          cache: false
+  g09a:
+    cmd: python -m genlc.run --stage g09a --params params.yaml
+    deps:
+      - src/genlc/g09a.py
+      - reports/g08c_geometry_vs_isotope.json
+    params:
+      - g09a
+    outs:
+      - artifacts/g09a
+    metrics:
+      - reports/g09a_engineering_spec.json:
+          cache: false
+  g05dr4:
+    cmd: python -m genlc.run --stage g05dr4 --params params.yaml
+    deps:
+      - src/genlc/g05dr4.py
+      - src/genlc/g05dr3.py
+    params:
+      - g05dr4
+    outs:
+      - artifacts/g05dr4
+    metrics:
+      - reports/g05dr4_quantum_closure.json:
+          cache: false

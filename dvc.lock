@@ -802,3 +802,244 @@ stages:
       hash: md5
       md5: 44ecbcd73191ebd9603dfb6eee545732
       size: 12084
+  g06dr:
+    cmd: python -m genlc.run --stage g06dr --params params.yaml
+    deps:
+    - path: src/genlc/g06d.py
+      hash: md5
+      md5: 0fcc2e179f9830761d4f8e2b0078643a
+      size: 16897
+    - path: src/genlc/g06dr.py
+      hash: md5
+      md5: d77db25d476d86b5c06e73f1ca61cad1
+      size: 16893
+    params:
+      params.yaml:
+        g06dr:
+          active_profile: standard
+          pseudo_dir: data/pseudopotentials
+          pseudo_c: C.pbe-n-kjpaw_psl.1.0.0.UPF
+          pseudo_n: N.pbe-n-kjpaw_psl.1.0.0.UPF
+          work_dir: artifacts/g06dr/qe_work
+          n_threads: 4
+    outs:
+    - path: artifacts/g06dr
+      hash: md5
+      md5: 20e42df19265430833026f64034a7edd.dir
+      size: 276357613
+      nfiles: 29
+    - path: reports/g06dr_gipaw_hyperfine.json
+      hash: md5
+      md5: 1dacbe14d08a6fdfd37f4d271fdc72b1
+      size: 48223
+  g06er:
+    cmd: python -m genlc.run --stage g06er --params params.yaml
+    deps:
+    - path: reports/g06cr_defect_results.json
+      hash: md5
+      md5: b4ddae9bb7a0951e9a4e856585be7a2f
+      size: 43611
+    - path: reports/g06e_spin_phonon.json
+      hash: md5
+      md5: 09d70f4966010f151f72e6b8cb4d3dee
+      size: 6590
+    - path: src/genlc/g06er.py
+      hash: md5
+      md5: 22abee766bc3f200cd92f4f10a620c5b
+      size: 35625
+    params:
+      params.yaml:
+        g06er:
+          active_profile: standard
+          pseudo_dir: data/pseudopotentials
+          pseudo_c: C.pbe-n-kjpaw_psl.1.0.0.UPF
+          pseudo_n: N.pbe-n-kjpaw_psl.1.0.0.UPF
+          work_dir: artifacts/g06er/qe_work
+          run_live_m0_check: true
+          n_threads: 4
+    outs:
+    - path: artifacts/g06er
+      hash: md5
+      md5: 2507cd01c24d10b7fa00cf4b32237309.dir
+      size: 146398047
+      nfiles: 41
+    - path: reports/g06er_spin_phonon_tensors.json
+      hash: md5
+      md5: 01317acdcf071b8893d407bb6b4a0726
+      size: 73099
+  g06g:
+    cmd: python -m genlc.run --stage g06g --params params.yaml
+    deps:
+    - path: reports/g06er_spin_phonon_tensors.json
+      hash: md5
+      md5: 01317acdcf071b8893d407bb6b4a0726
+      size: 73099
+    - path: src/genlc/g06g.py
+      hash: md5
+      md5: 8d01df6d4741c20be588509d5d5ce010
+      size: 20581
+    params:
+      params.yaml:
+        g06g:
+          active_profile: standard
+          broadening_sigma_mev: 4.0
+    outs:
+    - path: artifacts/g06g
+      hash: md5
+      md5: 5cfbbb1fa020666b0ba4be55c15ba998.dir
+      size: 15305
+      nfiles: 1
+    - path: reports/g06g_advanced_spin_phonon.json
+      hash: md5
+      md5: 0939e27d41c80f3af8cf5f3b0cddebc8
+      size: 15305
+  g06fr:
+    cmd: python -m genlc.run --stage g06fr --params params.yaml
+    deps:
+    - path: reports/g06f_quantum_dynamics.json
+      hash: md5
+      md5: 323569c3c8cf3cb214f35c778268e5d4
+      size: 90616
+    - path: src/genlc/g06fr.py
+      hash: md5
+      md5: 7a8864137bd0580ed5f44435896cb7d2
+      size: 12323
+    params:
+      params.yaml:
+        g06fr:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/g06fr
+      hash: md5
+      md5: 01dc58e08be58e58ccece4cd81d4af3f.dir
+      size: 11891
+      nfiles: 1
+    - path: reports/g06fr_decoherence_budget.json
+      hash: md5
+      md5: 032305fac79821a4eee28bed2eb94ab9
+      size: 11891
+  g07c:
+    cmd: python -m genlc.run --stage g07c --params params.yaml
+    deps:
+    - path: data/experimental
+      hash: md5
+      md5: 5b11b682dd39ae01a7a123cdcf7baace.dir
+      size: 26567
+      nfiles: 8
+    - path: reports/g06f_quantum_dynamics.json
+      hash: md5
+      md5: 323569c3c8cf3cb214f35c778268e5d4
+      size: 90616
+    - path: reports/g06g_advanced_spin_phonon.json
+      hash: md5
+      md5: 0939e27d41c80f3af8cf5f3b0cddebc8
+      size: 15305
+    - path: src/genlc/g07c.py
+      hash: md5
+      md5: 08f4b898c774e4397e6372258025aa70
+      size: 11013
+    params:
+      params.yaml:
+        g07c:
+          active_profile: standard
+    outs:
+    - path: artifacts/g07c
+      hash: md5
+      md5: 36272ae125bae41d2fb8df24b707ed92.dir
+      size: 6028
+      nfiles: 1
+    - path: reports/g07c_independent_validation.json
+      hash: md5
+      md5: 0132ef4e260a9273fdcf8d786cb9efd9
+      size: 6028
+  g08c:
+    cmd: python -m genlc.run --stage g08c --params params.yaml
+    deps:
+    - path: reports/g08a_inverse_design.json
+      hash: md5
+      md5: fcc08ce9bb6870c3edde59adcd4d2560
+      size: 11191
+    - path: src/genlc/g08c.py
+      hash: md5
+      md5: 683b2fbeb89b831151245f7e900f1b2a
+      size: 17515
+    params:
+      params.yaml:
+        g08c:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/g08c
+      hash: md5
+      md5: 92a09a9f3be2b110dee434f8ceade9fa.dir
+      size: 12613
+      nfiles: 1
+    - path: reports/g08c_geometry_vs_isotope.json
+      hash: md5
+      md5: c52a9a52aeeb5c2e2874ad78f93bac1b
+      size: 12613
+  g09a:
+    cmd: python -m genlc.run --stage g09a --params params.yaml
+    deps:
+    - path: reports/g08c_geometry_vs_isotope.json
+      hash: md5
+      md5: c52a9a52aeeb5c2e2874ad78f93bac1b
+      size: 12613
+    - path: src/genlc/g09a.py
+      hash: md5
+      md5: a5feb1f0a2fc1ba8687123b7dc4c355f
+      size: 9122
+    params:
+      params.yaml:
+        g09a:
+          active_profile: standard
+          export_dir: artifacts/g09a/structures
+    outs:
+    - path: artifacts/g09a
+      hash: md5
+      md5: 1493a6643ddd172bfb00b183c25c3936.dir
+      size: 40111
+      nfiles: 4
+    - path: reports/g09a_engineering_spec.json
+      hash: md5
+      md5: 04826d3b1f3c13c7d4eb03b7d7da8314
+      size: 5638
+  g05dr4:
+    cmd: python -m genlc.run --stage g05dr4 --params params.yaml
+    deps:
+    - path: src/genlc/g05dr3.py
+      hash: md5
+      md5: c73ad81886b179125caa937f77c70981
+      size: 24414
+    - path: src/genlc/g05dr4.py
+      hash: md5
+      md5: 32f0ba5dbf43c15604461aae76640557
+      size: 5512
+    params:
+      params.yaml:
+        g05dr4:
+          active_profile: standard
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_ref: 0.35
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          gamma_ph: 0.05
+          gamma_phi: 0.02
+          t_max: 30.0
+          n_times: 61
+          cache_dir: artifacts/g05dr4/cache
+    outs:
+    - path: artifacts/g05dr4
+      hash: md5
+      md5: 5cc0d01173495265c57c3cd0371e614a.dir
+      size: 9990
+      nfiles: 3
+    - path: reports/g05dr4_quantum_closure.json
+      hash: md5
+      md5: d5bcedd491712cbbe1c9d26fbbb59d1a
+      size: 7345

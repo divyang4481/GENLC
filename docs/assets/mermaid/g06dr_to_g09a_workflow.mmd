@@ -1,0 +1,10 @@
+flowchart LR
+    A["T-G06DR<br/>QE-GIPAW 7.6<br/>Hyperfine + g-tensor"] --> B["T-G06ER<br/>C3v Symmetrized<br/>dD/dQ + 63-at Embedding"]
+    B --> C["T-G06G<br/>SymPy C3v 1st/2nd Order<br/>J(omega) + QuTiP Detailed Balance"]
+    D["T-G06FR<br/>PyCCE Decoherence Budget<br/>13C + P1 + T1 + B + Surface"] --> E["T-G07C<br/>Frozen Validation Matrix<br/>Separated Uncertainties"]
+    C --> E
+    A --> E
+    D --> F["T-G08C<br/>Controlled Geometry vs<br/>Isotope Study (Arm A-E)"]
+    E --> F
+    F --> G["T-G09A<br/>ASE/pymatgen Spec<br/>GENLC-DIA-NV-ISO-01"]
+    H["T-G05DR4<br/>Adaptive MCWF<br/>Frontier Audit"] -.-> I["T-ENG03<br/>Resource Scheduler &<br/>Isolated Envs"]

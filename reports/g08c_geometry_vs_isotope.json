@@ -1,0 +1,377 @@
+{
+  "milestone": "G08C",
+  "profile": "standard",
+  "status": "PASS_CONTROLLED_STUDY",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T20:16:06.131136+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "079dac61c5d6c2521cfcaba1d64f11a97e69147b",
+      "branch": "g06dr-g06g-material-validation",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "pycce_compat_shims": {
+    "scipy_isintlike": true,
+    "numpy2_unicode": true
+  },
+  "execution_metrics": {
+    "total_runtime_s": 24.120245500002056,
+    "peak_traced_mb": 333.10913467407227,
+    "rss_after_mb": 370.5859375
+  },
+  "scientific_gates": {
+    "G08C_1_controlled_arms_executed": {
+      "status": "PASS",
+      "detail": "Executed 6 live PyCCE 1.1.1 matched-control arms (6 realizations each)."
+    },
+    "G08C_2_geometry_vs_isotope_hypothesis": {
+      "status": "PASS_HONEST_NULL_OR_MIXED",
+      "detail": "0/3 spatial-depletion arms exceeded matched uniform control (>10%, p<0.05)."
+    },
+    "G08C_3_sensitivity_and_robustness": {
+      "status": "PASS",
+      "detail": "Sobol ST: log10_c13C=0.617, log10_P1=0.635, T=0.212, R_dep=0.003."
+    }
+  },
+  "matched_controls": {
+    "temperature_k": 300.0,
+    "optical_contrast_C": 0.3,
+    "avg_photons_per_readout_nph": 0.05,
+    "init_readout_overhead_us": 0.3,
+    "t1_ref_ms_jarmola2012": 5.27,
+    "defect_density_regime": "single_nv_low_p1",
+    "protocol": "hahn_echo_ac"
+  },
+  "arms": {
+    "A_natural_1p1pct": {
+      "status": "PASS",
+      "c_bulk_target": 0.011,
+      "r_dep_angstrom": 0.0,
+      "c_core": 0.011,
+      "c_outer_compensated": 0.011,
+      "r_bath_a": 35.0,
+      "r_dipole_a": 6.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 357.0,
+      "t2_bath_mean_ms": 0.9493644121393632,
+      "t2_bath_std_ms": 0.22180394731477573,
+      "t2_bath_sem_ms": 0.09055108230939395,
+      "t2_bath_samples_ms": [
+        0.8065712369166461,
+        1.01701896266309,
+        0.6914215497265975,
+        0.8041411829565016,
+        1.285999893817106,
+        1.091033646756238
+      ],
+      "t2_mean_curve_fit_ms": 0.9507620612199685,
+      "t2_combined_ms": 0.8709185769559621,
+      "t2_combined_ci95_ms": [
+        0.7192135470989528,
+        1.0180080268200065
+      ],
+      "eta_ac_nt_sqrt_hz": 32.50951639261182,
+      "runtime_s": 4.6314703000025474
+    },
+    "B_random_0p3pct": {
+      "status": "PASS",
+      "c_bulk_target": 0.003,
+      "r_dep_angstrom": 0.0,
+      "c_core": 0.003,
+      "c_outer_compensated": 0.003,
+      "r_bath_a": 48.0,
+      "r_dipole_a": 8.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 264.3333333333333,
+      "t2_bath_mean_ms": 3.0231760969189274,
+      "t2_bath_std_ms": 0.7321934863795535,
+      "t2_bath_sem_ms": 0.2989167391032285,
+      "t2_bath_samples_ms": [
+        3.4882755851619986,
+        3.4290473594170456,
+        3.3707464744961952,
+        3.6759672658805678,
+        2.11582717565131,
+        2.059192720906444
+      ],
+      "t2_mean_curve_fit_ms": 3.017139867177133,
+      "t2_combined_ms": 2.34932259478397,
+      "t2_combined_ci95_ms": [
+        1.9795439657958989,
+        2.688478011815499
+      ],
+      "eta_ac_nt_sqrt_hz": 19.789034134810233,
+      "runtime_s": 2.9513957999952254
+    },
+    "B_random_0p186pct": {
+      "status": "PASS",
+      "c_bulk_target": 0.00186,
+      "r_dep_angstrom": 0.0,
+      "c_core": 0.00186,
+      "c_outer_compensated": 0.0018600000000000003,
+      "r_bath_a": 55.0,
+      "r_dipole_a": 8.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 233.5,
+      "t2_bath_mean_ms": 5.336157702249277,
+      "t2_bath_std_ms": 0.5805236250124443,
+      "t2_bath_sem_ms": 0.23699777748521506,
+      "t2_bath_samples_ms": [
+        5.104766288513594,
+        5.771175946771796,
+        5.886818143189225,
+        5.862005339936444,
+        4.842957848023839,
+        4.549222647060764
+      ],
+      "t2_mean_curve_fit_ms": 5.301145041694724,
+      "t2_combined_ms": 3.542614229243834,
+      "t2_combined_ci95_ms": [
+        3.331709048316036,
+        3.741528624499673
+      ],
+      "eta_ac_nt_sqrt_hz": 16.127537032093407,
+      "runtime_s": 2.8387174000017694
+    },
+    "C_shell_1p1pct_R10A": {
+      "status": "PASS",
+      "c_bulk_target": 0.011,
+      "r_dep_angstrom": 10.0,
+      "c_core": 0.0001,
+      "c_outer_compensated": 0.011260298507462687,
+      "r_bath_a": 35.0,
+      "r_dipole_a": 6.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 349.5,
+      "t2_bath_mean_ms": 1.0485204954198044,
+      "t2_bath_std_ms": 0.14330458994257214,
+      "t2_bath_sem_ms": 0.05850385385967998,
+      "t2_bath_samples_ms": [
+        1.1257208845200175,
+        0.8359433871002895,
+        1.0828561020899565,
+        0.9069723815612303,
+        1.1909401130906065,
+        1.148690104156726
+      ],
+      "t2_mean_curve_fit_ms": 1.0556800053717024,
+      "t2_combined_ms": 0.9536511607407214,
+      "t2_combined_ci95_ms": [
+        0.8578469723317512,
+        1.0475779749059981
+      ],
+      "eta_ac_nt_sqrt_hz": 31.0659329384648,
+      "runtime_s": 3.7066898999983096
+    },
+    "C_shell_1p1pct_R15A": {
+      "status": "PASS",
+      "c_bulk_target": 0.011,
+      "r_dep_angstrom": 15.0,
+      "c_core": 0.0001,
+      "c_outer_compensated": 0.011931329113924052,
+      "r_bath_a": 35.0,
+      "r_dipole_a": 6.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 363.0,
+      "t2_bath_mean_ms": 1.0564651994312921,
+      "t2_bath_std_ms": 0.1390875610049176,
+      "t2_bath_sem_ms": 0.05678225900504587,
+      "t2_bath_samples_ms": [
+        0.8759615869529065,
+        1.1700201579145362,
+        1.0214014440267256,
+        1.1231556664682063,
+        0.9242102603916729,
+        1.2240420808337054
+      ],
+      "t2_mean_curve_fit_ms": 1.065142702139968,
+      "t2_combined_ms": 0.9602187399787915,
+      "t2_combined_ci95_ms": [
+        0.8673890654012392,
+        1.0512835482636589
+      ],
+      "eta_ac_nt_sqrt_hz": 30.959726636393178,
+      "runtime_s": 3.905097400005616
+    },
+    "C_shell_0p3pct_R15A": {
+      "status": "PASS",
+      "c_bulk_target": 0.003,
+      "r_dep_angstrom": 15.0,
+      "c_core": 0.0001,
+      "c_outer_compensated": 0.0030912868295139766,
+      "r_bath_a": 48.0,
+      "r_dipole_a": 8.0,
+      "n_realizations": 6,
+      "mean_bath_spins": 254.16666666666666,
+      "t2_bath_mean_ms": 3.8679391245701296,
+      "t2_bath_std_ms": 0.6649942632123199,
+      "t2_bath_sem_ms": 0.27148277112470576,
+      "t2_bath_samples_ms": [
+        3.419596226314712,
+        3.9863798340861223,
+        3.983337433541637,
+        3.7120495224507613,
+        3.08106763463565,
+        5.025204096391897
+      ],
+      "t2_mean_curve_fit_ms": 3.906899455819021,
+      "t2_combined_ms": 2.8295565396612896,
+      "t2_combined_ci95_ms": [
+        2.533878792334247,
+        3.104172507309406
+      ],
+      "eta_ac_nt_sqrt_hz": 18.03144359743698,
+      "runtime_s": 3.375510600002599
+    }
+  },
+  "matched_statistical_comparisons": [
+    {
+      "comparison": "C_1p1pct_Rdep10A_vs_A_1p1pct_uniform",
+      "geom_t2_mean_ms": 1.0485204954198044,
+      "ctrl_t2_mean_ms": 0.9493644121393632,
+      "diff_ms": 0.09915608328044123,
+      "rel_gain_pct": 10.444470217394823,
+      "welch_t": 0.9197614478037278,
+      "welch_p": 0.3828994942359793,
+      "verdict": "NO_CREDIBLE_ADVANTAGE_NULL"
+    },
+    {
+      "comparison": "C_1p1pct_Rdep15A_vs_A_1p1pct_uniform",
+      "geom_t2_mean_ms": 1.0564651994312921,
+      "ctrl_t2_mean_ms": 0.9493644121393632,
+      "diff_ms": 0.10710078729192896,
+      "rel_gain_pct": 11.281314732514637,
+      "welch_t": 1.0020486860951836,
+      "welch_p": 0.3442909983064702,
+      "verdict": "NO_CREDIBLE_ADVANTAGE_NULL"
+    },
+    {
+      "comparison": "C_0p3pct_Rdep15A_vs_B_0p3pct_uniform",
+      "geom_t2_mean_ms": 3.8679391245701296,
+      "ctrl_t2_mean_ms": 3.0231760969189274,
+      "diff_ms": 0.8447630276512021,
+      "rel_gain_pct": 27.942898480579515,
+      "welch_t": 2.0920353578162163,
+      "welch_p": 0.06316603012271826,
+      "verdict": "NO_CREDIBLE_ADVANTAGE_NULL"
+    }
+  ],
+  "arm_d_strain_reference": [
+    {
+      "axial_strain": 0.0,
+      "equiv_hydrostatic_stress_mpa": 0.0,
+      "est_delta_D_mhz": 0.0,
+      "est_5pct_strain_disorder_t2star_us": 1000000.0,
+      "note": "Order-of-magnitude elasticity check (B0 from G06B-R; spin-strain scale from Udvarhelyi 2018 / Barfuss 2019)."
+    },
+    {
+      "axial_strain": 0.0001,
+      "equiv_hydrostatic_stress_mpa": 130.197,
+      "est_delta_D_mhz": 0.55,
+      "est_5pct_strain_disorder_t2star_us": 5.787452476068921,
+      "note": "Order-of-magnitude elasticity check (B0 from G06B-R; spin-strain scale from Udvarhelyi 2018 / Barfuss 2019)."
+    },
+    {
+      "axial_strain": 0.0005,
+      "equiv_hydrostatic_stress_mpa": 650.985,
+      "est_delta_D_mhz": 2.75,
+      "est_5pct_strain_disorder_t2star_us": 1.157490495213784,
+      "note": "Order-of-magnitude elasticity check (B0 from G06B-R; spin-strain scale from Udvarhelyi 2018 / Barfuss 2019)."
+    },
+    {
+      "axial_strain": 0.001,
+      "equiv_hydrostatic_stress_mpa": 1301.97,
+      "est_delta_D_mhz": 5.5,
+      "est_5pct_strain_disorder_t2star_us": 0.578745247606892,
+      "note": "Order-of-magnitude elasticity check (B0 from G06B-R; spin-strain scale from Udvarhelyi 2018 / Barfuss 2019)."
+    },
+    {
+      "axial_strain": 0.005,
+      "equiv_hydrostatic_stress_mpa": 6509.85,
+      "est_delta_D_mhz": 27.5,
+      "est_5pct_strain_disorder_t2star_us": 0.11574904952137845,
+      "note": "Order-of-magnitude elasticity check (B0 from G06B-R; spin-strain scale from Udvarhelyi 2018 / Barfuss 2019)."
+    }
+  ],
+  "sobol_global_sensitivity": {
+    "method": "Saltelli/Jansen Sobol variance decomposition (no external dependency)",
+    "n_base_samples": 2048,
+    "total_output_mean_t2_ms": 2.5665494114765046,
+    "total_output_std_t2_ms": 2.779424876187959,
+    "indices": {
+      "log10_c_13c": {
+        "S1": 0.2668303857491755,
+        "ST": 0.6168770668873854
+      },
+      "r_dep_angstrom": {
+        "S1": 0.0012034954234493422,
+        "ST": 0.0034321160915151607
+      },
+      "log10_p1_ppm": {
+        "S1": 0.30256144500319093,
+        "ST": 0.6351767356572057
+      },
+      "temperature_k": {
+        "S1": 0.05930140910370064,
+        "ST": 0.21210994668398264
+      }
+    }
+  },
+  "manufacturing_robustness_20pct": [
+    {
+      "c_13c_pct": 1.0999999999999999,
+      "t2_minus20pct_c_ms": 0.5195358769727251,
+      "t2_nominal_ms": 0.6424332595609118,
+      "t2_plus20pct_c_ms": 0.8297518447702898,
+      "eta_ac_nominal_nt_sqrt_hz": 37.862853796752105,
+      "relative_t2_spread_pct": 48.28765683918516
+    },
+    {
+      "c_13c_pct": 0.3,
+      "t2_minus20pct_c_ms": 2.1554442775589737,
+      "t2_nominal_ms": 2.5662154414407694,
+      "t2_plus20pct_c_ms": 3.1366964531554027,
+      "eta_ac_nominal_nt_sqrt_hz": 18.932084376530437,
+      "relative_t2_spread_pct": 38.23732644385918
+    },
+    {
+      "c_13c_pct": 0.186,
+      "t2_minus20pct_c_ms": 3.3372170927301053,
+      "t2_nominal_ms": 3.869271875090535,
+      "t2_plus20pct_c_ms": 4.563638200759111,
+      "eta_ac_nominal_nt_sqrt_hz": 15.423940272378605,
+      "relative_t2_spread_pct": 31.696431463615077
+    },
+    {
+      "c_13c_pct": 0.1,
+      "t2_minus20pct_c_ms": 5.2578297174907815,
+      "t2_nominal_ms": 5.8475002507799125,
+      "t2_plus20pct_c_ms": 6.54837787276096,
+      "eta_ac_nominal_nt_sqrt_hz": 12.547409844790051,
+      "relative_t2_spread_pct": 22.070082940108485
+    },
+    {
+      "c_13c_pct": 0.05,
+      "t2_minus20pct_c_ms": 7.38291351539018,
+      "t2_nominal_ms": 7.856433945917084,
+      "t2_plus20pct_c_ms": 8.368673508326347,
+      "eta_ac_nominal_nt_sqrt_hz": 10.821748646064094,
+      "relative_t2_spread_pct": 12.547168342813574
+    }
+  ],
+  "caveat": "Does NOT claim discovery of a superior geometry unless arm C exceeds matched random dilution at identical bulk 13C count with >10% gain and p<0.05."
+}

@@ -12,6 +12,20 @@
     ],
     "validation_and_consistency": [
       {
+        "path": "data/experimental/validation/diamond_nv_g07b_validation.yaml",
+        "sha256": "00f002b64a98700c81f78c3588cec76132670e8f694475200733b672ad662f3e",
+        "schema_version": "1.0",
+        "dataset_role": "INDEPENDENT_VALIDATION",
+        "n_records": 7
+      },
+      {
+        "path": "data/experimental/validation/diamond_nv_g07c_validation.yaml",
+        "sha256": "9298b92e15e3032d8d343d919a56bea01b796144d9278be683f7cdce50585836",
+        "schema_version": "1.0",
+        "dataset_role": "INDEPENDENT_VALIDATION",
+        "n_records": 6
+      },
+      {
         "path": "data/experimental/validation/diamond_nv_validation.yaml",
         "sha256": "64a53c785c75d353a23e8ac3d40e26a5767abea029ed79a69148280f0805493c",
         "schema_version": "1.0",
@@ -22,7 +36,7 @@
     "blind_evaluation": [
       {
         "path": "data/experimental/blind/diamond_nv_blind.yaml",
-        "sha256": "3b30e0e0ba6810306bfa5fbb8a32fe059743c3d7f22447dd107ce71ebc004f61",
+        "sha256": "b420edcd8ef29b310c33ffe3f9b8dba9db3118ab55bf54e42cdf2f24f3db4361",
         "schema_version": "1.0",
         "dataset_role": "BLIND_EVALUATION",
         "n_records": 1
@@ -33,9 +47,9 @@
     "CALIBRATION": 6,
     "INTERNAL_CONSISTENCY": 1,
     "ANALYTICAL_VERIFICATION": 1,
-    "INDEPENDENT_VALIDATION": 4,
+    "INDEPENDENT_VALIDATION": 16,
     "BLIND_EVALUATION": 0,
-    "DATA_UNAVAILABLE": 3
+    "DATA_UNAVAILABLE": 4
   },
   "leakage_errors": []
 }

@@ -10,6 +10,7 @@ from genlc.g05d import run_g05d_suite, summarize_g05d
 from genlc.g05dr import run_g05dr_suite, summarize_g05dr
 from genlc.g05dr2 import run_g05dr2_suite, summarize_g05dr2
 from genlc.g05dr3 import run_g05dr3_suite, summarize_g05dr3
+from genlc.g05dr4 import run_g05dr4_suite, summarize_g05dr4
 from genlc.g06a import run_g06a_suite, summarize_g06a
 from genlc.g06ar import run_g06ar_suite, summarize_g06ar
 from genlc.g06b import run_g06b_suite, summarize_g06b
@@ -20,11 +21,17 @@ from genlc.g06c import run_g06c_suite, summarize_g06c
 from genlc.g06cr import run_g06cr_suite, summarize_g06cr
 from genlc.g06d import run_g06d_suite, summarize_g06d
 from genlc.g06e import run_g06e_suite, summarize_g06e
+from genlc.g06er import run_g06er_suite, summarize_g06er
 from genlc.g06f import run_g06f_suite, summarize_g06f
+from genlc.g06fr import run_g06fr_suite, summarize_g06fr
+from genlc.g06g import run_g06g_suite, summarize_g06g
 from genlc.g07a import run_g07a_suite, summarize_g07a
 from genlc.g07b import run_g07b_suite, summarize_g07b
+from genlc.g07c import run_g07c_suite, summarize_g07c
 from genlc.g08a import run_g08a_suite, summarize_g08a
 from genlc.g08b import run_g08b_suite, summarize_g08b
+from genlc.g08c import run_g08c_suite, summarize_g08c
+from genlc.g09a import run_g09a_suite, summarize_g09a
 from genlc.geometry import spectrum
 from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
@@ -329,6 +336,34 @@ def run(params, stage, profile=None):
         data = run_g08b_suite(params.get("g08b", {}), profile_override=profile)
         write("artifacts/g08b/g08b_results.json", data)
         write("reports/g08b_material_screening.json", summarize_g08b(data))
+    if stage in ("g06er", "all"):
+        data = run_g06er_suite(params.get("g06er", {}), profile_override=profile)
+        write("artifacts/g06er/g06er_results.json", data)
+        write("reports/g06er_spin_phonon_tensors.json", summarize_g06er(data))
+    if stage in ("g06g", "all"):
+        data = run_g06g_suite(params.get("g06g", {}), profile_override=profile)
+        write("artifacts/g06g/g06g_results.json", data)
+        write("reports/g06g_advanced_spin_phonon.json", summarize_g06g(data))
+    if stage in ("g06fr", "all"):
+        data = run_g06fr_suite(params.get("g06fr", {}), profile_override=profile)
+        write("artifacts/g06fr/g06fr_results.json", data)
+        write("reports/g06fr_decoherence_budget.json", summarize_g06fr(data))
+    if stage in ("g07c", "all"):
+        data = run_g07c_suite(params.get("g07c", {}), profile_override=profile)
+        write("artifacts/g07c/g07c_results.json", data)
+        write("reports/g07c_independent_validation.json", summarize_g07c(data))
+    if stage in ("g08c", "all"):
+        data = run_g08c_suite(params.get("g08c", {}), profile_override=profile)
+        write("artifacts/g08c/g08c_results.json", data)
+        write("reports/g08c_geometry_vs_isotope.json", summarize_g08c(data))
+    if stage in ("g09a", "all"):
+        data = run_g09a_suite(params.get("g09a", {}), profile_override=profile)
+        write("artifacts/g09a/g09a_results.json", data)
+        write("reports/g09a_engineering_spec.json", summarize_g09a(data))
+    if stage in ("g05dr4", "all"):
+        data = run_g05dr4_suite(params.get("g05dr4", {}), profile_override=profile)
+        write("artifacts/g05dr4/g05dr4_results.json", data)
+        write("reports/g05dr4_quantum_closure.json", summarize_g05dr4(data))
 
 
 def main():
@@ -336,7 +371,7 @@ def main():
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument(
         "--stage",
-        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "g06cr", "g05dr2", "g06br2", "g07a", "g05dr3", "g06br3", "g06d", "g06e", "g06f", "g07b", "g08a", "g08b", "all"],
+        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "g06cr", "g05dr2", "g06br2", "g07a", "g05dr3", "g06br3", "g06d", "g06e", "g06f", "g07b", "g08a", "g08b", "g06er", "g06g", "g06fr", "g07c", "g08c", "g09a", "g05dr4", "all"],
         default="all",
     )
     parser.add_argument(

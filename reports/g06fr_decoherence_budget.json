@@ -1,0 +1,324 @@
+{
+  "milestone": "G06FR",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T20:15:51.310678+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "079dac61c5d6c2521cfcaba1d64f11a97e69147b",
+      "branch": "g06dr-g06g-material-validation",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "pycce_compat_shims": {
+    "scipy_isintlike": true,
+    "numpy2_unicode": true
+  },
+  "execution_metrics": {
+    "total_runtime_s": 14.059882599998673,
+    "peak_traced_mb": 62.364145278930664,
+    "rss_after_mb": 366.515625
+  },
+  "scientific_gates": {
+    "G06FR_1_channel_separation_complete": {
+      "status": "PASS",
+      "detail": "Separated 13C bath, P1 electron impurities, T1(T), external B-noise, shallow surface noise, T, and pulse sequence."
+    },
+    "G06FR_2_pycce_pulse_sequence_dd": {
+      "status": "PASS",
+      "detail": "Live PyCCE 1.1.1: Ramsey_FID=0.001 ms -> CPMG_16=1.377 ms."
+    },
+    "G06FR_3_0p3pct_discrepancy_preserved": {
+      "status": "UNRESOLVED_PRESERVED",
+      "detail": "Historical G06F +47.2% discrepancy kept explicitly visible: 2.649 ms vs 1.80 +/- 0.10 ms (+47.2%). Unmodeled rate = 178.1 s^-1 (diagnostic equivalent to ~0.028 ppm P1, NOT fitted!)."
+    }
+  },
+  "g06f_baseline_0p3pct_discrepancy": {
+    "t2_bath_only_ms": 3.538827554097179,
+    "t1_ref_300k_ms": 5.2708864260762285,
+    "t2_combined_bath_plus_2t1_ms": 2.649426527413758,
+    "exp_balasubramanian2009_ms": 1.8,
+    "exp_unc_ms": 0.1,
+    "rel_err_pct": 47.19036263409766,
+    "unmodeled_decoherence_rate_s_inv": 178.1153851439791,
+    "diagnostic_p1_equivalent_ppm_not_fitted": 0.028498461623036653,
+    "note": "Parameters are NEVER tuned to match the 0.3% 13C sample. Balasubramanian 2009 reports < 1e13 cm^-3 paramagnetic impurities (~0.00006 ppm), which alone gives < 1 s^-1 P1 rate \u2014 indicating the +47.2% gap may also reflect finite-realization variance, stretch-exponent fitting, CCE-2 vs CCE-3/4, or sample-specific surface/strain/magnetic noise."
+  },
+  "pulse_sequence_sweep_1p1pct": [
+    {
+      "sequence": "Ramsey_FID",
+      "n_pulses": 0,
+      "cce_order": 1,
+      "t2_bath_only_ms": 0.0012563603997488189,
+      "t2_with_t1_limit_ms": 0.0012562106855232168,
+      "stretch_n": 1.4075281499636274,
+      "fit_rmse": 0.025615808318158857,
+      "t2_fit_std_ms": 8.323876894651802e-05
+    },
+    {
+      "sequence": "Hahn_Echo",
+      "n_pulses": 1,
+      "cce_order": 2,
+      "t2_bath_only_ms": 0.7938510091254367,
+      "t2_with_t1_limit_ms": 0.7382564135035571,
+      "stretch_n": 1.107128035527047,
+      "fit_rmse": 0.10055634589292019,
+      "t2_fit_std_ms": 0.04467894296933661
+    },
+    {
+      "sequence": "CPMG_4",
+      "n_pulses": 4,
+      "cce_order": 2,
+      "t2_bath_only_ms": 0.7322729358129269,
+      "t2_with_t1_limit_ms": 0.6847102717428127,
+      "stretch_n": 0.37341610937856645,
+      "fit_rmse": 0.11769175167419511,
+      "t2_fit_std_ms": 0.1579351516699119
+    },
+    {
+      "sequence": "CPMG_8",
+      "n_pulses": 8,
+      "cce_order": 2,
+      "t2_bath_only_ms": 0.9625818617603086,
+      "t2_with_t1_limit_ms": 0.8820415912600081,
+      "stretch_n": 0.3824004734290442,
+      "fit_rmse": 0.1563410059695996,
+      "t2_fit_std_ms": 0.29042732165801965
+    },
+    {
+      "sequence": "CPMG_16",
+      "n_pulses": 16,
+      "cce_order": 2,
+      "t2_bath_only_ms": 1.3771709252066198,
+      "t2_with_t1_limit_ms": 1.2180461073819742,
+      "stretch_n": 0.3000000000000013,
+      "fit_rmse": 0.17929568628727313,
+      "t2_fit_std_ms": 0.6094758953284949
+    }
+  ],
+  "p1_impurity_sensitivity_0p3pct": [
+    {
+      "p1_ppm": 0.001,
+      "t2_p1_only_ms": 160.0,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 6.25,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 2.606269529728429,
+      "rel_err_vs_1p8ms_pct": 44.79275165157938,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 0.005,
+      "t2_p1_only_ms": 32.0,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 31.25,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 2.4468413296873224,
+      "rel_err_vs_1p8ms_pct": 35.93562942707346,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 0.01,
+      "t2_p1_only_ms": 16.0,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 62.5,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 2.2730363518850116,
+      "rel_err_vs_1p8ms_pct": 26.27979732694509,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 0.05,
+      "t2_p1_only_ms": 3.1999999999999997,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 312.5,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 1.4494010392284604,
+      "rel_err_vs_1p8ms_pct": -19.477720042863314,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 0.1,
+      "t2_p1_only_ms": 1.5999999999999999,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 625.0,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 0.9975657695256022,
+      "rel_err_vs_1p8ms_pct": -44.57967947079988,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 0.5,
+      "t2_p1_only_ms": 0.32,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 3125.0,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 0.2855152269117815,
+      "rel_err_vs_1p8ms_pct": -84.13804294934548,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 1.0,
+      "t2_p1_only_ms": 0.16,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 6250.0,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 0.1508878200763747,
+      "rel_err_vs_1p8ms_pct": -91.6173433290903,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    },
+    {
+      "p1_ppm": 10.0,
+      "t2_p1_only_ms": 0.016,
+      "rate_13c_s_inv": 282.5794658579001,
+      "rate_p1_s_inv": 62500.0,
+      "rate_2t1_s_inv": 94.86070455367633,
+      "t2_total_0p3pct_300k_ms": 0.015903955334214973,
+      "rel_err_vs_1p8ms_pct": -99.11644692587693,
+      "note": "Independent literature scaling (Bauch 2020); NOT tuned to fit Balasubramanian 2009."
+    }
+  ],
+  "surface_noise_depth_sensitivity": [
+    {
+      "depth_nm": 5.0,
+      "regime": "shallow_surface_sensitive",
+      "t2_surface_only_ms": 0.01,
+      "rate_surface_s_inv": 100000.0,
+      "t2_total_0p3pct_300k_ms": 0.009962397908357616
+    },
+    {
+      "depth_nm": 10.0,
+      "regime": "shallow_surface_sensitive",
+      "t2_surface_only_ms": 0.16,
+      "rate_surface_s_inv": 6250.0,
+      "t2_total_0p3pct_300k_ms": 0.1508878200763747
+    },
+    {
+      "depth_nm": 20.0,
+      "regime": "shallow_surface_sensitive",
+      "t2_surface_only_ms": 2.56,
+      "rate_surface_s_inv": 390.625,
+      "t2_total_0p3pct_300k_ms": 1.3019728514237128
+    },
+    {
+      "depth_nm": 50.0,
+      "regime": "shallow_surface_sensitive",
+      "t2_surface_only_ms": 100.0,
+      "rate_surface_s_inv": 10.0,
+      "t2_total_0p3pct_300k_ms": 2.5810436716918206
+    },
+    {
+      "depth_nm": 100.0,
+      "regime": "shallow_surface_sensitive",
+      "t2_surface_only_ms": 1600.0,
+      "rate_surface_s_inv": 0.625,
+      "t2_total_0p3pct_300k_ms": 2.645046616992941
+    },
+    {
+      "depth_nm": 10000.0,
+      "regime": "bulk_negligible",
+      "t2_surface_only_ms": 1000000000.0,
+      "rate_surface_s_inv": 1e-06,
+      "t2_total_0p3pct_300k_ms": 2.649426520394297
+    }
+  ],
+  "external_b_noise_t2star": [
+    {
+      "db_rms_nt": 1.0,
+      "t2star_b_noise_only_ms": 8.031381593936219,
+      "rate_b_noise_s_inv": 124.51157852529519
+    },
+    {
+      "db_rms_nt": 10.0,
+      "t2star_b_noise_only_ms": 0.8031381593936219,
+      "rate_b_noise_s_inv": 1245.115785252952
+    },
+    {
+      "db_rms_nt": 100.0,
+      "t2star_b_noise_only_ms": 0.08031381593936218,
+      "rate_b_noise_s_inv": 12451.15785252952
+    },
+    {
+      "db_rms_nt": 1000.0,
+      "t2star_b_noise_only_ms": 0.008031381593936219,
+      "rate_b_noise_s_inv": 124511.5785252952
+    }
+  ],
+  "temperature_decoherence_budget": [
+    {
+      "temperature_k": 4.0,
+      "t1_jarmola_ref_ms": 99.99999977472,
+      "t2_0p3pct_bath_plus_2t1_ms": 3.4772997334064026,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.4907192887861292,
+      "t1_limited_fraction_0p3pct": 0.01738649870620032,
+      "t1_limited_fraction_1p1pct": 0.002453596449458108
+    },
+    {
+      "temperature_k": 77.0,
+      "t1_jarmola_ref_ms": 99.07958103049897,
+      "t2_0p3pct_bath_plus_2t1_ms": 3.4767381873090626,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.4907081040006756,
+      "t1_limited_fraction_0p3pct": 0.017545180102441302,
+      "t1_limited_fraction_1p1pct": 0.002476333160157512
+    },
+    {
+      "temperature_k": 150.0,
+      "t1_jarmola_ref_ms": 53.339029461116034,
+      "t2_0p3pct_bath_plus_2t1_ms": 3.4252034003217324,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.48966826209031394,
+      "t1_limited_fraction_0p3pct": 0.03210785268242173,
+      "t1_limited_fraction_1p1pct": 0.004590149718109142
+    },
+    {
+      "temperature_k": 250.0,
+      "t1_jarmola_ref_ms": 9.865771059191898,
+      "t2_0p3pct_bath_plus_2t1_ms": 3.000662469747565,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.4799604039626034,
+      "t1_limited_fraction_0p3pct": 0.15207440207888567,
+      "t1_limited_fraction_1p1pct": 0.024324525730577657
+    },
+    {
+      "temperature_k": 300.0,
+      "t1_jarmola_ref_ms": 5.2708864260762285,
+      "t2_0p3pct_bath_plus_2t1_ms": 2.649426527413758,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.4699942435442452,
+      "t1_limited_fraction_0p3pct": 0.2513264670536691,
+      "t1_limited_fraction_1p1pct": 0.04458398507877924
+    },
+    {
+      "temperature_k": 350.0,
+      "t1_jarmola_ref_ms": 3.118475779451577,
+      "t2_0p3pct_bath_plus_2t1_ms": 2.2577736030127795,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.45596315419406835,
+      "t1_limited_fraction_0p3pct": 0.3619995412325821,
+      "t1_limited_fraction_1p1pct": 0.07310673329556133
+    },
+    {
+      "temperature_k": 450.0,
+      "t1_jarmola_ref_ms": 1.2902732646078574,
+      "t2_0p3pct_bath_plus_2t1_ms": 1.4923273259467889,
+      "t2_1p1pct_bath_plus_2t1_ms": 0.41316513686979195,
+      "t1_limited_fraction_0p3pct": 0.578298941348808,
+      "t1_limited_fraction_1p1pct": 0.16010760983851044
+    }
+  ],
+  "independent_sources": {
+    "p1_scaling": "Bauch et al., PRB 102, 134210 (2020), DOI: 10.1103/PhysRevB.102.134210 (literature scaling, 160 us*ppm/[P1])",
+    "surface_noise": "Myers et al., PRL 113, 027602 (2014), DOI: 10.1103/PhysRevLett.113.027602 (d^-4 shallow proxy)",
+    "t1_ref": "Jarmola et al., PRL 108, 197601 (2012), DOI: 10.1103/PhysRevLett.108.197601 (phenomenological reference)"
+  }
+}

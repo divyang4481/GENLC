@@ -1,0 +1,55 @@
+{
+  "schema_version": "3.0",
+  "preregistered_criteria": {
+    "lattice_a0_rel_tol_pct": 1.0,
+    "bulk_modulus_b0_rel_tol_pct": 5.0,
+    "gamma_phonon_rel_tol_pct": 5.0,
+    "zfs_D_pyzfs_pseudo_rel_tol_pct": 15.0,
+    "local_mode_orbach_rel_tol_pct": 25.0,
+    "ramsey_t2star_nat_rel_tol_pct": 40.0,
+    "hahn_echo_t2_0p3pct_rel_tol_pct": 45.0
+  },
+  "splits": {
+    "calibration": [
+      {
+        "path": "data/experimental/calibration/diamond_nv_calibration.yaml",
+        "sha256": "bfaa01dbfb700c35579f4a83de2fa8b5e7a9986daf2ab364b990ce1af3223301",
+        "n_records": 6
+      }
+    ],
+    "validation_and_consistency": [
+      {
+        "path": "data/experimental/validation/diamond_nv_g07b_validation.yaml",
+        "sha256": "00f002b64a98700c81f78c3588cec76132670e8f694475200733b672ad662f3e",
+        "n_records": 7
+      },
+      {
+        "path": "data/experimental/validation/diamond_nv_g07c_validation.yaml",
+        "sha256": "9298b92e15e3032d8d343d919a56bea01b796144d9278be683f7cdce50585836",
+        "n_records": 6
+      },
+      {
+        "path": "data/experimental/validation/diamond_nv_validation.yaml",
+        "sha256": "64a53c785c75d353a23e8ac3d40e26a5767abea029ed79a69148280f0805493c",
+        "n_records": 8
+      }
+    ],
+    "blind_validation": [
+      {
+        "path": "data/experimental/blind/diamond_nv_blind.yaml",
+        "sha256": "b420edcd8ef29b310c33ffe3f9b8dba9db3118ab55bf54e42cdf2f24f3db4361",
+        "n_records": 1
+      }
+    ]
+  },
+  "role_counts": {
+    "CALIBRATION": 6,
+    "INTERNAL_CONSISTENCY": 1,
+    "ANALYTICAL_VERIFICATION": 1,
+    "INDEPENDENT_VALIDATION": 16,
+    "BLIND_VALIDATION": 0,
+    "DATA_UNAVAILABLE": 4
+  },
+  "leakage_errors": [],
+  "doi_verification_policy": "DOI resolution confirms bibliographic existence only \u2014 NOT physical data accuracy or interpretation."
+}
