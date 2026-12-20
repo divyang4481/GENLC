@@ -1,0 +1,275 @@
+{
+  "milestone": "G05DR5",
+  "profile": "standard",
+  "status": "SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T16:05:34.280782+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "physical_settings": {
+    "omega_e": 1.15,
+    "omega_n": 1.0,
+    "g_en": 0.25,
+    "kappa_ref": 0.35,
+    "target_omega_p": 1.1,
+    "g_e": 0.4,
+    "g_n": 0.12,
+    "gamma_ph": 0.05,
+    "gamma_phi": 0.02
+  },
+  "tolerance": 0.01,
+  "points": {
+    "4,4": {
+      "n_modes": 4,
+      "n_ph_max": 4,
+      "dim_phonon": 70,
+      "dim_hilbert": 280,
+      "dim_liouville": 78400,
+      "est_dense_liouvillian_mb": 93789.0625,
+      "est_matrix_free_mb": 7.177734375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 4,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "4f78af174f72a5cf08c3cdcd80fcc48f7baaac00a2f2ba4776bfe267edcb011d",
+      "est_working_set_mb": 14.35546875,
+      "available_mb_at_start": 5519.828125,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2924765318999006,
+      "bell_c_trapz_mean": 0.06519270103871128,
+      "max_trace_error": 9.992007221626409e-16,
+      "projected_s": 74.31528000743128,
+      "runtime_s": 74.64916329999687,
+      "rss_after_mb": 229.97265625
+    },
+    "5,4": {
+      "n_modes": 5,
+      "n_ph_max": 4,
+      "dim_phonon": 126,
+      "dim_hilbert": 504,
+      "dim_liouville": 254016,
+      "est_dense_liouvillian_mb": 984560.0625,
+      "est_matrix_free_mb": 23.255859375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 5,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "67f29c3025958d0f0b3bb8cee13b86381518cac42b5d59f62e6bcea46f2f19cf",
+      "est_working_set_mb": 46.51171875,
+      "available_mb_at_start": 5668.640625,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.28040870074468194,
+      "bell_c_trapz_mean": 0.06595519474656504,
+      "max_trace_error": 5.551115123125783e-16,
+      "projected_s": 219.97931999503635,
+      "runtime_s": 328.0841847999982,
+      "rss_after_mb": 225.9140625
+    },
+    "6,4": {
+      "n_modes": 6,
+      "n_ph_max": 4,
+      "dim_phonon": 210,
+      "dim_hilbert": 840,
+      "dim_liouville": 705600,
+      "est_dense_liouvillian_mb": 7596914.0625,
+      "est_matrix_free_mb": 64.599609375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 6,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "f7a07ac7ae8eff568203f03e403d362ea88f28586190d64979e4f083b2c66424",
+      "est_working_set_mb": 129.19921875,
+      "available_mb_at_start": 5115.25,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.27813194730647367,
+      "bell_c_trapz_mean": 0.06575457521181512,
+      "max_trace_error": 6.661338147750939e-16,
+      "projected_s": 1236.1967999953777,
+      "runtime_s": 897.4261662999925,
+      "rss_after_mb": 222.51953125
+    },
+    "5,5": {
+      "n_modes": 5,
+      "n_ph_max": 5,
+      "dim_phonon": 252,
+      "dim_hilbert": 1008,
+      "dim_liouville": 1016064,
+      "est_dense_liouvillian_mb": 15752961.0,
+      "est_matrix_free_mb": 93.0234375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 5,
+        "N_ph": 5,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "e9ca4d713140b6102591bf46589eb8474c88a73b6110f39e445eedd9c05afef0",
+      "est_working_set_mb": 186.046875,
+      "available_mb_at_start": 5533.484375,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2799333328349372,
+      "bell_c_trapz_mean": 0.0667791798979464,
+      "max_trace_error": 6.661338147750939e-16,
+      "projected_s": 1353.5854799905792,
+      "runtime_s": 1201.3891920000024,
+      "rss_after_mb": 253.86328125
+    }
+  },
+  "substep_check": {
+    "sub10": 0.2924765318999006,
+    "sub20": 0.29247653062665957
+  },
+  "scientific_gates": {
+    "G05DR5_1_time_step": {
+      "status": "PASS",
+      "sub10_vs_sub20_abs_diff": 1.2732410126226057e-09
+    },
+    "G05DR5_2_frontier": {
+      "status": "UNRESOLVED",
+      "comparisons": [
+        {
+          "from": [
+            4,
+            4
+          ],
+          "to": [
+            5,
+            4
+          ],
+          "delta_p_e_trapz": 0.012067831155218645,
+          "delta_bell_c_trapz": 0.0007624937078537647,
+          "classification": "UNRESOLVED_EXCEEDS_TOL"
+        },
+        {
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            6,
+            4
+          ],
+          "delta_p_e_trapz": 0.0022767534382082677,
+          "delta_bell_c_trapz": 0.000200619534749924,
+          "classification": "CONVERGED"
+        },
+        {
+          "from": [
+            5,
+            4
+          ],
+          "to": [
+            5,
+            5
+          ],
+          "delta_p_e_trapz": 0.0004753679097447283,
+          "delta_bell_c_trapz": 0.0008239851513813651,
+          "classification": "CONVERGED"
+        }
+      ]
+    },
+    "G05DR5_3_mcwf_cross_check": {
+      "status": "PASS",
+      "detail": {
+        "mcwf_p_e": 0.2810673860323134,
+        "mcwf_ci95_hw": 0.0033985157205972776,
+        "deterministic_p_e": 0.28040870074468194,
+        "difference": 0.0006586852876314664,
+        "z": 0.3798785322466542
+      }
+    }
+  },
+  "interpretation": "Preregistered all-pairs gate is UNRESOLVED because [4,4] is under-resolved; point(s) [[5, 4]] pass both the M+1 and N_ph+1 refinements within tol, i.e. the frontier closes at the first such point (one-step criterion; two-step confirmation not run).",
+  "notes": "Dimensionless hbar=1 synthetic model (G04-G05 lineage); not physical units. Historical G05D* reports untouched.",
+  "execution_metrics": {
+    "total_runtime_s": 0.27196769999864046,
+    "rss_after_mb": 227.12890625
+  }
+}

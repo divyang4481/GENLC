@@ -40,3 +40,10 @@ __pycache__/
 !/data/raw/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+# AUDIT05-G10A package: logs, QE scratch/output tree, superseded (wrong-frame) checkpoints
+/artifacts/*_run.log
+/artifacts/g06h/qe_work/
+/artifacts/g06h/campaign_stdout.log
+/artifacts/g08d/checkpoints_smoketest/
+/artifacts/g08d/checkpoints_standard/
+/artifacts/g06fr2/realizations_standard.jsonl

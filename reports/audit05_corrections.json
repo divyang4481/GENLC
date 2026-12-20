@@ -1,0 +1,527 @@
+{
+  "milestone": "AUDIT05",
+  "status": "COMPLETE_WITH_CORRECTIONS",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T15:57:46.386703+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "interface_scan": {
+    "n_chains_checked": 43,
+    "n_unresolved": 1,
+    "unresolved": [
+      {
+        "file": "src/genlc/g07c.py",
+        "line": 137,
+        "report": "reports/g06br_convergence.json",
+        "path": [
+          "phonons",
+          "ph54",
+          "gamma_optical_cm1"
+        ],
+        "detail": "missing 'ph54' at depth 1; available: ['band_labels', 'best_summary', 'best_supercell_n_atoms', 'displacement_sweep', 'supercell_16_refined', 'supercell_54']"
+      }
+    ]
+  },
+  "corrections": [
+    {
+      "id": "C1",
+      "severity": "HIGH",
+      "area": "report-interface",
+      "target": "src/genlc/g07c.py VAL-G07B-DIAMOND-GAMMA-PHONON",
+      "finding": "Lookup br['phonons']['ph54']['gamma_optical_cm1'] does not exist in g06br_convergence.json, so a computed value was reported as DATA_UNAVAILABLE.",
+      "evidence": {
+        "file": "src/genlc/g07c.py",
+        "line": 137,
+        "report": "reports/g06br_convergence.json",
+        "path": [
+          "phonons",
+          "ph54",
+          "gamma_optical_cm1"
+        ],
+        "detail": "missing 'ph54' at depth 1; available: ['band_labels', 'best_summary', 'best_supercell_n_atoms', 'displacement_sweep', 'supercell_16_refined', 'supercell_54']"
+      },
+      "corrected": {
+        "status": "PASS",
+        "predicted": 1291.4609477180165,
+        "rel_err_pct": -3.0798538297923796
+      },
+      "status": "CORRECTED_IN_LEDGER"
+    },
+    {
+      "id": "C2",
+      "severity": "HIGH",
+      "area": "validation-provenance",
+      "target": "src/genlc/g07c.py VAL-G07C-14N-HF-GIPAW",
+      "finding": "Experimental 14N A_iso = -2.33 +/- 0.02 MHz is hard-coded without a frozen record; the frozen CAL-14N-HF record gives A_iso = -2.513 MHz and is a CALIBRATION record (role leak). G06DR itself used -2.513 MHz. The 35% tolerance is not part of PREREGISTERED_CRITERIA.",
+      "corrected": {
+        "A_par_mhz": -2.14,
+        "A_perp_mhz": -2.6999999999999997,
+        "A_iso_mhz": -2.513333333333333,
+        "record": "CAL-14N-HF",
+        "pred_mhz": -2.3049395,
+        "rel_err_pct": -8.291531830238716,
+        "pred_dip_par_mhz": null,
+        "exp_dip_par_mhz": 0.3733333333333331
+      },
+      "status": "RECLASSIFIED_CONSISTENCY_ONLY"
+    },
+    {
+      "id": "C3",
+      "severity": "MEDIUM",
+      "area": "experimental-design",
+      "target": "src/genlc/g08c.py _run_pycce_spatial_shell",
+      "finding": "G08C described its arms as matched at 'EXACT' 13C count, but occupation was Bernoulli per site: counts matched only in expectation (continuous r^3 volume rule; expectation bias <= 0.41%), while each realization's count fluctuates with binomial SD ~5% (e.g. 362.6 +/- 18.9 spins at 1.1%). This count noise is comparable to the 10% effect size being tested.",
+      "evidence": {
+        "rows": [
+          {
+            "arm": "A_natural_1p1pct",
+            "n_candidate_sites": 32966,
+            "expected_13c_count": 362.626,
+            "uniform_target_count": 362.626,
+            "count_mismatch_pct": 0.0,
+            "binomial_sd_of_count": 18.93771670503073,
+            "effective_bulk_concentration_pct": 1.0999999999999999
+          },
+          {
+            "arm": "B_random_0p3pct",
+            "n_candidate_sites": 84326,
+            "expected_13c_count": 252.97799999999992,
+            "uniform_target_count": 252.978,
+            "count_mismatch_pct": -3.3704562567184506e-14,
+            "binomial_sd_of_count": 15.881406297932182,
+            "effective_bulk_concentration_pct": 0.2999999999999999
+          },
+          {
+            "arm": "B_random_0p186pct",
+            "n_candidate_sites": 126090,
+            "expected_13c_count": 234.52740000000006,
+            "uniform_target_count": 234.5274,
+            "count_mismatch_pct": 2.4237431899559716e-14,
+            "binomial_sd_of_count": 15.300038530539723,
+            "effective_bulk_concentration_pct": 0.18600000000000005
+          },
+          {
+            "arm": "C_shell_1p1pct_R10A",
+            "n_candidate_sites": 32966,
+            "expected_13c_count": 363.12694447761197,
+            "uniform_target_count": 362.626,
+            "count_mismatch_pct": 0.13814356323374355,
+            "binomial_sd_of_count": 18.948320102117314,
+            "effective_bulk_concentration_pct": 1.1015195791955712
+          },
+          {
+            "arm": "C_shell_1p1pct_R15A",
+            "n_candidate_sites": 32966,
+            "expected_13c_count": 364.12847531645576,
+            "uniform_target_count": 362.626,
+            "count_mismatch_pct": 0.41433193330202095,
+            "binomial_sd_of_count": 18.96804836059127,
+            "effective_bulk_concentration_pct": 1.104557651266322
+          },
+          {
+            "arm": "C_shell_0p3pct_R15A",
+            "n_candidate_sites": 84326,
+            "expected_13c_count": 253.29335729035512,
+            "uniform_target_count": 252.978,
+            "count_mismatch_pct": 0.12465799016321949,
+            "binomial_sd_of_count": 15.890597632579762,
+            "effective_bulk_concentration_pct": 0.30037397397048965
+          }
+        ],
+        "max_abs_mismatch_pct": 0.41433193330202095
+      },
+      "status": "SUPERSEDED_BY_T-G08D (exact-count design)"
+    },
+    {
+      "id": "C4",
+      "severity": "HIGH",
+      "area": "statistics",
+      "target": "reports/g08c_geometry_vs_isotope.json",
+      "finding": "n=6 realizations/arm; achieved power to detect a 10% T2 gain is far below 0.8, so the G08C 'honest null' is inconclusive rather than evidence of no effect (no equivalence test was run).",
+      "evidence": {
+        "effect_rel": 0.1,
+        "alpha_familywise": 0.05,
+        "target_power": 0.8,
+        "arms": {
+          "A_natural_1p1pct": {
+            "sd_log_t2": 0.23143990947322024,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 124,
+            "achieved_power_for_10pct": 0.0464108780739808
+          },
+          "B_random_0p3pct": {
+            "sd_log_t2": 0.2670365312655806,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 165,
+            "achieved_power_for_10pct": 0.037884637087156434
+          },
+          "B_random_0p186pct": {
+            "sd_log_t2": 0.11071933208771954,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 29,
+            "achieved_power_for_10pct": 0.1832672288321462
+          },
+          "C_shell_1p1pct_R10A": {
+            "sd_log_t2": 0.1432393263082516,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 48,
+            "achieved_power_for_10pct": 0.1072126674617982
+          },
+          "C_shell_1p1pct_R15A": {
+            "sd_log_t2": 0.13390324062995917,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 42,
+            "achieved_power_for_10pct": 0.12279374455229275
+          },
+          "C_shell_0p3pct_R15A": {
+            "sd_log_t2": 0.16616742815589122,
+            "n_per_arm_used": 6,
+            "n_per_arm_required": 64,
+            "achieved_power_for_10pct": 0.08068010246195184
+          }
+        }
+      },
+      "status": "SUPERSEDED_BY_T-G08D (powered + TOST + confirmation set)"
+    },
+    {
+      "id": "C5",
+      "severity": "MEDIUM",
+      "area": "model-assumption",
+      "target": "src/genlc/g08c.py _sobol_saltelli_sensitivity",
+      "finding": "Sobol S_T(R_dep)=0.003 is produced by a hard-coded proxy T2 *= (1 + 0.015 R_dep), not by simulation. It is an input assumption and must not be cited as evidence that geometry is irrelevant.",
+      "status": "RELABELED_MODEL_ASSUMPTION"
+    },
+    {
+      "id": "C6",
+      "severity": "LOW",
+      "area": "documentation",
+      "target": "research/experiments/G06FR_TO_G09A.md",
+      "finding": "Document states G07C '5 PASS, 1 UNRESOLVED, 2 DATA_UNAVAILABLE'; report says '6 PASS, 1 UNRESOLVED, 1 DATA_UNAVAILABLE'.",
+      "evidence": {
+        "report_detail": "6 PASS, 1 UNRESOLVED, 1 DATA_UNAVAILABLE (strict separated uncertainties).",
+        "issues": []
+      },
+      "status": "DOC_CORRECTED"
+    },
+    {
+      "id": "C7",
+      "severity": "MEDIUM",
+      "area": "validation-provenance",
+      "target": "src/genlc/g07c.py",
+      "finding": "Experimental reference values are hard-coded in code instead of being read from frozen YAML records; values are cross-checked here.",
+      "evidence": {
+        "rows": [
+          {
+            "id": "VAL-G07B-DIAMOND-LATTICE-A0",
+            "hardcoded": 3.567,
+            "frozen": 3.567,
+            "unit_scale": 1.0,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_g07b_validation.yaml"
+          },
+          {
+            "id": "VAL-G07B-DIAMOND-BULK-MODULUS",
+            "hardcoded": 442.0,
+            "frozen": 442.0,
+            "unit_scale": 1.0,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_g07b_validation.yaml"
+          },
+          {
+            "id": "VAL-G07B-NV-ZFS-INDEP",
+            "hardcoded": 2870.0,
+            "frozen": 2870.0,
+            "unit_scale": 1.0,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_g07b_validation.yaml"
+          },
+          {
+            "id": "VAL-G07C-14N-HF-GIPAW",
+            "hardcoded": -2.33,
+            "frozen": null,
+            "status": "NO_FROZEN_RECORD"
+          },
+          {
+            "id": "VAL-G07C-T1-LOCAL-MODE-ENERGY",
+            "hardcoded": 73.0,
+            "frozen": 73.0,
+            "unit_scale": 1.0,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_g07c_validation.yaml"
+          },
+          {
+            "id": "VAL-G07C-RAMSEY-NAT-1P1PCT",
+            "hardcoded": 1.5,
+            "frozen": 1.5,
+            "unit_scale": 1.0,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_g07c_validation.yaml"
+          },
+          {
+            "id": "VAL-COHERENCE-T2-ISO-REF",
+            "hardcoded": 1.8,
+            "frozen": 0.0018,
+            "unit_scale": 0.001,
+            "status": "MATCH",
+            "file": "data/experimental/validation/diamond_nv_validation.yaml"
+          }
+        ],
+        "n_mismatch_or_missing": 1
+      },
+      "status": "CHECKED"
+    },
+    {
+      "id": "C8",
+      "severity": "MEDIUM",
+      "area": "physics-validation",
+      "target": "reports/g06dr_gipaw_hyperfine.json",
+      "finding": "G06DR_3 PASS cites only 14N A_iso; the computed 14N dipolar anisotropy (largest |principal| value) does not reproduce experiment (A_par - A_iso).",
+      "evidence": {
+        "pred_dip_major_mhz": -0.046923000000000006,
+        "exp_dip_par_mhz": 0.3733333333333331,
+        "pred_principal_values_mhz": [
+          0.023461499999999993,
+          0.023461500000000003,
+          -0.046923000000000006
+        ]
+      },
+      "status": "FLAGGED_UNRESOLVED"
+    },
+    {
+      "id": "C10",
+      "severity": "MEDIUM",
+      "area": "reproducibility",
+      "target": ".gitattributes / data/experimental",
+      "finding": "Freeze manifests hash raw file bytes, but the raw bytes depend on the git line-ending checkout (core.autocrlf) and the committed manifests themselves mix CRLF and LF hashes (11 CRLF, 3 LF) of identical content; the test suite could silently rewrite FREEZE_MANIFEST.json.",
+      "evidence": {
+        "n_entries": 14,
+        "n_mismatch": 3,
+        "n_content_mismatch": 0,
+        "frozen_eol_counts": {
+          "LF": 3,
+          "CRLF": 11
+        },
+        "mismatches": [
+          {
+            "manifest": "data/experimental/FREEZE_MANIFEST.json",
+            "path": "data/experimental/validation/diamond_nv_g07c_validation.yaml",
+            "match": false,
+            "content_match": true,
+            "frozen_eol": "LF"
+          },
+          {
+            "manifest": "data/experimental/FREEZE_MANIFEST_G07B.json",
+            "path": "data/experimental/validation/diamond_nv_g07b_validation.yaml",
+            "match": false,
+            "content_match": true,
+            "frozen_eol": "LF"
+          },
+          {
+            "manifest": "data/experimental/FREEZE_MANIFEST_G07C.json",
+            "path": "data/experimental/validation/diamond_nv_g07c_validation.yaml",
+            "match": false,
+            "content_match": true,
+            "frozen_eol": "LF"
+          }
+        ]
+      },
+      "resolution": "Committed manifests mix CRLF- and LF-byte hashes of the same YAML content, so no single checkout can match every raw hash. Integrity is verified on line-ending-normalized content; frozen YAML pinned to eol=crlf (majority convention); historical manifests left untouched.",
+      "status": "CONTENT_VERIFIED_EOL_MIXED"
+    },
+    {
+      "id": "C11",
+      "severity": "HIGH",
+      "area": "report-interface / reproducibility",
+      "target": "src/genlc/g06dr.py run_g06dr_suite + dvc stage g06dr",
+      "finding": "The committed g06dr report was produced by scripts/assemble_g06dr_report.py (1/(2S)-scaled, 'diamond_nv' schema). The DVC stage command only ran run_g06dr_suite, which stores RAW qe-gipaw values (2x too large for S=1) under a different schema, so 'dvc repro g06dr' would silently double all hyperfine constants and break the G07C lookup (diamond_nv missing). It also labels Felton/Doherty values as 'independent' although they are CALIBRATION records.",
+      "fix": "New canonical genlc.gipaw_normalization.scale_gipaw_hyperfine used by T-G06DR2/T-G06H; dvc stage g06dr now runs the assembly script after the suite. Historical report untouched.",
+      "status": "FIXED_FORWARD"
+    },
+    {
+      "id": "C12",
+      "severity": "HIGH",
+      "area": "physics-implementation",
+      "target": "src/genlc/g06f.py, g06fr.py, g08c.py (PyCCE set-up)",
+      "finding": "Bath coordinates were generated with BathCell.zdir=[111] (z := NV axis) but the field was then given as B*(1,1,1)/sqrt(3) in that rotated frame, i.e. 54.74 deg off the NV axis, while reports describe 'B || [111]'. With no D term on the centre, the electron states are pinned to z while nuclei precess about the tilted field: this strongly enhances ESEEM and changes T2/T2* (G06F, G06FR, G08C, G07C coherence records).",
+      "evidence": {
+        "report_fields": [
+          {
+            "source": "g06f.ramsey_t2star.c_0p3pct",
+            "b_vec_g": [
+              173.20508075688775,
+              173.20508075688775,
+              173.20508075688775
+            ],
+            "angle_to_nv_axis_deg": 54.735610317245346
+          },
+          {
+            "source": "g06f.ramsey_t2star.c_1p1pct",
+            "b_vec_g": [
+              173.20508075688775,
+              173.20508075688775,
+              173.20508075688775
+            ],
+            "angle_to_nv_axis_deg": 54.735610317245346
+          }
+        ],
+        "modules_with_zdir_111": [
+          "src/genlc/g06f.py",
+          "src/genlc/g08c.py"
+        ],
+        "pycce_semantics": "pycce/bath/cell.py zdir setter: cell = inv(rotmatrix([0,0,1], cell@zdir)) @ cell -> generated coordinates have z || zdir."
+      },
+      "fix": "T-G08D/T-G06FR2 rebuilt in an explicit NV frame with B along z (frame_version nv_frame_v2); historical reports untouched and flagged.",
+      "status": "FIXED_FORWARD_HISTORICAL_FLAGGED"
+    },
+    {
+      "id": "C9",
+      "severity": "LOW",
+      "area": "statistics",
+      "target": "src/genlc/g08c.py",
+      "finding": "Realizations whose stretched-exponential fit is non-finite are dropped silently (no failure count). T-G08D records every realization and uses an intention-to-analyse fallback (1/e crossing).",
+      "status": "SUPERSEDED_BY_T-G08D"
+    }
+  ],
+  "g07c_corrected_counts": {
+    "original": {
+      "DATA_UNAVAILABLE": 1,
+      "PASS": 6,
+      "UNRESOLVED": 1
+    },
+    "corrected": {
+      "CONSISTENCY_ONLY_NOT_INDEPENDENT": 1,
+      "PASS": 6,
+      "UNRESOLVED": 1
+    }
+  },
+  "g07c_corrected_evaluations": [
+    {
+      "id": "VAL-G07B-DIAMOND-LATTICE-A0",
+      "category": "crystal_structure",
+      "predicted": 3.5729957052351637,
+      "experimental": 3.567,
+      "exp_uncertainty": 0.001,
+      "numerical_uncertainty": 1e-05,
+      "model_uncertainty_source": "PBE GGA functional + zero-point neglect",
+      "unit": "A",
+      "rel_err_pct": 0.1680881759227242,
+      "preregistered_tol_pct": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-DIAMOND-BULK-MODULUS",
+      "category": "elastic_properties",
+      "predicted": 433.99266463812484,
+      "experimental": 442.0,
+      "exp_uncertainty": 3.0,
+      "numerical_uncertainty": 0.04,
+      "model_uncertainty_source": "PBE GGA slight bond underbinding",
+      "unit": "GPa",
+      "rel_err_pct": -1.8116143352658742,
+      "preregistered_tol_pct": 5.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-DIAMOND-GAMMA-PHONON",
+      "category": "lattice_dynamics",
+      "status": "PASS",
+      "unit": "cm^-1",
+      "predicted": 1291.4609477180165,
+      "experimental": 1332.5,
+      "rel_err_pct": -3.0798538297923796,
+      "preregistered_tol_pct": 5.0,
+      "audit": "C1 interface fix: phonons.best_summary.optical_gamma_mean_cm_inv"
+    },
+    {
+      "id": "VAL-G07B-NV-ZFS-INDEP",
+      "category": "zero_field_splitting",
+      "predicted": 2748.4254306229022,
+      "experimental": 2870.0,
+      "exp_uncertainty": 1.0,
+      "numerical_uncertainty": 2.22,
+      "model_uncertainty_source": "PyZFS pseudo-wfc (no PAW core reconstruction) + PBE GGA + finite supercell",
+      "unit": "MHz",
+      "rel_err_pct": -4.236047713487727,
+      "preregistered_tol_pct": 15.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07C-14N-HF-GIPAW",
+      "category": "hyperfine_magnitude",
+      "predicted": -2.3049395,
+      "experimental": -2.513333333333333,
+      "exp_uncertainty": 0.014907119849998597,
+      "numerical_uncertainty": 0.05,
+      "model_uncertainty_source": "PBE PAW GIPAW core polarization + finite supercell",
+      "unit": "MHz",
+      "rel_err_pct": -8.291531830238716,
+      "preregistered_tol_pct": 35.0,
+      "status": "CONSISTENCY_ONLY_NOT_INDEPENDENT",
+      "role": "CALIBRATION_OVERLAP",
+      "audit": "C2: -2.33 MHz was unsourced; frozen record CAL-14N-HF gives A_iso=-2.513 MHz and is a CALIBRATION record; 35% tol was not in PREREGISTERED_CRITERIA."
+    },
+    {
+      "id": "VAL-G07C-T1-LOCAL-MODE-ENERGY",
+      "category": "spin_lattice_relaxation",
+      "predicted": 70.0,
+      "experimental": 73.0,
+      "exp_uncertainty": 4.0,
+      "numerical_uncertainty": 4.0,
+      "model_uncertainty_source": "Embedded 63-atom bulk FC approximation + Gaussian broadening (4 meV)",
+      "unit": "meV",
+      "rel_err_pct": -4.109589041095891,
+      "preregistered_tol_pct": 25.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07C-RAMSEY-NAT-1P1PCT",
+      "category": "ramsey_coherence",
+      "predicted": 1.240925548199141,
+      "experimental": 1.5,
+      "exp_uncertainty": 0.5,
+      "numerical_uncertainty": 0.04397804055695228,
+      "model_uncertainty_source": "CCE-1 random realizations; omits P1/strain",
+      "unit": "us",
+      "rel_err_pct": -17.271630120057264,
+      "preregistered_tol_pct": 40.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-COHERENCE-T2-ISO-REF",
+      "category": "hahn_echo_coherence",
+      "predicted": 2.6493145311187187,
+      "experimental": 1.8,
+      "exp_uncertainty": 0.1,
+      "numerical_uncertainty": 0.1,
+      "model_uncertainty_source": "Omits P1/surface/external noise; uses phenomenological T1=5.27 ms (+47.2% gap preserved)",
+      "unit": "ms",
+      "rel_err_pct": 47.184140617706596,
+      "preregistered_tol_pct": 45.0,
+      "status": "UNRESOLVED"
+    }
+  ],
+  "downstream_gate": {
+    "geometry_or_material_superiority_claims": "BLOCKED_UNTIL_T-G08D",
+    "rule": "No geometry/material superiority claim may cite G08C or its Sobol R_dep index; T-G08D primary+confirmation tests must pass first."
+  },
+  "policy": "Historical reports are preserved unchanged; this ledger supersedes the affected fields.",
+  "runtime_s": 2.5988828999979887
+}

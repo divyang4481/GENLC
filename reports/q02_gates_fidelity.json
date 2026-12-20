@@ -1,0 +1,541 @@
+{
+  "milestone": "Q02",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T15:56:49.725942+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "register_site": {
+    "label": "C13_gipaw_atom5",
+    "source": "G06DR GIPAW PAW 45 Ry (PBE)"
+  },
+  "b_tesla": 0.05,
+  "lines_hz": {
+    "up": 4717070.369842114,
+    "down": -4601716.739344603,
+    "delta_hz": 9318787.109186716
+  },
+  "t2star_inputs_s": {
+    "natural_1p1pct": 2.1386144106125705e-06,
+    "purified_0p3pct": 6.599602616279401e-06
+  },
+  "t2star_nv_frame": {
+    "natural_1p1pct": {
+      "t2star_s": 2.1386144106125705e-06,
+      "p5_s": 7.381760832840656e-07,
+      "p95_s": 5.334375443612765e-06,
+      "n": 20
+    },
+    "purified_0p3pct": {
+      "t2star_s": 6.599602616279401e-06,
+      "p5_s": 2.068429969187223e-06,
+      "p95_s": 2.6109123760228682e-05,
+      "n": 20
+    },
+    "method": "PyCCE CCE-2 FID, B=0.05 T || NV axis, r_bath 30.0 A, r_dipole 6.0 A, seeds 11000000+k"
+  },
+  "t2star_g06f_historical_c12_affected_s": {
+    "natural_1p1pct": 1.240925548199141e-06,
+    "purified_0p3pct": 5.799018116854386e-06
+  },
+  "noise_sigma_hz": {
+    "noise_free": 0.0,
+    "natural_1p1pct": 105245.28307784403,
+    "purified_0p3pct": 34104.94421043905
+  },
+  "scientific_gates": {
+    "Q02_1_sync_condition_analytic": {
+      "status": "PASS",
+      "crosstalk": {
+        "1": 3.749399456654644e-33,
+        "2": 3.749399456654644e-33,
+        "3": 1.276574397731286e-31
+      }
+    },
+    "Q02_2_noise_free_cnot": {
+      "status": "PASS",
+      "fidelity": 0.996610650154987,
+      "omega_hz": 1174056.819602979
+    },
+    "Q02_3_numerical_unitarity": {
+      "status": "PASS",
+      "max_abs_UdagU_minus_I": 7.327471962526033e-15
+    },
+    "Q02_3b_physical_subspace_leakage": {
+      "status": "REPORTED",
+      "max_leakage": 7.636308534419989e-05,
+      "note": "Leakage out of the (e x 13C, 14N mI=0) subspace from dressed 14N/13C mixing; physical, not numerical."
+    },
+    "Q02_4_14N_polarization_requirement": {
+      "status": "DOCUMENTED",
+      "fidelity_by_14N_state": {
+        "+1": 0.4039687073752001,
+        "0": 0.996610650154987,
+        "-1": 0.40707376619128527
+      },
+      "mixed_unpolarized_avg": 0.6025510412404907
+    }
+  },
+  "best_by_noise": {
+    "noise_free": {
+      "omega_hz": 1174056.819602979,
+      "t_gate_s": 4.258737666283313e-07,
+      "fidelity": 0.996610650154987,
+      "infidelity": 0.0033893498450130455,
+      "leakage": 5.254843049895541e-05,
+      "virtual_z": [
+        0.00031519976425742585,
+        3.034095883102246
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9966167098554739,
+      "concurrence": 0.9968172259402694,
+      "population_retained": 0.9999501688005017,
+      "sync_k": 4
+    },
+    "natural_1p1pct": {
+      "omega_hz": 5380204.246009765,
+      "t_gate_s": 9.293327486048984e-08,
+      "fidelity": 0.9958941063635421,
+      "infidelity": 0.004105893636457858,
+      "leakage": 3.505569998151913e-05,
+      "virtual_z": [
+        0.0002206290769665737,
+        2.2894841754328397
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9952465330777763,
+      "concurrence": 0.9951079956097229,
+      "population_retained": 0.9999459061087745,
+      "sync_k": 1
+    },
+    "purified_0p3pct": {
+      "omega_hz": 5380204.246009765,
+      "t_gate_s": 9.293327486048984e-08,
+      "fidelity": 0.9962830613014624,
+      "infidelity": 0.0037169386985376196,
+      "leakage": 3.505482930444999e-05,
+      "virtual_z": [
+        0.00013324368387035543,
+        2.2894836972001373
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9956078600917845,
+      "concurrence": 0.9957355346616705,
+      "population_retained": 0.9999459042391601,
+      "sync_k": 1
+    }
+  },
+  "omega_sweep": [
+    {
+      "omega_hz": 500000.0,
+      "t_gate_s": 1e-06,
+      "fidelity": 0.7985779664774062,
+      "infidelity": 0.2014220335225938,
+      "leakage": 5.4307585228174915e-05,
+      "virtual_z": [
+        1.0429750924416474,
+        3.7733000157818495
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9963575683920423,
+      "concurrence": 0.9941015715760365,
+      "population_retained": 0.999935023450256,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1000000.0,
+      "t_gate_s": 5e-07,
+      "fidelity": 0.8170340474754554,
+      "infidelity": 0.18296595252454462,
+      "leakage": 5.8155322688824285e-05,
+      "virtual_z": [
+        5.302372924998176,
+        4.243045682229045
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9961145726863967,
+      "concurrence": 0.9969549723358351,
+      "population_retained": 0.9999290721019787,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1174056.819602979,
+      "t_gate_s": 4.258737666283313e-07,
+      "fidelity": 0.996610650154987,
+      "infidelity": 0.0033893498450130455,
+      "leakage": 5.254843049895541e-05,
+      "virtual_z": [
+        0.00031519976425742585,
+        3.034095883102246
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9966167098554739,
+      "concurrence": 0.9968172259402694,
+      "population_retained": 0.9999501688005017,
+      "sync_k": 4
+    },
+    {
+      "omega_hz": 1575162.5148476814,
+      "t_gate_s": 3.174275640049434e-07,
+      "fidelity": 0.996464830612293,
+      "infidelity": 0.003535169387707038,
+      "leakage": 7.636308534419989e-05,
+      "virtual_z": [
+        6.283424079390462,
+        2.7198616443020445
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9961357297915919,
+      "concurrence": 0.9962544102551468,
+      "population_retained": 0.9999112055250264,
+      "sync_k": 3
+    },
+    {
+      "omega_hz": 2000000.0,
+      "t_gate_s": 2.5e-07,
+      "fidelity": 0.7341451092391875,
+      "infidelity": 0.2658548907608125,
+      "leakage": 6.853323507161058e-05,
+      "virtual_z": [
+        1.1816920257757806,
+        1.3361962939545753
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9844065537680717,
+      "concurrence": 0.9801582755882201,
+      "population_retained": 0.999917801231047,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 2406100.485382167,
+      "t_gate_s": 2.0780511995972757e-07,
+      "fidelity": 0.9963844999030975,
+      "infidelity": 0.0036155000969024798,
+      "leakage": 6.114451593486336e-05,
+      "virtual_z": [
+        6.283361917823196,
+        2.4362752526485547
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9957956407692053,
+      "concurrence": 0.9958826745677556,
+      "population_retained": 0.9999274071754696,
+      "sync_k": 2
+    },
+    {
+      "omega_hz": 5380204.246009765,
+      "t_gate_s": 9.293327486048984e-08,
+      "fidelity": 0.9963287261314075,
+      "infidelity": 0.0036712738685924506,
+      "leakage": 3.505472712128643e-05,
+      "virtual_z": [
+        0.0001230200342991993,
+        2.28948344303519
+      ],
+      "n14_state": "0",
+      "sigma_hz": 0.0,
+      "noise": "noise_free",
+      "bell_fidelity": 0.9956502771387438,
+      "concurrence": 0.9958092018284695,
+      "population_retained": 0.9999459040197722,
+      "sync_k": 1
+    },
+    {
+      "omega_hz": 500000.0,
+      "t_gate_s": 1e-06,
+      "fidelity": 0.7614306776267326,
+      "infidelity": 0.23856932237326745,
+      "leakage": 5.365638629770145e-05,
+      "virtual_z": [
+        0.9944837921887049,
+        3.773415445538309
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9514012245392497,
+      "concurrence": 0.9289490588666341,
+      "population_retained": 0.9999360797558079,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1000000.0,
+      "t_gate_s": 5e-07,
+      "fidelity": 0.8067471110843147,
+      "infidelity": 0.19325288891568526,
+      "leakage": 5.801464341500384e-05,
+      "virtual_z": [
+        5.313888747173507,
+        -2.0401323238865867
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9843694586295804,
+      "concurrence": 0.9773470767214967,
+      "population_retained": 0.9999291183581517,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1174056.819602979,
+      "t_gate_s": 4.258737666283313e-07,
+      "fidelity": 0.9857910092735896,
+      "infidelity": 0.014208990726410353,
+      "leakage": 5.2544776828484965e-05,
+      "virtual_z": [
+        6.283528372406845,
+        3.034107508142749
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.988047544899142,
+      "concurrence": 0.9832376668185255,
+      "population_retained": 0.9999501229832151,
+      "sync_k": 4
+    },
+    {
+      "omega_hz": 1575162.5148476814,
+      "t_gate_s": 3.174275640049434e-07,
+      "fidelity": 0.9904669343620287,
+      "infidelity": 0.009533065637971294,
+      "leakage": 7.635409503501476e-05,
+      "virtual_z": [
+        6.283467942166979,
+        2.7198673367693864
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9913423339526174,
+      "concurrence": 0.9885818054331202,
+      "population_retained": 0.9999113219700275,
+      "sync_k": 3
+    },
+    {
+      "omega_hz": 2000000.0,
+      "t_gate_s": 2.5e-07,
+      "fidelity": 0.7321088837310344,
+      "infidelity": 0.26789111626896556,
+      "leakage": 6.853093845873117e-05,
+      "virtual_z": [
+        1.178157817146802,
+        1.3361924591029462
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9815096389008897,
+      "concurrence": 0.9760120262430784,
+      "population_retained": 0.9999178940142193,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 2406100.485382167,
+      "t_gate_s": 2.0780511995972757e-07,
+      "fidelity": 0.9938666320377398,
+      "infidelity": 0.006133367962260161,
+      "leakage": 6.113519202206194e-05,
+      "virtual_z": [
+        6.283429554597654,
+        2.436277375827813
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.993729729197443,
+      "concurrence": 0.9925221542322153,
+      "population_retained": 0.9999274779872012,
+      "sync_k": 2
+    },
+    {
+      "omega_hz": 5380204.246009765,
+      "t_gate_s": 9.293327486048984e-08,
+      "fidelity": 0.9958941063635421,
+      "infidelity": 0.004105893636457858,
+      "leakage": 3.505569998151913e-05,
+      "virtual_z": [
+        0.0002206290769665737,
+        2.2894841754328397
+      ],
+      "n14_state": "0",
+      "sigma_hz": 105245.28307784403,
+      "noise": "natural_1p1pct",
+      "bell_fidelity": 0.9952465330777763,
+      "concurrence": 0.9951079956097229,
+      "population_retained": 0.9999459061087745,
+      "sync_k": 1
+    },
+    {
+      "omega_hz": 500000.0,
+      "t_gate_s": 1e-06,
+      "fidelity": 0.7943684707222333,
+      "infidelity": 0.20563152927776673,
+      "leakage": 5.423572487435559e-05,
+      "virtual_z": [
+        1.0377361874134188,
+        3.7733122847183433
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9914068842549932,
+      "concurrence": 0.9868412104548775,
+      "population_retained": 0.9999351399214633,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1000000.0,
+      "t_gate_s": 5e-07,
+      "fidelity": 0.8159329679097749,
+      "infidelity": 0.18406703209022512,
+      "leakage": 5.814044361680754e-05,
+      "virtual_z": [
+        5.303589774112369,
+        4.243046344281192
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9948659354320506,
+      "concurrence": 0.9948617656611867,
+      "population_retained": 0.9999290769455922,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 1174056.819602979,
+      "t_gate_s": 4.258737666283313e-07,
+      "fidelity": 0.9954594650253981,
+      "infidelity": 0.00454053497460194,
+      "leakage": 5.2548063553857556e-05,
+      "virtual_z": [
+        0.00031815342046725124,
+        3.034096908343736
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9957071573123134,
+      "concurrence": 0.9953751610012955,
+      "population_retained": 0.999950163913935,
+      "sync_k": 4
+    },
+    {
+      "omega_hz": 1575162.5148476814,
+      "t_gate_s": 3.174275640049434e-07,
+      "fidelity": 0.9958304124253451,
+      "infidelity": 0.004169587574654909,
+      "leakage": 7.636213761793193e-05,
+      "virtual_z": [
+        0.0002435912680824609,
+        2.7198622134675903
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9956293673936362,
+      "concurrence": 0.9954437377746572,
+      "population_retained": 0.9999112177924769,
+      "sync_k": 3
+    },
+    {
+      "omega_hz": 2000000.0,
+      "t_gate_s": 2.5e-07,
+      "fidelity": 0.7339302257069913,
+      "infidelity": 0.2660697742930087,
+      "leakage": 6.853299514977297e-05,
+      "virtual_z": [
+        7.4645055868454175,
+        1.3361958874098592
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9841015367289949,
+      "concurrence": 0.9797212852315063,
+      "population_retained": 0.9999178109923237,
+      "sync_k": null
+    },
+    {
+      "omega_hz": 2406100.485382167,
+      "t_gate_s": 2.0780511995972757e-07,
+      "fidelity": 0.996119294707495,
+      "infidelity": 0.003880705292504949,
+      "leakage": 6.114353609518462e-05,
+      "virtual_z": [
+        6.28336909402574,
+        2.436275537742703
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.995578149192184,
+      "concurrence": 0.9955289004279991,
+      "population_retained": 0.999927414621524,
+      "sync_k": 2
+    },
+    {
+      "omega_hz": 5380204.246009765,
+      "t_gate_s": 9.293327486048984e-08,
+      "fidelity": 0.9962830613014624,
+      "infidelity": 0.0037169386985376196,
+      "leakage": 3.505482930444999e-05,
+      "virtual_z": [
+        0.00013324368387035543,
+        2.2894836972001373
+      ],
+      "n14_state": "0",
+      "sigma_hz": 34104.94421043905,
+      "noise": "purified_0p3pct",
+      "bell_fidelity": 0.9956078600917845,
+      "concurrence": 0.9957355346616705,
+      "population_retained": 0.9999459042391601,
+      "sync_k": 1
+    }
+  ],
+  "interpretation_rules": "Synthetic simulations of a model register; no comparison with or claim about experimental gate fidelities.",
+  "limitations": [
+    "Ideal square pulses, no MW amplitude noise, no pulse shaping/optimal control.",
+    "Nuclear preparation (|+>_C) and 14N polarization assumed ideal; readout not modeled.",
+    "Quasi-static electron noise only (T2* from G06F CCE predictions); T1, nuclear T2 and drive-induced heating omitted.",
+    "Single GIPAW 13C site (PBE); site tensors carry the G06DR/G06DR2 DFT uncertainty."
+  ],
+  "runtime_s": 30.619888200002606
+}

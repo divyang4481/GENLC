@@ -1,5 +1,6 @@
 """Configuration-driven experiment entry point."""
 import argparse
+import importlib
 import json
 from pathlib import Path
 import yaml
@@ -37,6 +38,20 @@ from genlc.hybrid import eigenmodes
 from genlc.manybody import run_g04_suite
 from genlc.open_systems import run_g05_suite
 
+
+
+# name -> (module, function, artifact path, report path)
+NEXT_STAGES: dict[str, tuple[str, str, str, str]] = {
+    "audit05": ("audit05", "run_audit05", "artifacts/audit05/audit05_results.json", "reports/audit05_corrections.json"),
+    "g08d": ("g08d", "run_g08d_suite", "artifacts/g08d/g08d_results.json", "reports/g08d_exact_count_geometry.json"),
+    "g06h": ("g06h", "assemble_g06dr2_g06h", "artifacts/g06h/g06h_results.json", "reports/g06dr2_g06h_hyperfine_phonon.json"),
+    "g06fr2": ("g06fr2", "run_g06fr2_suite", "artifacts/g06fr2/g06fr2_results.json", "reports/g06fr2_coherence_prediction.json"),
+    "g05dr5": ("g05dr5", "run_g05dr5_suite", "artifacts/g05dr5/g05dr5_results.json", "reports/g05dr5_quantum_closure.json"),
+    "q01": ("quantum_register", "run_q01_suite", "artifacts/q01/q01_results.json", "reports/q01_register.json"),
+    "q02": ("quantum_gates", "run_q02_suite", "artifacts/q02/q02_results.json", "reports/q02_gates_fidelity.json"),
+    "q03": ("quantum_storage", "run_q03_suite", "artifacts/q03/q03_results.json", "reports/q03_geometry_storage.json"),
+    "g10a": ("g10a", "run_g10a_suite", "artifacts/g10a/g10a_results.json", "reports/g10a_diamond_vs_sic.json"),
+}
 
 def write(path, data):
     path = Path(path)
@@ -364,6 +379,14 @@ def run(params, stage, profile=None):
         data = run_g05dr4_suite(params.get("g05dr4", {}), profile_override=profile)
         write("artifacts/g05dr4/g05dr4_results.json", data)
         write("reports/g05dr4_quantum_closure.json", summarize_g05dr4(data))
+    # --- genlc-next-quantum-materials-information work package (lazy imports; 'all' excludes
+    # long external-DFT assembly unless its campaign outputs exist).
+    for name, (module, func, artifact, report) in NEXT_STAGES.items():
+        if stage in (name, "all"):
+            mod = importlib.import_module(f"genlc.{module}")
+            data = getattr(mod, func)(params.get(name, {}), profile_override=profile) if func != "assemble_g06dr2_g06h" else mod.assemble_g06dr2_g06h()
+            write(artifact, data)
+            write(report, data)
 
 
 def main():
@@ -371,7 +394,7 @@ def main():
     parser.add_argument("--params", default="params.yaml")
     parser.add_argument(
         "--stage",
-        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "g06cr", "g05dr2", "g06br2", "g07a", "g05dr3", "g06br3", "g06d", "g06e", "g06f", "g07b", "g08a", "g08b", "g06er", "g06g", "g06fr", "g07c", "g08c", "g09a", "g05dr4", "all"],
+        choices=["geometry", "hybrid", "coupling", "manybody", "open", "g05b", "g05c", "g06a", "g06ar", "g05d", "g06b", "g06br", "g05dr", "g06c", "g06cr", "g05dr2", "g06br2", "g07a", "g05dr3", "g06br3", "g06d", "g06e", "g06f", "g07b", "g08a", "g08b", "g06er", "g06g", "g06fr", "g07c", "g08c", "g09a", "g05dr4", *NEXT_STAGES.keys(), "all"],
         default="all",
     )
     parser.add_argument(

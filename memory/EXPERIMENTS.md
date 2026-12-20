@@ -198,3 +198,13 @@ Record date, experiment ID, commit (or uncommitted snapshot), config, command, e
 - **T-G09A** (`reports/g09a_engineering_spec.json`): `GENLC-DIA-NV-ISO-01` proposal + ASE/pymatgen CIF/POSCAR/JSON export.
 - **T-G05DR4** (`reports/g05dr4_quantum_closure.json`): `1000`-traj MCWF `[4,4]→[5,4]` `Δp_e=0.01141`, `CI95=0.00340`, `ub=0.01481 > 0.01` (`UNRESOLVED_EXCEEDS_TOL`); `[5,5]`/`[6,4]` `RESOURCE_LIMITED`.
 - **CrossRef audit**: `53/53` DOIs resolved (`0` errors; duplicate `Norambuena2018` removed → `52` unique BibTeX entries).
+- **AUDIT05–G10A package (2026-12-20, branch `genlc-next-quantum-materials-information`, CPU + WSL2 QE)**. Commands: `python -m genlc.run --params params.yaml --stage <audit05|g08d|g06h|g06fr2|g05dr5|q01|q02|q03|g10a>`. Baseline tests on `main`: 89 OK (448.8 s).
+  - **T-AUDIT05** (`reports/audit05_corrections.json`): 12 corrections (C1–C12), 43 report key chains scanned, 1 unresolved (`g07c.py:137` ph54 key).
+  - **T-G08D** (`reports/g08d_exact_count_geometry.json`, 384 s; seeds 1e6+k / 2e6+k; revival 4e6/6e6): confirmation ratios H1 1.52, H2 1.62, H3 1.19, E1 1.33; revival-sampled H1 1.05/1.10, H2 1.11/1.17, H3 1.05/1.05. CCE robustness |Δln| ≤ 0.005.
+  - **Failed run (superseded)**: first G08D/G06FR2 runs used B along [111] with z=[001] quantization (C12) → `artifacts/g08d/g08d_v1_frame_bug_superseded.json`, `artifacts/g06fr2/g06fr2_v1_frame_bug_superseded.json`.
+  - **T-G06DR2** cutoff PASS (Δ60→75 Ry: 14N 0.0046, ¹³C 0.005, dip 0.057 MHz); SCF/HF wall 238/277 s (60 Ry), 390/395 s (75 Ry).
+  - **T-G06FR2** (`reports/g06fr2_coherence_prediction.json`, seeds 7e6+k, subset 8e6+k): PI90 [1.97, 4.03] ms, measurement percentile 3 → INCONSISTENT; CCE 2→3 +2.9%, r_bath 48→60 −4.2%.
+  - **T-G05DR5** (streaming RK4, substep 10): [4,4] 0.2924765 (75 s), [5,4] 0.2804087 (328 s), [6,4] 0.2781319 (897 s), [5,5] Δ 0.00048; substep 10 vs 20 1.3e-9; MCWF z 0.38; total 2695 s; trace error ≤ 1e-15.
+  - **T-Q01** PASS except Q01_3 FAIL (64 kHz); **T-Q02** F 0.99661/0.99589/0.99628 (noise-free/natural/0.3%), T2* NV frame 2.14 / 6.60 µs (20 seeds, 11e6+k); **T-Q03** MC PASS, H1 NOT_SUPPORTED.
+  - **T-G10A** (`reports/g10a_diamond_vs_sic.json`, 184 s, seeds 9e6+): D_nat 0.79, D_equal 0.56, S_nat 0.91, S_Si 0.89, S_C 3.30 ms (geomeans); H1 1.62 p 0.003; H2 −30% INCONSISTENT; H3 −23% NOT_SUPPORTED; convergence ≤ 0.9%.
+  - New tests: `tests/test_next_quantum_package.py` (15 tests, OK, 2.9 s). Full suite: 104 tests OK (494.3 s); G07A test now restores FREEZE_MANIFEST.json (it was rewritten by the run).

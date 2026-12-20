@@ -69,7 +69,7 @@ $$
 J(\omega) = \sum_k |g_k|^2 \delta(\omega - \omega_k)
 $$
 
-Full derivations, units, assumptions, validity limits, and code mappings live in **[docs/theory/00–16](docs/index.md#theory-chapters)**.
+Full derivations, units, assumptions, validity limits, and code mappings live in **[docs/theory/00–17](docs/index.md#theory-chapters)**.
 
 ---
 
@@ -197,7 +197,7 @@ GENLC/
 ├── docs/
 │   ├── index.md               # Documentation hub
 │   ├── architecture.md        # System & data-flow guide
-│   ├── theory/00..16_*.md     # 17 interconnected physics & math chapters
+│   ├── theory/00..17_*.md     # 18 interconnected physics & math chapters
 │   └── assets/{svg,mermaid,plots}/
 ├── research/
 │   ├── HYPOTHESIS.md          # Original, refined & null hypotheses
@@ -273,6 +273,7 @@ Stages gracefully return `NOT_RUN` when external binaries or UPFs are absent, ke
 | 26 | [`26_inverse_design_pareto.ipynb`](notebooks/26_inverse_design_pareto.ipynb) | 5-layer graph Pareto design & candidate screening (G08A / G08B) |
 | 27 | [`27_ab_initio_spin_phonon.ipynb`](notebooks/27_ab_initio_spin_phonon.ipynb) | Central FD `∂D/∂Qₖ`, linearity & $C_{3v}$ selection rules (G06E) |
 | 28 | [`28_g06dr_to_g09a_validation.ipynb`](notebooks/28_g06dr_to_g09a_validation.ipynb) | T-G06DR–G09A & T-G05DR4 synthesis, SymPy C₃ᵥ & G08C matched controls |
+| 29 | [`29_quantum_information_package.ipynb`](notebooks/29_quantum_information_package.ipynb) | T-AUDIT05–T-G10A synthesis: exact-count geometry, register/gates/storage, diamond vs 4H-SiC |
 
 ---
 
@@ -302,6 +303,6 @@ All agent clients share canonical policy in [`AGENTS.md`](AGENTS.md) and Git-tra
 
 ---
 
-- Theory chapters: **`docs/theory/00..16_*.md`** (17 chapters, adding `C3v` spin–phonon symmetry, decoherence budget & controlled geometry vs isotope design), [`docs/materials/ENGINEERING_SPEC_G09A.md`](docs/materials/ENGINEERING_SPEC_G09A.md), [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md), [`docs/materials/README.md`](docs/materials/README.md), [`docs/mathematics/README.md`](docs/mathematics/README.md), and separate nuclear-transition literature track [`research/nuclear_track/T_GN01_nuclear_transitions.md`](research/nuclear_track/T_GN01_nuclear_transitions.md).
+- Theory chapters: **`docs/theory/00..17_*.md`** (18 chapters, adding register/gates/storage & diamond-vs-SiC in chapter 17; adding `C3v` spin–phonon symmetry, decoherence budget & controlled geometry vs isotope design), [`docs/materials/ENGINEERING_SPEC_G09A.md`](docs/materials/ENGINEERING_SPEC_G09A.md), [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md), [`docs/materials/README.md`](docs/materials/README.md), [`docs/mathematics/README.md`](docs/mathematics/README.md), and separate nuclear-transition literature track [`research/nuclear_track/T_GN01_nuclear_transitions.md`](research/nuclear_track/T_GN01_nuclear_transitions.md).
 - CI workflows: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (lightweight unit tests & non-DFT stages), [`docs-validation.yml`](.github/workflows/docs-validation.yml) (docs & consistency), [`local-dft-manual.yml`](.github/workflows/local-dft-manual.yml) (manual self-hosted DFT reproduction).
 - Alternative host literature comparison: [`research/literature/MATERIAL_COMPARISON.md`](research/literature/MATERIAL_COMPARISON.md) (Diamond $\text{NV}^-$, 4H-SiC, hBN).

@@ -1,0 +1,106 @@
+{
+  "milestone": "G06FR2",
+  "profile": "standard",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T15:48:10.975224+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "benchmark": {
+    "t2_ms": 1.8,
+    "sigma_ms": 0.1,
+    "record": "VAL-COHERENCE-T2-ISO-REF"
+  },
+  "fitted_to_benchmark": false,
+  "t1_ms_phenomenological": 5.27,
+  "settings": {
+    "c13": 0.003,
+    "r_bath_a": 48.0,
+    "r_dipole_a": 8.0,
+    "cce_order": 2,
+    "B_gauss": 300.0,
+    "echo_times": "13C bare-Larmor revivals (2*T_L multiples)",
+    "n_realizations": 200,
+    "seed_base": 7000000
+  },
+  "bath_only": {
+    "geomean_ms": 3.4227105543221104,
+    "p5_ms": 2.1912306066424367,
+    "p95_ms": 5.019072047969795,
+    "median_stretch_n": 1.8791802911819813
+  },
+  "combined_single_nv": {
+    "geomean_ms": 2.855047510419806,
+    "median_ms": 2.8815058237621347,
+    "pi90_ms": [
+      1.9716160889716465,
+      4.028979641712428
+    ],
+    "rel_gap_of_median_vs_measurement_pct": 60.083656875674144
+  },
+  "prior_g06fr_gap_pct": 47.2,
+  "prior_g06fr_note": "PARTIAL",
+  "scientific_gates": {
+    "G06FR2_1_cce_convergence": {
+      "status": "PASS",
+      "detail": {
+        "o2_rb48": {
+          "geomean_ms": 3.3901642243534815,
+          "rel_vs_ref": 0.0
+        },
+        "o3_rb48": {
+          "geomean_ms": 3.4893211280593888,
+          "rel_vs_ref": 0.029248407199157667
+        },
+        "o2_rb60": {
+          "geomean_ms": 3.2472796340595096,
+          "rel_vs_ref": -0.04214680494459555
+        }
+      },
+      "tolerance_rel": 0.05
+    },
+    "G06FR2_2_single_nv_predictive_interval": {
+      "status": "INCONSISTENT",
+      "pi90_ms": [
+        1.9716160889716465,
+        4.028979641712428
+      ],
+      "measurement_ms": [
+        1.7,
+        1.9000000000000001
+      ],
+      "measurement_percentile": 3.0
+    },
+    "G06FR2_3_composition_rule_effect": {
+      "status": "REPORTED",
+      "geomean_rate_added_ms": 2.5668282281676,
+      "geomean_exact_composition_ms": 2.855047510419806
+    }
+  },
+  "limitations": [
+    "P1 (<1e13 cm^-3 upper bound), surface and external field noise not modelled; T1 phenomenological.",
+    "B = 300 G || NV is a modelling choice; ESEEM revival sampling assumes a well-aligned field.",
+    "Hahn echo only; CCE-2 point-dipole 13C bath."
+  ],
+  "execution_metrics": {
+    "total_runtime_s": 32.514263699995354
+  }
+}

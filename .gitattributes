@@ -1,2 +1,6 @@
 * text=auto
 *.ipynb text eol=lf
+# T-AUDIT05 C10: the frozen SHA-256 manifests (G07A-G07C) hash the YAML bytes as frozen on Windows (CRLF).
+# Pin CRLF for the frozen YAML splits so every platform reproduces the frozen bytes; manifests stay LF.
+data/experimental/**/*.yaml text eol=crlf
+data/experimental/*.json text eol=lf

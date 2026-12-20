@@ -108,10 +108,17 @@ class TestNewWorkstreams(unittest.TestCase):
         self.assertEqual(res["status"], "NOT_RUN")
 
     def test_g07a_manifest_and_no_leakage(self) -> None:
-        res = run_g07a_suite({})
-        self.assertEqual(res["milestone"], "G07A")
-        self.assertEqual(res["leakage_errors"], [])
-        self.assertTrue(Path("data/experimental/FREEZE_MANIFEST.json").exists())
+        # T-AUDIT05 C10: run_g07a_suite rewrites the frozen manifest from raw bytes; restore the committed
+        # bytes afterwards so a test run never changes frozen evidence.
+        manifest = Path("data/experimental/FREEZE_MANIFEST.json")
+        frozen = manifest.read_bytes()
+        try:
+            res = run_g07a_suite({})
+            self.assertEqual(res["milestone"], "G07A")
+            self.assertEqual(res["leakage_errors"], [])
+            self.assertTrue(manifest.exists())
+        finally:
+            manifest.write_bytes(frozen)
 
 
 if __name__ == "__main__":

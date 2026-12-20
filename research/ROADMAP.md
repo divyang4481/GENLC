@@ -40,5 +40,17 @@
 | T-G05DR4 | Remaining open-system convergence | `1000`-traj MCWF `[4,4]→[5,4]` `Δp_e=0.01141`, `CI95=0.00340` (`UNRESOLVED_EXCEEDS_TOL`); `[5,5]`/`[6,4]` `RESOURCE_LIMITED` |
 | T-ENG03 | Resource scheduler & isolated envs | `scheduler.py`, `qe_gipaw.yml`, `optimization.yml`, optional Slurm profiles |
 | T-DOC04 | Continuous documentation | Theory `14–16`, Mermaid, 4 new report-backed SVG plots, notebook `28`, `52` CrossRef DOIs |
+| T-AUDIT05 | Implementation & report-interface audit | `12` corrections (`reports/audit05_corrections.json`): G07C Γ-phonon key bug (`1291.46`, `-3.08%`), unsourced 14N ref reclassified, G08C under-powered (power `0.04–0.18`), PyCCE field `54.74°` off NV axis in historical runs (C12), CRLF/LF-mixed freeze hashes (content verified) |
+| T-G08D | Exact-count powered geometry study | `100+100` paired exact-count realizations, NV frame; preregistered grid confirms H1–H3, but ESEEM-revival re-estimation (post-hoc) keeps only `1.1%`, `R=15 Å`: `1.11–1.17×` |
+| T-G06DR2 | Hyperfine cutoff convergence | `45/60/75 Ry` PAW: 14N `-2.305/-2.302/-2.307 MHz`, ¹³C `125.95 MHz`, dip `54.2 MHz` → **PASS** |
+| T-G06H | Hyperfine–phonon derivatives `dA/dQ` + g-tensor | Live QE-GIPAW finite differences on C3v core modes (see `reports/g06dr2_g06h_hyperfine_phonon.json`) |
+| T-G06FR2 | Independent coherence prediction | `200` exact-count CCE realizations (NV frame, converged): PI90 `[1.97, 4.03] ms` vs measured `1.8 ± 0.1 ms` → **INCONSISTENT** |
+| T-G05DR5 | Deterministic open-system frontier | Streaming GKSL RK4: `[4,4]→[5,4]` `Δp_e = 0.01207` (gate **UNRESOLVED**); `[5,4]→[6,4]` `0.0023`, `[5,4]→[5,5]` `0.0005` → frontier closes at `[5,4]` (one-step) |
+| T-Q01 | Electron–¹⁴N–¹³C register | GIPAW ¹³C tensor; dressed all-order model matches lab lines to `3e-6 Hz` (secular model off by `64 kHz`, FAIL reported) |
+| T-Q02 | CNOT, Bell state, fidelity | Synchronized π pulse: `F = 0.9966` noise-free, `0.9959` natural ¹³C (`T2* = 2.14 µs`, NV frame), Bell `C = 0.9968`; ¹⁴N must be polarized (`F_unpol = 0.60`) |
+| T-Q03 | Geometry-aware storage | Exact reset channel (MC-validated); H1 (>10× site effect in every A⊥ bin) **NOT_SUPPORTED**; depletion trade-off reported |
+| T-G10A | Diamond vs 4H-SiC (initiation) | 40 seeds/arm, `0.1 T`: SiC/density-matched diamond `1.62×` (p `0.003`); natural abundance `1.15×` (p `0.37`); held-out Seo 2016 `1.3 ms` vs `0.91 ms` → **INCONSISTENT** |
 
 G01–G05, G05B–G05D-R4, G06A–G06G, G07A–G07C, G08A–G08C, G09A, and T-GN01 are executed and documented on branch `g06dr-g06g-material-validation` (branched from `main` `079dac6`). No experiment assumes nuclear energy generation or claims unverified geometry/material superiority.
+
+AUDIT05–G10A (branch `genlc-next-quantum-materials-information`, from `main` `1195cae`): see [AUDIT05_TO_G10A.md](experiments/AUDIT05_TO_G10A.md). G08C and the historical PyCCE runs G06F/G06FR are flagged by AUDIT05 C3–C5 and C12.
