@@ -7,7 +7,7 @@
 - **Independent channels**: P1 scaling (`Bauch2020`, `160 µs·ppm/[P1]`), shallow surface noise (`Myers2014`, `∝ d⁻⁴`, bulk negligible), `T1(T)` (`Jarmola2012`), external RMS B-noise.
 
 ## T-G07C — Frozen Independent Predictive Validation (`reports/g07c_independent_validation.json`)
-- **Status**: `PARTIAL` (`28` total records, `INDEPENDENT_VALIDATION = 16`, `leakage = 0`; `5 PASS`, `1 UNRESOLVED`, `2 DATA_UNAVAILABLE` with separated exp/num/model uncertainties).
+- **Status**: `PARTIAL` (`28` total records, `INDEPENDENT_VALIDATION = 16`, `leakage = 0`; `6 PASS`, `1 UNRESOLVED`, `1 DATA_UNAVAILABLE` per `reports/g07c_independent_validation.json` (corrected by T-AUDIT05 C6; see `reports/audit05_corrections.json` for the further C1/C2 corrections) with separated exp/num/model uncertainties).
 - **Manifest**: `data/experimental/FREEZE_MANIFEST_G07C.json` (SHA-256 frozen).
 
 ## T-G08C — Controlled Geometry vs Isotope Concentration (`reports/g08c_geometry_vs_isotope.json`)

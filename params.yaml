@@ -432,3 +432,32 @@ g05dr4:
   t_max: 30.0
   n_times: 61
   cache_dir: "artifacts/g05dr4/cache"
+# --- genlc-next-quantum-materials-information work package (preregistered; see research/experiments/*.md)
+audit05:
+  active_profile: standard
+g08d:
+  active_profile: standard
+  checkpoint_dir: "artifacts/g08d/checkpoints_standard_nv_frame_v2"
+  convergence_pairs: 8
+  revival_pairs: 60
+  max_runtime_s: 14400
+g06h:
+  active_profile: standard
+  work_dir: "artifacts/g06h/qe_work"
+g06fr2:
+  active_profile: standard
+  seed: 42
+g05dr5:
+  active_profile: standard
+  seed: 42
+q01:
+  active_profile: standard
+q02:
+  active_profile: standard
+  seed: 42
+q03:
+  active_profile: standard
+  seed: 42
+g10a:
+  active_profile: standard
+  seed: 42

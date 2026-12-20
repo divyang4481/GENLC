@@ -19,6 +19,7 @@ Welcome to the documentation for **GENLC (Geometric Electron–Nucleus–Lattice
 | [08](theory/08_spin_phonon_coupling.md) | Spin–Phonon Coupling | Normal-mode derivatives $\partial \mathbf{D}/\partial Q_k$, strain derivatives, GIPAW hyperfine requirements, embedded partial Hessian | `src/genlc/g06cr.py`, `src/genlc/hyperfine_tensor.py` |
 | [09](theory/09_spectral_density_and_decoherence.md) | Spectral Density & Decoherence | $J(\omega)$, LDOS, participation ratios, quadrature bias, joint $(M, N_{\text{ph}})$, mixed-state concurrence convexity | `src/genlc/g05dr2.py`, `src/genlc/matrix_free_solver.py` |
 | [10](theory/10_experimental_validation.md) | Experimental Validation | Anti-circularity taxonomy, SHA-256 frozen splits, scale-aware float64 tolerances, live CrossRef audit | `src/genlc/g07a.py`, `scripts/audit_references_crossref.py` |
+| [17](theory/17_quantum_register_gates_storage.md) | Register, Gates, Storage & Bath Comparisons | NV-frame CCE, exact-count paired design, exact $T_1$/$T_2$ composition, dressed manifolds, synchronized CNOT, reset channel, diamond vs 4H-SiC | `src/genlc/quantum_register.py`, `src/genlc/quantum_gates.py`, `src/genlc/quantum_storage.py`, `src/genlc/g08d.py`, `src/genlc/g10a.py` |
 
 ## Platform Guides
 

@@ -302,10 +302,12 @@ stages:
       - reports/g08b_material_screening.json:
           cache: false
   g06dr:
-    cmd: python -m genlc.run --stage g06dr --params params.yaml
+    # T-AUDIT05 C11: the committed report is the 1/(2S)-normalized assembly; run it after the suite.
+    cmd: python -m genlc.run --stage g06dr --params params.yaml && python scripts/assemble_g06dr_report.py
     deps:
       - src/genlc/g06dr.py
       - src/genlc/g06d.py
+      - scripts/assemble_g06dr_report.py
     params:
       - g06dr
     outs:
@@ -399,4 +401,120 @@ stages:
       - artifacts/g05dr4
     metrics:
       - reports/g05dr4_quantum_closure.json:
+          cache: false
+  audit05:
+    cmd: python -m genlc.run --stage audit05 --params params.yaml
+    deps:
+      - src/genlc/audit05.py
+      - reports/g07c_independent_validation.json
+      - reports/g08c_geometry_vs_isotope.json
+      - data/experimental
+    params:
+      - audit05
+    outs:
+      - artifacts/audit05
+    metrics:
+      - reports/audit05_corrections.json:
+          cache: false
+  g08d:
+    cmd: python -m genlc.run --stage g08d --params params.yaml
+    deps:
+      - src/genlc/g08d.py
+      - src/genlc/quantum_register.py
+    params:
+      - g08d
+    outs:
+      - artifacts/g08d/g08d_results.json
+      - artifacts/g08d/checkpoints_standard_nv_frame_v2
+    metrics:
+      - reports/g08d_exact_count_geometry.json:
+          cache: false
+  g06h:
+    cmd: python -m genlc.run --stage g06h --params params.yaml
+    deps:
+      - src/genlc/g06h.py
+      - src/genlc/gipaw_normalization.py
+      - src/genlc/qe_campaign.py
+      - artifacts/g06h/qe_work
+    params:
+      - g06h
+    outs:
+      - artifacts/g06h/g06h_results.json
+    metrics:
+      - reports/g06dr2_g06h_hyperfine_phonon.json:
+          cache: false
+  g06fr2:
+    cmd: python -m genlc.run --stage g06fr2 --params params.yaml
+    deps:
+      - src/genlc/g06fr2.py
+      - src/genlc/g08d.py
+    params:
+      - g06fr2
+    outs:
+      - artifacts/g06fr2/g06fr2_results.json
+      - artifacts/g06fr2/realizations_standard_nv_frame_v2.jsonl
+    metrics:
+      - reports/g06fr2_coherence_prediction.json:
+          cache: false
+  g05dr5:
+    cmd: python -m genlc.run --stage g05dr5 --params params.yaml
+    deps:
+      - src/genlc/g05dr5.py
+      - src/genlc/g05dr4.py
+    params:
+      - g05dr5
+      - g05dr4
+    outs:
+      - artifacts/g05dr5
+    metrics:
+      - reports/g05dr5_quantum_closure.json:
+          cache: false
+  q01:
+    cmd: python -m genlc.run --stage q01 --params params.yaml
+    deps:
+      - src/genlc/quantum_register.py
+      - reports/g06dr_gipaw_hyperfine.json
+    params:
+      - q01
+    outs:
+      - artifacts/q01
+    metrics:
+      - reports/q01_register.json:
+          cache: false
+  q02:
+    cmd: python -m genlc.run --stage q02 --params params.yaml
+    deps:
+      - src/genlc/quantum_gates.py
+      - src/genlc/quantum_register.py
+      - reports/g06dr_gipaw_hyperfine.json
+    params:
+      - q02
+    outs:
+      - artifacts/q02
+    metrics:
+      - reports/q02_gates_fidelity.json:
+          cache: false
+  q03:
+    cmd: python -m genlc.run --stage q03 --params params.yaml
+    deps:
+      - src/genlc/quantum_storage.py
+      - src/genlc/quantum_register.py
+      - reports/g06dr_gipaw_hyperfine.json
+    params:
+      - q03
+    outs:
+      - artifacts/q03
+    metrics:
+      - reports/q03_geometry_storage.json:
+          cache: false
+  g10a:
+    cmd: python -m genlc.run --stage g10a --params params.yaml
+    deps:
+      - src/genlc/g10a.py
+    params:
+      - g10a
+    outs:
+      - artifacts/g10a
+    metrics:
+      - reports/g10a_diamond_vs_sic.json:
           cache: false

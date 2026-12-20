@@ -1,0 +1,11 @@
+flowchart LR
+    A["T-AUDIT05<br/>Report-interface audit<br/>12 corrections (C12 frame)"] --> B["T-G08D<br/>Exact-count paired<br/>geometry study"]
+    A --> C["T-G06DR2 / T-G06H<br/>GIPAW cutoff + dA/dQ<br/>+ g-tensor"]
+    A --> D["T-G06FR2<br/>Coherence prediction<br/>vs held-out T2"]
+    C --> E["T-Q01<br/>e-14N-13C register<br/>dressed manifolds"]
+    E --> F["T-Q02<br/>Synchronized CNOT<br/>Bell, fidelity"]
+    E --> G["T-Q03<br/>Reset-robust storage<br/>exact channel"]
+    D --> F
+    B --> G
+    A --> H["T-G10A<br/>Diamond vs 4H-SiC<br/>matched baths"]
+    I["T-G05DR5<br/>Deterministic GKSL<br/>frontier"] -.-> J["UNRESOLVED<br/>[4,4] to [5,4]"]

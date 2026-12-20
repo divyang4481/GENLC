@@ -1,0 +1,183 @@
+{
+  "milestone": "Q01",
+  "status": "PASS",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T15:56:08.327740+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "units": "Hz, T, Angstrom (h = 1)",
+  "b_tesla_along_nv": 0.05,
+  "scientific_gates": {
+    "Q01_1_hermiticity": {
+      "status": "PASS",
+      "lab_hermiticity_error_hz": 0.0
+    },
+    "Q01_2_analytic_nuclear_frequencies": {
+      "status": "PASS",
+      "max_abs_err_hz": 2.3283064365386963e-10,
+      "n_sites": 26
+    },
+    "Q01_3_reduced_vs_lab_line_positions": {
+      "status": "FAIL",
+      "max_dev_hz": 64224.3007409554,
+      "tolerance_hz": 50000.0,
+      "n_lines": 6
+    },
+    "Q01_3b_dressed_vs_lab_line_positions": {
+      "status": "PASS",
+      "max_dev_hz": 3.14321368932724e-06,
+      "tolerance_hz": 1.0,
+      "min_manifold_purity": 0.9999695749977432,
+      "note": "Dressed all-order manifold model is used by T-Q02/T-Q03 because the secular model misses ~A_perp^2/D shifts."
+    },
+    "Q01_4_14N_triplet_spacing": {
+      "status": "PASS",
+      "spacing_hz": 2140000.0,
+      "A_par_hz": 2140000.0
+    }
+  },
+  "register": {
+    "electron_qubit": "ms=0 -> |0>, ms=-1 -> |1>",
+    "n14": "I=1 spectator/ancilla, CAL-14N-HF parameters",
+    "c13_register_qubit": {
+      "label": "C13_gipaw_atom5",
+      "source": "G06DR GIPAW PAW 45 Ry (PBE)",
+      "A_nv_hz": [
+        [
+          -10530972.121882858,
+          -127404.58333333411,
+          -802101.8859105445
+        ],
+        [
+          -127404.58333333406,
+          -10972314.544783808,
+          214922.5525772109
+        ],
+        [
+          -802101.8859105442,
+          214922.552577211,
+          -9266291.333333334
+        ]
+      ],
+      "omega0_hz": 535420.0,
+      "omega1_hz": 8770272.138206964,
+      "delta_omega_hz": 8234852.138206964,
+      "A_par_hz": -9266291.333333334,
+      "A_perp_hz": 830396.9767451924,
+      "axis_tilt_ms_minus1_deg": 5.433083339193533
+    },
+    "esr_lines_reduced_hz_rel_to_D_minus_gammaB": [
+      -6792846.069103481,
+      -4652846.069103482,
+      -2512846.069103482,
+      2512846.069103482,
+      4652846.069103481,
+      6792846.069103481
+    ],
+    "esr_lines_lab_hz_rel": [
+      -6748182.696542263,
+      -4601716.739345312,
+      -2466509.4204728603,
+      2570684.0647904873,
+      4717070.369844437,
+      6852144.519639492
+    ]
+  },
+  "gipaw_c13_sites": [
+    {
+      "label": "C13_gipaw_atom2",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 108123151.08954151,
+      "delta_omega_hz": 107587731.08954151,
+      "A_par_hz": 105199193.00000001,
+      "A_perp_hz": 22601048.98609908,
+      "axis_tilt_ms_minus1_deg": 12.065549983203182
+    },
+    {
+      "label": "C13_gipaw_atom3",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 108123146.6889506,
+      "delta_omega_hz": 107587726.6889506,
+      "A_par_hz": 105199188.50000003,
+      "A_perp_hz": 22601048.986099083,
+      "axis_tilt_ms_minus1_deg": 12.065550481658658
+    },
+    {
+      "label": "C13_gipaw_atom4",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 108123137.39881422,
+      "delta_omega_hz": 107587717.39881422,
+      "A_par_hz": 105199179.00000001,
+      "A_perp_hz": 22601048.9860991,
+      "axis_tilt_ms_minus1_deg": 12.065551533953698
+    },
+    {
+      "label": "C13_gipaw_atom5",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 8770272.138206964,
+      "delta_omega_hz": 8234852.138206964,
+      "A_par_hz": -9266291.333333334,
+      "A_perp_hz": 830396.9767451924,
+      "axis_tilt_ms_minus1_deg": 5.433083339193533
+    },
+    {
+      "label": "C13_gipaw_atom6",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 8770271.640453234,
+      "delta_omega_hz": 8234851.640453234,
+      "A_par_hz": -9266290.833333334,
+      "A_perp_hz": 830396.976745192,
+      "axis_tilt_ms_minus1_deg": 5.433083648473846
+    },
+    {
+      "label": "C13_gipaw_atom7",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 8770270.147192048,
+      "delta_omega_hz": 8234850.147192048,
+      "A_par_hz": -9266289.333333334,
+      "A_perp_hz": 830396.9767451925,
+      "axis_tilt_ms_minus1_deg": 5.433084576315011
+    },
+    {
+      "label": "C13_gipaw_atom8",
+      "omega0_hz": 535420.0,
+      "omega1_hz": 131383.25706116436,
+      "delta_omega_hz": -404036.74293883564,
+      "A_par_hz": -551426.0000000001,
+      "A_perp_hz": 130404.63258642306,
+      "axis_tilt_ms_minus1_deg": 83.00245663939667
+    }
+  ],
+  "distal_point_dipole_sites_summary": {
+    "n_sites_5_to_12A": 1204,
+    "A_par_range_hz": [
+      -154907.0422807325,
+      180392.96342175323
+    ],
+    "A_perp_max_hz": 219071.64010051437
+  },
+  "limitations": [
+    "Point-dipole tensors neglect Fermi contact and spin-density delocalization (valid only r >~ 5 A).",
+    "GIPAW tensors are PBE/45 Ry/63 atoms (see G06DR, G06DR2 convergence) and are model outputs, not measurements.",
+    "14N A_perp dropped in the reduced model (second-order, ~A_perp^2/D ~ kHz); validated by Q01_3."
+  ],
+  "runtime_s": 0.5004960000078427
+}

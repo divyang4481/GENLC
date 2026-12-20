@@ -1043,3 +1043,247 @@ stages:
       hash: md5
       md5: d5bcedd491712cbbe1c9d26fbbb59d1a
       size: 7345
+  audit05:
+    cmd: python -m genlc.run --stage audit05 --params params.yaml
+    deps:
+    - path: data/experimental
+      hash: md5
+      md5: e0ec0f3d59a13fc628de49c6eb81851b.dir
+      size: 26515
+      nfiles: 8
+    - path: reports/g07c_independent_validation.json
+      hash: md5
+      md5: 0132ef4e260a9273fdcf8d786cb9efd9
+      size: 6028
+    - path: reports/g08c_geometry_vs_isotope.json
+      hash: md5
+      md5: c52a9a52aeeb5c2e2874ad78f93bac1b
+      size: 12613
+    - path: src/genlc/audit05.py
+      hash: md5
+      md5: dc3a18081783a6ccf195c7de49e4d377
+      size: 24740
+    params:
+      params.yaml:
+        audit05:
+          active_profile: standard
+    outs:
+    - path: artifacts/audit05
+      hash: md5
+      md5: f407fbfc380b2e95c0fc658bdf9f1ef8.dir
+      size: 21290
+      nfiles: 1
+    - path: reports/audit05_corrections.json
+      hash: md5
+      md5: ccdd6582a44f1f81637ce6ced2e6e8b0
+      size: 21290
+  g08d:
+    cmd: python -m genlc.run --stage g08d --params params.yaml
+    deps:
+    - path: src/genlc/g08d.py
+      hash: md5
+      md5: 5f20d212b89d3375ac0dff607bd2acd3
+      size: 21344
+    - path: src/genlc/quantum_register.py
+      hash: md5
+      md5: 473dff4dcdcde512171a8f507d5e04bf
+      size: 15722
+    params:
+      params.yaml:
+        g08d:
+          active_profile: standard
+          checkpoint_dir: artifacts/g08d/checkpoints_standard_nv_frame_v2
+          convergence_pairs: 8
+          revival_pairs: 60
+          max_runtime_s: 14400
+    outs:
+    - path: artifacts/g08d/checkpoints_standard_nv_frame_v2
+      hash: md5
+      md5: c456411bb384abce9f8ddb792e3d1cd8.dir
+      size: 229263
+      nfiles: 2
+    - path: artifacts/g08d/g08d_results.json
+      hash: md5
+      md5: 9708ec8c25532c588ad753077df30318
+      size: 16711
+    - path: reports/g08d_exact_count_geometry.json
+      hash: md5
+      md5: 9708ec8c25532c588ad753077df30318
+      size: 16711
+  g06fr2:
+    cmd: python -m genlc.run --stage g06fr2 --params params.yaml
+    deps:
+    - path: src/genlc/g06fr2.py
+      hash: md5
+      md5: 64d9d465a2a314b1c643a4a4b53b73ff
+      size: 7690
+    - path: src/genlc/g08d.py
+      hash: md5
+      md5: 5f20d212b89d3375ac0dff607bd2acd3
+      size: 21344
+    params:
+      params.yaml:
+        g06fr2:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/g06fr2/g06fr2_results.json
+      hash: md5
+      md5: d8d61de26b596a779e7e8ec54da64cd8
+      size: 3021
+    - path: artifacts/g06fr2/realizations_standard_nv_frame_v2.jsonl
+      hash: md5
+      md5: 330c857a71075b77d8d479f5dc0a70da
+      size: 32142
+    - path: reports/g06fr2_coherence_prediction.json
+      hash: md5
+      md5: d8d61de26b596a779e7e8ec54da64cd8
+      size: 3021
+  q01:
+    cmd: python -m genlc.run --stage q01 --params params.yaml
+    deps:
+    - path: reports/g06dr_gipaw_hyperfine.json
+      hash: md5
+      md5: 1dacbe14d08a6fdfd37f4d271fdc72b1
+      size: 48223
+    - path: src/genlc/quantum_register.py
+      hash: md5
+      md5: 473dff4dcdcde512171a8f507d5e04bf
+      size: 15722
+    params:
+      params.yaml:
+        q01:
+          active_profile: standard
+    outs:
+    - path: artifacts/q01
+      hash: md5
+      md5: 5cf28b87dedeb67ce92b16c77b17e479.dir
+      size: 5656
+      nfiles: 1
+    - path: reports/q01_register.json
+      hash: md5
+      md5: 095c52744f510f701bc9ebe95f067ba1
+      size: 5656
+  q02:
+    cmd: python -m genlc.run --stage q02 --params params.yaml
+    deps:
+    - path: reports/g06dr_gipaw_hyperfine.json
+      hash: md5
+      md5: 1dacbe14d08a6fdfd37f4d271fdc72b1
+      size: 48223
+    - path: src/genlc/quantum_gates.py
+      hash: md5
+      md5: 1a9ca439d31f8a10b48639cfa9471e81
+      size: 12857
+    - path: src/genlc/quantum_register.py
+      hash: md5
+      md5: 473dff4dcdcde512171a8f507d5e04bf
+      size: 15722
+    params:
+      params.yaml:
+        q02:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/q02
+      hash: md5
+      md5: 986690bf6ddced3238512999505da4e5.dir
+      size: 16677
+      nfiles: 1
+    - path: reports/q02_gates_fidelity.json
+      hash: md5
+      md5: 60d5af12fdcb7deb6dc4b900beba42f3
+      size: 16677
+  q03:
+    cmd: python -m genlc.run --stage q03 --params params.yaml
+    deps:
+    - path: reports/g06dr_gipaw_hyperfine.json
+      hash: md5
+      md5: 1dacbe14d08a6fdfd37f4d271fdc72b1
+      size: 48223
+    - path: src/genlc/quantum_register.py
+      hash: md5
+      md5: 473dff4dcdcde512171a8f507d5e04bf
+      size: 15722
+    - path: src/genlc/quantum_storage.py
+      hash: md5
+      md5: fb98c8cdb62274c1440a51fb56c9ce76
+      size: 13092
+    params:
+      params.yaml:
+        q03:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/q03
+      hash: md5
+      md5: dcebea8769e016c6f8537270f36acfb8.dir
+      size: 14067
+      nfiles: 1
+    - path: reports/q03_geometry_storage.json
+      hash: md5
+      md5: e947d7785588f24988b4467654e4b7a9
+      size: 14067
+  g10a:
+    cmd: python -m genlc.run --stage g10a --params params.yaml
+    deps:
+    - path: src/genlc/g10a.py
+      hash: md5
+      md5: d41c9ff18008e7e7c602f4cd1d6a643b
+      size: 11906
+    params:
+      params.yaml:
+        g10a:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/g10a
+      hash: md5
+      md5: 47305beb18ae940d41fbcb47b12a1ab9.dir
+      size: 11035
+      nfiles: 1
+    - path: reports/g10a_diamond_vs_sic.json
+      hash: md5
+      md5: b20ed61fe2d997eeccf58da39ee58d60
+      size: 11035
+  g05dr5:
+    cmd: python -m genlc.run --stage g05dr5 --params params.yaml
+    deps:
+    - path: src/genlc/g05dr4.py
+      hash: md5
+      md5: 6ec3652c62c667f0141189a383127f7e
+      size: 5641
+    - path: src/genlc/g05dr5.py
+      hash: md5
+      md5: e6623b0f8b589872a024677b10810cda
+      size: 11196
+    params:
+      params.yaml:
+        g05dr4:
+          active_profile: standard
+          seed: 42
+          omega_e: 1.15
+          omega_n: 1.0
+          g_en: 0.25
+          kappa_ref: 0.35
+          target_omega_p: 1.1
+          g_e: 0.4
+          g_n: 0.12
+          gamma_ph: 0.05
+          gamma_phi: 0.02
+          t_max: 30.0
+          n_times: 61
+          cache_dir: artifacts/g05dr4/cache
+        g05dr5:
+          active_profile: standard
+          seed: 42
+    outs:
+    - path: artifacts/g05dr5
+      hash: md5
+      md5: 99a59696f5d5f28aa65d4ec0882d90c8.dir
+      size: 17114
+      nfiles: 9
+    - path: reports/g05dr5_quantum_closure.json
+      hash: md5
+      md5: a051609403084b85ada324cde53432c0
+      size: 8239

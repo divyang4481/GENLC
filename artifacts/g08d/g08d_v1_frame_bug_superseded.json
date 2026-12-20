@@ -1,0 +1,508 @@
+{
+  "milestone": "G08D",
+  "profile": "standard",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T15:28:39.372081+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "1195cae0437e0ad671885fd5f73d30d316b1f7e2",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "pycce_compat_shims": {
+    "scipy_isintlike": true,
+    "numpy2_unicode": true
+  },
+  "preregistration": {
+    "B_gauss": 300.0,
+    "B_direction": "[111]",
+    "cce_order": 2,
+    "hypotheses": {
+      "H1": {
+        "c13": 0.011,
+        "r_dep_a": 10.0,
+        "family": "confirmatory"
+      },
+      "H2": {
+        "c13": 0.011,
+        "r_dep_a": 15.0,
+        "family": "confirmatory"
+      },
+      "H3": {
+        "c13": 0.003,
+        "r_dep_a": 15.0,
+        "family": "confirmatory"
+      },
+      "E1": {
+        "c13": 0.003,
+        "r_dep_a": 25.0,
+        "family": "exploratory"
+      }
+    },
+    "bath": {
+      "0.011": {
+        "r_bath_a": 35.0,
+        "r_dipole_a": 6.0,
+        "t_max_ms": 3.0
+      },
+      "0.003": {
+        "r_bath_a": 48.0,
+        "r_dipole_a": 8.0,
+        "t_max_ms": 10.0
+      }
+    },
+    "n_times": 41,
+    "n_pairs": {
+      "smoke": 4,
+      "standard": 100,
+      "extended": 160
+    },
+    "seed_base": {
+      "discovery": 1000000,
+      "confirmation": 2000000
+    },
+    "alpha_familywise": 0.05,
+    "superiority_min_ratio": 1.1,
+    "equivalence_margin_ratio": 1.1,
+    "bootstrap_resamples": 5000,
+    "min_free_memory_mb": 1500,
+    "max_runtime_s": 14400
+  },
+  "scientific_gates": {
+    "G08D_1_exact_count_matching": {
+      "status": "PASS"
+    },
+    "G08D_2_powered_design": {
+      "status": "PASS",
+      "n_pairs_per_set": 100,
+      "limits": []
+    },
+    "G08D_4_cce_robustness_of_ratio": {
+      "status": "PASS"
+    },
+    "G08D_5_posthoc_eseem_revival_check": {
+      "status": "ADVANTAGE_SURVIVES_PARTIAL",
+      "detail": "1/3 confirmed hypotheses (['H2']) survive revival-sampled re-estimation in two fresh seed sets (post-hoc)."
+    },
+    "G08D_3_confirmatory_geometry_advantage": {
+      "status": "ADVANTAGE_CONFIRMED",
+      "detail": "3/3 confirmatory hypotheses replicated superiority (Holm p<0.05, ratio>1.10, CI>1) in both sets."
+    }
+  },
+  "discovery": {
+    "H1": {
+      "family": "confirmatory",
+      "c13_pct": 1.0999999999999999,
+      "r_dep_a": 10.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 0.6379987746577471,
+      "t2_geometry_geomean_ms": 0.957126574328729,
+      "ratio_geomean": 1.5002012736500587,
+      "ratio_ci95_boot": [
+        1.416049495215611,
+        1.5930523871713496
+      ],
+      "sd_paired_log_diff": 0.30554549495961847,
+      "paired_t_p": 1.0414513650883708e-23,
+      "wilcoxon_p": 7.333806979251821e-18,
+      "tost_p_10pct": 1.0,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 2.0829027301767417e-23,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "H2": {
+      "family": "confirmatory",
+      "c13_pct": 1.0999999999999999,
+      "r_dep_a": 15.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 0.6379987746577471,
+      "t2_geometry_geomean_ms": 1.0526502225823526,
+      "ratio_geomean": 1.6499251478140284,
+      "ratio_ci95_boot": [
+        1.5509199804865015,
+        1.7609409913234317
+      ],
+      "sd_paired_log_diff": 0.33274578195971405,
+      "paired_t_p": 2.4863267437542458e-27,
+      "wilcoxon_p": 4.3971135541818935e-18,
+      "tost_p_10pct": 1.0,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 7.458980231262737e-27,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "H3": {
+      "family": "confirmatory",
+      "c13_pct": 0.3,
+      "r_dep_a": 15.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 3.1605811640534673,
+      "t2_geometry_geomean_ms": 3.7566265480758974,
+      "ratio_geomean": 1.1885872733791778,
+      "ratio_ci95_boot": [
+        1.119278004260324,
+        1.2804583712945257
+      ],
+      "sd_paired_log_diff": 0.34179613202287135,
+      "paired_t_p": 1.977982397426863e-06,
+      "wilcoxon_p": 1.7143193108819633e-10,
+      "tost_p_10pct": 0.9871897449716026,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 1.977982397426863e-06,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "E1": {
+      "family": "exploratory",
+      "c13_pct": 0.3,
+      "r_dep_a": 25.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 3.1605811640534673,
+      "t2_geometry_geomean_ms": 4.27610981031204,
+      "ratio_geomean": 1.3529504823182261,
+      "ratio_ci95_boot": [
+        1.2629748343417053,
+        1.4532119601103888
+      ],
+      "sd_paired_log_diff": 0.36222194239116384,
+      "paired_t_p": 4.3438396718814096e-13,
+      "wilcoxon_p": 1.8508407532991145e-14,
+      "tost_p_10pct": 0.9999999417892941,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": null,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    }
+  },
+  "confirmation": {
+    "H1": {
+      "family": "confirmatory",
+      "c13_pct": 1.0999999999999999,
+      "r_dep_a": 10.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 0.5968601709256783,
+      "t2_geometry_geomean_ms": 0.9608543564439513,
+      "ratio_geomean": 1.6098483417879093,
+      "ratio_ci95_boot": [
+        1.5138658479135916,
+        1.7179270520729197
+      ],
+      "sd_paired_log_diff": 0.32302145248769687,
+      "paired_t_p": 1.0314680090843318e-26,
+      "wilcoxon_p": 3.8965598450959084e-18,
+      "tost_p_10pct": 1.0,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 2.0629360181686636e-26,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "H2": {
+      "family": "confirmatory",
+      "c13_pct": 1.0999999999999999,
+      "r_dep_a": 15.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 0.5968601709256783,
+      "t2_geometry_geomean_ms": 1.0403364219951323,
+      "ratio_geomean": 1.7430153202912848,
+      "ratio_ci95_boot": [
+        1.6326293635318185,
+        1.857436610199984
+      ],
+      "sd_paired_log_diff": 0.3351176586268912,
+      "paired_t_p": 2.5207033328340096e-30,
+      "wilcoxon_p": 3.8965598450959084e-18,
+      "tost_p_10pct": 1.0,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 7.562109998502029e-30,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "H3": {
+      "family": "confirmatory",
+      "c13_pct": 0.3,
+      "r_dep_a": 15.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 2.996919165051889,
+      "t2_geometry_geomean_ms": 3.6846367815509375,
+      "ratio_geomean": 1.2294748635594719,
+      "ratio_ci95_boot": [
+        1.1564178768612732,
+        1.3172860517754308
+      ],
+      "sd_paired_log_diff": 0.34094411315382556,
+      "paired_t_p": 2.482604973967719e-08,
+      "wilcoxon_p": 5.796713177452413e-10,
+      "tost_p_10pct": 0.9992451538927771,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": 2.482604973967719e-08,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    },
+    "E1": {
+      "family": "exploratory",
+      "c13_pct": 0.3,
+      "r_dep_a": 25.0,
+      "n_pairs": 100,
+      "t2_uniform_geomean_ms": 2.996919165051889,
+      "t2_geometry_geomean_ms": 4.207376781410066,
+      "ratio_geomean": 1.4039006558714502,
+      "ratio_ci95_boot": [
+        1.302897622737026,
+        1.5171594451759465
+      ],
+      "sd_paired_log_diff": 0.3921091558861715,
+      "paired_t_p": 9.436530366707776e-14,
+      "wilcoxon_p": 2.8141706530704256e-13,
+      "tost_p_10pct": 0.9999999940690726,
+      "n_censored_curves": 0,
+      "n_fit_fallbacks": 0,
+      "count_matched_exactly": true,
+      "holm_p": null,
+      "verdict": "SUPERIORITY_SUPPORTED"
+    }
+  },
+  "final_verdicts": {
+    "H1": {
+      "discovery": "SUPERIORITY_SUPPORTED",
+      "confirmation": "SUPERIORITY_SUPPORTED",
+      "final": "GEOMETRY_ADVANTAGE_CONFIRMED"
+    },
+    "H2": {
+      "discovery": "SUPERIORITY_SUPPORTED",
+      "confirmation": "SUPERIORITY_SUPPORTED",
+      "final": "GEOMETRY_ADVANTAGE_CONFIRMED"
+    },
+    "H3": {
+      "discovery": "SUPERIORITY_SUPPORTED",
+      "confirmation": "SUPERIORITY_SUPPORTED",
+      "final": "GEOMETRY_ADVANTAGE_CONFIRMED"
+    },
+    "E1": {
+      "discovery": "SUPERIORITY_SUPPORTED",
+      "confirmation": "SUPERIORITY_SUPPORTED",
+      "final": "GEOMETRY_ADVANTAGE_CONFIRMED"
+    }
+  },
+  "cce_convergence_check": {
+    "n_pairs": 8,
+    "tolerance_ln": 0.04879016416943204,
+    "settings": {
+      "ref_o2_rd6": {
+        "ratio_geomean": 1.677580585330846,
+        "delta_ln_vs_ref": 0.0,
+        "runtime_s": 5.210005600005388
+      },
+      "o2_rd8": {
+        "ratio_geomean": 1.6688239924984898,
+        "delta_ln_vs_ref": -0.005233445397797465,
+        "runtime_s": 7.327627900041989
+      },
+      "o3_rd6": {
+        "ratio_geomean": 1.700365066181007,
+        "delta_ln_vs_ref": 0.013490345164931306,
+        "runtime_s": 7.78811969999515
+      }
+    },
+    "status": "PASS"
+  },
+  "posthoc_revival_sampled_check": {
+    "revival_period_ms": 0.00622564217499035,
+    "n_pairs_per_set": 60,
+    "results": {
+      "revival_discovery": {
+        "H1": {
+          "family": "confirmatory",
+          "c13_pct": 1.0999999999999999,
+          "r_dep_a": 10.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 0.9363042575488,
+          "t2_geometry_geomean_ms": 0.9979811443227592,
+          "ratio_geomean": 1.0658726971245718,
+          "ratio_ci95_boot": [
+            1.0308632104534172,
+            1.1151984815750224
+          ],
+          "sd_paired_log_diff": 0.15823953368015384,
+          "paired_t_p": 0.0027751802051682517,
+          "wilcoxon_p": 0.00016381050775077287,
+          "tost_p_10pct": 0.06411921284768113,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 0.003429201912944788,
+          "verdict": "SIGNIFICANT_BUT_BELOW_10PCT"
+        },
+        "H2": {
+          "family": "confirmatory",
+          "c13_pct": 1.0999999999999999,
+          "r_dep_a": 15.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 0.9363042575488,
+          "t2_geometry_geomean_ms": 1.0662933876106258,
+          "ratio_geomean": 1.1388321467234712,
+          "ratio_ci95_boot": [
+            1.0922323951059905,
+            1.194062048989465
+          ],
+          "sd_paired_log_diff": 0.18433653067182465,
+          "paired_t_p": 9.868540606001642e-07,
+          "wilcoxon_p": 1.0238513907139109e-07,
+          "tost_p_10pct": 0.9249053208758756,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 2.9605621818004927e-06,
+          "verdict": "SUPERIORITY_SUPPORTED"
+        },
+        "H3": {
+          "family": "confirmatory",
+          "c13_pct": 0.3,
+          "r_dep_a": 15.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 3.58553405737338,
+          "t2_geometry_geomean_ms": 3.797383678304178,
+          "ratio_geomean": 1.0590845373495046,
+          "ratio_ci95_boot": [
+            1.0265189549473974,
+            1.0969752987237977
+          ],
+          "sd_paired_log_diff": 0.13532508780714983,
+          "paired_t_p": 0.001714600956472394,
+          "wilcoxon_p": 0.030440467413401947,
+          "tost_p_10pct": 0.017034955361854932,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 0.003429201912944788,
+          "verdict": "EQUIVALENT_WITHIN_10PCT"
+        }
+      },
+      "revival_confirmation": {
+        "H1": {
+          "family": "confirmatory",
+          "c13_pct": 1.0999999999999999,
+          "r_dep_a": 10.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 0.8671442084450512,
+          "t2_geometry_geomean_ms": 0.9527645491386494,
+          "ratio_geomean": 1.0987382950376052,
+          "ratio_ci95_boot": [
+            1.061991176034408,
+            1.140852717869268
+          ],
+          "sd_paired_log_diff": 0.14456101968330817,
+          "paired_t_p": 4.616206456598169e-06,
+          "wilcoxon_p": 1.4223291226483314e-06,
+          "tost_p_10pct": 0.4755864815415146,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 9.232412913196338e-06,
+          "verdict": "SIGNIFICANT_BUT_BELOW_10PCT"
+        },
+        "H2": {
+          "family": "confirmatory",
+          "c13_pct": 1.0999999999999999,
+          "r_dep_a": 15.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 0.8671442084450512,
+          "t2_geometry_geomean_ms": 1.0311714360794595,
+          "ratio_geomean": 1.1891579578540217,
+          "ratio_ci95_boot": [
+            1.1296895891300431,
+            1.2599867722687812
+          ],
+          "sd_paired_log_diff": 0.21522915834100206,
+          "paired_t_p": 5.2509828212537656e-08,
+          "wilcoxon_p": 6.890099984365577e-09,
+          "tost_p_10pct": 0.9965968419747361,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 1.5752948463761296e-07,
+          "verdict": "SUPERIORITY_SUPPORTED"
+        },
+        "H3": {
+          "family": "confirmatory",
+          "c13_pct": 0.3,
+          "r_dep_a": 15.0,
+          "n_pairs": 60,
+          "t2_uniform_geomean_ms": 3.5669966410875453,
+          "t2_geometry_geomean_ms": 3.7219019182744093,
+          "ratio_geomean": 1.0434273683923723,
+          "ratio_ci95_boot": [
+            1.010515210402464,
+            1.0786980913556332
+          ],
+          "sd_paired_log_diff": 0.13156646116758725,
+          "paired_t_p": 0.015110113063021307,
+          "wilcoxon_p": 0.06570942338671504,
+          "tost_p_10pct": 0.0014460927888951033,
+          "n_censored_curves": 0,
+          "n_fit_fallbacks": 0,
+          "count_matched_exactly": true,
+          "holm_p": 0.015110113063021307,
+          "verdict": "EQUIVALENT_WITHIN_10PCT"
+        }
+      }
+    },
+    "robustness": {
+      "H1": {
+        "revival_discovery": "SIGNIFICANT_BUT_BELOW_10PCT",
+        "revival_confirmation": "SIGNIFICANT_BUT_BELOW_10PCT",
+        "survives": false
+      },
+      "H2": {
+        "revival_discovery": "SUPERIORITY_SUPPORTED",
+        "revival_confirmation": "SUPERIORITY_SUPPORTED",
+        "survives": true
+      },
+      "H3": {
+        "revival_discovery": "EQUIVALENT_WITHIN_10PCT",
+        "revival_confirmation": "EQUIVALENT_WITHIN_10PCT",
+        "survives": false
+      }
+    },
+    "status": "ADVANTAGE_SURVIVES_PARTIAL"
+  },
+  "material_superiority_gate": "OPEN_FOR_CONFIRMED_AND_ROBUST_HYPOTHESES_ONLY",
+  "n_confirmed_and_robust": 1,
+  "robust_hypotheses": [
+    "H2"
+  ],
+  "supersedes": "G08C comparisons (AUDIT05 C3, C4, C9)",
+  "limitations": [
+    "Nuclear 13C bath only (CCE-2, point dipole); no P1/electron-spin bath, no T1, no strain.",
+    "Single B = 300 G along [111]; Hahn echo only.",
+    "Synthetic numerical study; not an experimental measurement.",
+    "Removing proximal 13C also removes strongly coupled spins that produce ESEEM and that are themselves candidate memory qubits (see T-Q03); the T2 endpoint does not price that trade-off.",
+    "Depleted-core geometries are a known concept (spin-bath 'frozen core'/proximal-spin removal); no novelty is claimed."
+  ],
+  "execution_metrics": {
+    "total_runtime_s": 156.1464175000001,
+    "rss_after_mb": 352.99609375
+  }
+}
