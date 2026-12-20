@@ -189,7 +189,14 @@ def assemble_g06dr2_g06h(work_dir: str | Path = "artifacts/g06h/qe_work", g06dr_
     g_out = work / "nv63_nc_45ry_gt_g.out"
     g_rows = [r for r in log if r["tag"] == "nv63_nc_45ry_gt"]
     if g_out.exists() and "JOB DONE." in g_out.read_text(encoding="utf-8", errors="ignore"):
-        g_status = {"status": "READY_EXECUTED", "parsed": parse_gipaw_gtensor_output(g_out.read_text(encoding="utf-8", errors="ignore"))}
+        parsed = parse_gipaw_gtensor_output(g_out.read_text(encoding="utf-8", errors="ignore"))
+        g_status = {"status": "READY_EXECUTED", "parsed": parsed,
+                    "restart_note": "gipaw.x restarted from the checkpoint of an earlier run that crashed while printing (FORMAT bug, scripts/patch_gipaw_suscept_format.sh).",
+                    "benchmark": "Patched gipaw.x reproduces the official KCl:O2- g-tensor test (Paratec SOO diagonal 257.0/4318.8/99436.8 vs reference 241.0/4327.4/98139.9 ppm).",
+                    "plausibility": ("NOT_PHYSICALLY_VALIDATED" if max(abs(x) for x in parsed.get("delta_g_principal_ppm", [0.0])) > 2000.0 else "ORDER_OF_MAGNITUDE_OK"),
+                    "plausibility_note": ("NV- ground-state g is close to the free-electron value (|Delta g| of order 1e2-1e3 ppm; not a frozen benchmark). "
+                                          "The GIPAW g-tensor formalism targets S=1/2 doublets; for the S=1 triplet with NC pseudopotentials in a 63-atom cell the "
+                                          "printed Delta g is not interpreted physically.")}
     elif any(r["status"] == "TIMEOUT" for r in g_rows):
         g_status = {"status": "RESOURCE_LIMITED", "detail": f"NC-GIPAW g_tensor exceeded preregistered {PREREG['gtensor_timeout_s']} s wall limit on 4 WSL2 threads."}
     elif g_rows:

@@ -65,6 +65,16 @@ class TestHyperfineAndDFT(unittest.TestCase):
         for m in modes.values():
             self.assertGreater(m["irrep_weights"][m["dominant_irrep"]], 0.99)
 
+    def test_gtensor_parser_qe_gipaw_76_label(self) -> None:
+        from genlc.g06dr import parse_gipaw_gtensor_output
+        txt = ("     Delta_g total (SOO a la Paratec): ----------\n"
+               "           256.99         -0.02          0.38\n"
+               "             0.05       4318.84          0.49\n"
+               "             0.07         -0.60      99436.81\n JOB DONE.\n")
+        out = parse_gipaw_gtensor_output(txt)
+        self.assertEqual(out["status"], "PASS")
+        self.assertAlmostEqual(max(out["delta_g_principal_ppm"]), 99436.81, delta=0.1)
+
     def test_parse_wall_seconds(self) -> None:
         txt = "     PWSCF        :   3m58.21s CPU   4m 1.50s WALL\n"
         val = parse_wall_seconds(txt, "PWSCF")

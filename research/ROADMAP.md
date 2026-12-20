@@ -43,7 +43,7 @@
 | T-AUDIT05 | Implementation & report-interface audit | `12` corrections (`reports/audit05_corrections.json`): G07C Γ-phonon key bug (`1291.46`, `-3.08%`), unsourced 14N ref reclassified, G08C under-powered (power `0.04–0.18`), PyCCE field `54.74°` off NV axis in historical runs (C12), CRLF/LF-mixed freeze hashes (content verified) |
 | T-G08D | Exact-count powered geometry study | `100+100` paired exact-count realizations, NV frame; preregistered grid confirms H1–H3, but ESEEM-revival re-estimation (post-hoc) keeps only `1.1%`, `R=15 Å`: `1.11–1.17×` |
 | T-G06DR2 | Hyperfine cutoff convergence | `45/60/75 Ry` PAW: 14N `-2.305/-2.302/-2.307 MHz`, ¹³C `125.95 MHz`, dip `54.2 MHz` → **PASS** |
-| T-G06H | Hyperfine–phonon derivatives `dA/dQ` + g-tensor | Live QE-GIPAW finite differences on C3v core modes (see `reports/g06dr2_g06h_hyperfine_phonon.json`) |
+| T-G06H | Hyperfine–phonon derivatives `dA/dQ` + g-tensor | 5/5 FD pairs: `m3` ¹³C `+90.0`, `m0` ¹⁴N `-2.32`, `m1` (E) ¹³C `+5.0/-85.8/+80.8 MHz/(Å√amu)`; linearity ≤0.31%, C3v rules PASS; g-tensor executed after a gipaw print-bug patch but `NOT_PHYSICALLY_VALIDATED` (Δg 4311/6831 ppm, S=1) |
 | T-G06FR2 | Independent coherence prediction | `200` exact-count CCE realizations (NV frame, converged): PI90 `[1.97, 4.03] ms` vs measured `1.8 ± 0.1 ms` → **INCONSISTENT** |
 | T-G05DR5 | Deterministic open-system frontier | Streaming GKSL RK4: `[4,4]→[5,4]` `Δp_e = 0.01207` (gate **UNRESOLVED**); `[5,4]→[6,4]` `0.0023`, `[5,4]→[5,5]` `0.0005` → frontier closes at `[5,4]` (one-step) |
 | T-Q01 | Electron–¹⁴N–¹³C register | GIPAW ¹³C tensor; dressed all-order model matches lab lines to `3e-6 Hz` (secular model off by `64 kHz`, FAIL reported) |

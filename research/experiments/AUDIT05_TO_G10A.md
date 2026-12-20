@@ -60,8 +60,21 @@ Execution order: P0 first (AUDIT05 → G08D → G06DR2/G06H), then G06FR2, G05DR
   g-tensor with a 5400 s timeout; per-job timeout 4800 s; resumable WSL driver with a 2500 MB memory guard.
 - Result so far (SYNTHETIC, scaled by 1/(2S)): 45/60/75 Ry 14N A_iso −2.305/−2.302/−2.307 MHz; ¹³C shell-1 A_iso
   126.00/125.95/125.95 MHz; dipolar major 54.24/54.25/54.19 MHz → G06DR2 cutoff convergence **PASS**
-  (Δ60→75: 0.005, 0.005, 0.057 MHz). Finite-difference and g-tensor jobs: see `reports/g06dr2_g06h_hyperfine_phonon.json`
-  when the campaign finishes (status recorded there and in `memory/EXPERIMENTS.md`).
+  (Δ60→75: 0.005, 0.005, 0.057 MHz).
+- T-G06H result (SYNTHETIC, `reports/g06dr2_g06h_hyperfine_phonon.json`; units MHz/(Å√amu)): all 5 central-difference pairs
+  complete (wall 144–217 s per SCF or hyperfine job).
+  - m0 (A1, 98% N, 654 cm⁻¹): dA_iso(¹⁴N)/dQ = −2.315, dA_iso(¹³C, each of 3)/dQ = −10.92; linearity 0.007% / 0.010%;
+    zero-point ¹⁴N modulation 0.37 MHz.
+  - m3 (A1, C breathing, 712 cm⁻¹): dA_iso(¹³C)/dQ = +90.04 (equal on all three), ¹⁴N −0.071; linearity 0.31% / 0.03%.
+  - m1 (E, 663 cm⁻¹): ¹³C derivatives +5.0 / −85.8 / +80.8 (sum ≈ 0, equivalence broken at first order as E symmetry
+    requires); ¹⁴N ≈ 0. C3v selection rules PASS for all three modes.
+- g-tensor: the first run crashed while printing (a 6th missing-comma FORMAT bug, `suscept_crystal.f90:337`). Patched with
+  `scripts/patch_gipaw_suscept_format.sh`; the patched gipaw.x reproduces the official KCl:O2⁻ g-tensor test (diagonal
+  257.0/4318.8/99436.8 vs reference 241.0/4327.4/98139.9 ppm). The NV run then completed (restart from its checkpoint):
+  Δg principal 4311 (×2) and 6831 ppm. This is about an order of magnitude larger than the near-free-electron NV⁻ g, and
+  the GIPAW g-tensor formalism targets S=1/2, so the value is reported as **NOT_PHYSICALLY_VALIDATED** (readiness: executed).
+- The g06dr parser now accepts qe-gipaw 7.6's `Delta_g total` label (it previously required a space and parsed nothing).
+  `dvc status` therefore lists the historical `g06dr` stage as changed; it was not re-executed.
 
 ## T-G06FR2: independent coherence prediction (P1)
 - Hypothesis: the measured 0.3% ¹³C single-NV T2 = 1.8 ± 0.1 ms (EXTERNAL, VAL-COHERENCE-T2-ISO-REF; not fitted)
