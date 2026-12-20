@@ -140,7 +140,7 @@ def parse_gipaw_hyperfine_output(text: str, n_atoms_keep: int = 8) -> dict[str, 
 def parse_gipaw_gtensor_output(text: str) -> dict[str, Any]:
     """Parse qe-gipaw 7.6 electronic g-tensor output (Delta g total in ppm)."""
     m = re.search(
-        r"Delta\s+g\s+total.*?\n"
+        r"Delta[\s_]+g\s+total.*?\n"
         r"\s*([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+).*?\n"
         r"\s*([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+).*?\n"
         r"\s*([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+)\s+([+-]?\d+\.\d+)",

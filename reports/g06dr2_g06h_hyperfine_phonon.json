@@ -1,0 +1,782 @@
+{
+  "milestone": "G06DR2_G06H",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T17:54:08.179039+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "de086062039fa523c09ff1e1604590803b17c60a",
+      "branch": "genlc-next-quantum-materials-information",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "cutoffs_ry": [
+      45.0,
+      60.0,
+      75.0
+    ],
+    "tol_n14_aiso_mhz": 0.05,
+    "tol_c13_abs_mhz": 1.0,
+    "tol_c13_rel": 0.01,
+    "fd_modes": {
+      "m0": [
+        0.05,
+        0.1
+      ],
+      "m3": [
+        0.05,
+        0.1
+      ],
+      "m1": [
+        0.05
+      ]
+    },
+    "linearity_rel_tol": 0.1,
+    "c3v_a1_n14_inplane_tol_mhz": 0.01,
+    "c3v_a1_c13_equiv_tol_mhz": 0.05,
+    "gtensor_timeout_s": 5400,
+    "job_timeout_s": 4800
+  },
+  "scientific_gates": {
+    "G06DR2_1_hyperfine_cutoff_convergence": {
+      "status": "PASS",
+      "detail": {
+        "N14_A_iso_mhz": 0.004596499999999892,
+        "C13_A_iso_mhz": 0.004960333333315248,
+        "C13_A_dip_major_mhz": 0.05721909683494175
+      }
+    },
+    "G06DR2_2_gtensor_readiness": {
+      "status": "READY_EXECUTED"
+    },
+    "G06H_1_fd_runs_complete": {
+      "status": "PASS",
+      "detail": "5/5 central-difference pairs complete"
+    },
+    "G06H_2_linearity": {
+      "m0": "PASS",
+      "m3": "PASS",
+      "m1": "NOT_APPLICABLE"
+    },
+    "G06H_3_c3v_selection_rules": {
+      "m0": "PASS",
+      "m3": "PASS",
+      "m1": "PASS"
+    }
+  },
+  "g06dr2_cutoff_convergence": {
+    "values": {
+      "45": {
+        "N14_A_iso_mhz": -2.3049395,
+        "N14_A_dip_tensor_mhz": [
+          [
+            0.0,
+            -0.0234615,
+            -0.0234615
+          ],
+          [
+            -0.0234615,
+            0.0,
+            -0.0234615
+          ],
+          [
+            -0.0234615,
+            -0.0234615,
+            0.0
+          ]
+        ],
+        "N14_A_dip_par_mhz": -0.04692300000000001,
+        "N14_inplane_anisotropy_mhz": 6.938893903907228e-18,
+        "C13_shell1_A_iso_mhz": [
+          125.997818,
+          125.9978135,
+          125.997804
+        ],
+        "C13_shell1_A_dip_major_mhz": [
+          54.24075574053389,
+          54.24075574053387,
+          54.2407557405339
+        ],
+        "C13_shell1_iso_spread_mhz": 1.3999999993075107e-05
+      },
+      "60": {
+        "N14_A_iso_mhz": -2.302087,
+        "N14_A_dip_tensor_mhz": [
+          [
+            -0.0,
+            -0.024144,
+            -0.024144
+          ],
+          [
+            -0.024144,
+            -0.0,
+            -0.024144
+          ],
+          [
+            -0.024144,
+            -0.024144,
+            -0.0
+          ]
+        ],
+        "N14_A_dip_par_mhz": -0.04828800000000001,
+        "N14_inplane_anisotropy_mhz": 0.0,
+        "C13_shell1_A_iso_mhz": [
+          125.947973,
+          125.9479745,
+          125.9479725
+        ],
+        "C13_shell1_A_dip_major_mhz": [
+          54.24607737825666,
+          54.24607737825666,
+          54.24607737825664
+        ],
+        "C13_shell1_iso_spread_mhz": 1.9999999949504854e-06
+      },
+      "75": {
+        "N14_A_iso_mhz": -2.3066835,
+        "N14_A_dip_tensor_mhz": [
+          [
+            0.0,
+            -0.0237415,
+            -0.0237415
+          ],
+          [
+            -0.0237415,
+            0.0,
+            -0.0237415
+          ],
+          [
+            -0.0237415,
+            -0.0237415,
+            0.0
+          ]
+        ],
+        "N14_A_dip_par_mhz": -0.04748300000000001,
+        "N14_inplane_anisotropy_mhz": 3.469446951953614e-18,
+        "C13_shell1_A_iso_mhz": [
+          125.95293,
+          125.95294,
+          125.952931
+        ],
+        "C13_shell1_A_dip_major_mhz": [
+          54.1888582814217,
+          54.1888582814217,
+          54.18885828142172
+        ],
+        "C13_shell1_iso_spread_mhz": 1.0000000003174137e-05
+      }
+    },
+    "delta_60_75": {
+      "N14_A_iso_mhz": 0.004596499999999892,
+      "C13_A_iso_mhz": 0.004960333333315248,
+      "C13_A_dip_major_mhz": 0.05721909683494175
+    },
+    "status": "PASS",
+    "best_vs_experiment": {
+      "N14_A_iso_pred_mhz": -2.3066835,
+      "N14_A_iso_exp_mhz": -2.5133333333333336,
+      "N14_A_iso_rel_err_pct": -8.222141909814331,
+      "N14_A_dip_par_pred_mhz": -0.04748300000000001,
+      "N14_A_dip_par_exp_mhz": 0.3733333333333335,
+      "note": "Experimental reference is a CALIBRATION record; comparison is a consistency check, not independent validation."
+    }
+  },
+  "g06dr2_gtensor_readiness": {
+    "status": "READY_EXECUTED",
+    "parsed": {
+      "job_done": true,
+      "status": "PASS",
+      "delta_g_tensor_ppm": [
+        [
+          5150.81,
+          840.08,
+          840.08
+        ],
+        [
+          840.08,
+          5150.81,
+          840.08
+        ],
+        [
+          840.08,
+          840.08,
+          5150.81
+        ]
+      ],
+      "delta_g_principal_ppm": [
+        4310.73,
+        4310.7300000000005,
+        6830.969999999999
+      ],
+      "g_principal": [
+        2.00663003436256,
+        2.00663003436256,
+        2.00915027436256
+      ],
+      "g_iso": 2.00747011436256
+    },
+    "restart_note": "gipaw.x restarted from the checkpoint of an earlier run that crashed while printing (FORMAT bug, scripts/patch_gipaw_suscept_format.sh).",
+    "benchmark": "Patched gipaw.x reproduces the official KCl:O2- g-tensor test (Paratec SOO diagonal 257.0/4318.8/99436.8 vs reference 241.0/4327.4/98139.9 ppm).",
+    "plausibility": "NOT_PHYSICALLY_VALIDATED",
+    "plausibility_note": "NV- ground-state g is close to the free-electron value (|Delta g| of order 1e2-1e3 ppm; not a frozen benchmark). The GIPAW g-tensor formalism targets S=1/2 doublets; for the S=1 triplet with NC pseudopotentials in a 63-atom cell the printed Delta g is not interpreted physically.",
+    "log": [
+      {
+        "tag": "nv63_nc_45ry_gt",
+        "output": "nv63_nc_45ry_gt_scf.out",
+        "status": "DONE",
+        "wall_s": 80
+      },
+      {
+        "tag": "nv63_nc_45ry_gt",
+        "output": "nv63_nc_45ry_gt_g.out",
+        "status": "FAIL_RC_2",
+        "wall_s": 1586
+      },
+      {
+        "tag": "nv63_nc_45ry_gt",
+        "output": "nv63_nc_45ry_gt_scf.out",
+        "status": "CACHED",
+        "wall_s": 0
+      },
+      {
+        "tag": "nv63_nc_45ry_gt",
+        "output": "nv63_nc_45ry_gt_g.out",
+        "status": "DONE",
+        "wall_s": 141
+      }
+    ]
+  },
+  "g06h_hyperfine_phonon_derivatives": {
+    "m0": {
+      "freq_cm1": 654.3153128367251,
+      "dominant_irrep": "A1",
+      "irrep_weights": {
+        "A1": 0.9999999999999994,
+        "A2": 2.407412430484045e-35,
+        "E": -1.5527788644450048e-17
+      },
+      "nitrogen_weight": 0.9810616194181492,
+      "Q_zpf_A_sqrt_amu": 0.16051096513807558,
+      "rows": [
+        {
+          "dq": 0.05,
+          "status": "PASS",
+          "dA_N14_iso_dQ": -2.3154150000000007,
+          "dA_N14_dip_par_dQ": 0.25812,
+          "dA_C13_iso_dQ_per_atom": [
+            -10.923289999999923,
+            -10.92324000000005,
+            -10.923259999999999
+          ],
+          "dA_C13_dip_major_dQ_per_atom": [
+            0.22705848345196955,
+            0.2270584834518985,
+            0.22705848345211166
+          ],
+          "d2A_N14_iso_dQ2": -1.1793999999998304,
+          "N14_inplane_anisotropy_plus_mhz": 0.0,
+          "C13_iso_spread_plus_mhz": 2.999999992425728e-06
+        },
+        {
+          "dq": 0.1,
+          "status": "PASS",
+          "dA_N14_iso_dQ": -2.3152424999999988,
+          "dA_N14_dip_par_dQ": 0.25818000000000013,
+          "dA_C13_iso_dQ_per_atom": [
+            -10.922152500000024,
+            -10.922132500000004,
+            -10.922120000000035
+          ],
+          "dA_C13_dip_major_dQ_per_atom": [
+            0.2266883287940047,
+            0.22668832879396916,
+            0.22668832879425338
+          ],
+          "d2A_N14_iso_dQ2": -1.2020499999999321,
+          "N14_inplane_anisotropy_plus_mhz": 1.734723475976807e-18,
+          "C13_iso_spread_plus_mhz": 5.000000001587068e-06
+        }
+      ],
+      "linearity": {
+        "N14_rel_diff": 7.450623422898782e-05,
+        "C13_mean_rel_diff": 0.00010330703047560223,
+        "status": "PASS"
+      },
+      "c3v_selection_rule": {
+        "expect": "A1: 14N stays axial, three 13C stay equivalent",
+        "N14_inplane_anisotropy_mhz": 0.0,
+        "C13_iso_spread_mhz": 2.999999992425728e-06,
+        "status": "PASS"
+      },
+      "zero_point_N14_modulation_mhz": 0.3716494963451774
+    },
+    "m3": {
+      "freq_cm1": 711.6292743320408,
+      "dominant_irrep": "A1",
+      "irrep_weights": {
+        "A1": 0.9999999999999994,
+        "A2": 4.622231866529366e-33,
+        "E": -1.999260635851539e-18
+      },
+      "nitrogen_weight": 0.01784548182576424,
+      "Q_zpf_A_sqrt_amu": 0.15391159736487897,
+      "rows": [
+        {
+          "dq": 0.05,
+          "status": "PASS",
+          "dA_N14_iso_dQ": -0.07106500000000349,
+          "dA_N14_dip_par_dQ": 0.1376200000000001,
+          "dA_C13_iso_dQ_per_atom": [
+            90.03983999999988,
+            90.03980499999997,
+            90.03981999999993
+          ],
+          "dA_C13_dip_major_dQ_per_atom": [
+            -1.6833880486925068,
+            -1.6833880486922936,
+            -1.6833880486922936
+          ],
+          "d2A_N14_iso_dQ2": 0.24979999999992225,
+          "N14_inplane_anisotropy_plus_mhz": 3.469446951953614e-18,
+          "C13_iso_spread_plus_mhz": 2.4999999936881068e-06
+        },
+        {
+          "dq": 0.1,
+          "status": "PASS",
+          "dA_N14_iso_dQ": -0.0708450000000016,
+          "dA_N14_dip_par_dQ": 0.13757,
+          "dA_C13_iso_dQ_per_atom": [
+            90.01216999999997,
+            90.01216749999998,
+            90.01216500000005
+          ],
+          "dA_C13_dip_major_dQ_per_atom": [
+            -1.6846940747395678,
+            -1.6846940747395323,
+            -1.6846940747396388
+          ],
+          "d2A_N14_iso_dQ2": 0.23059999999999187,
+          "N14_inplane_anisotropy_plus_mhz": 6.938893903907228e-18,
+          "C13_iso_spread_plus_mhz": 2.500000022109816e-06
+        }
+      ],
+      "linearity": {
+        "N14_rel_diff": 0.00310537088011688,
+        "C13_mean_rel_diff": 0.00030722698313640195,
+        "status": "PASS"
+      },
+      "c3v_selection_rule": {
+        "expect": "A1: 14N stays axial, three 13C stay equivalent",
+        "N14_inplane_anisotropy_mhz": 3.469446951953614e-18,
+        "C13_iso_spread_mhz": 2.4999999936881068e-06,
+        "status": "PASS"
+      },
+      "zero_point_N14_modulation_mhz": 0.010937727666735661
+    },
+    "m1": {
+      "freq_cm1": 663.2889158149908,
+      "dominant_irrep": "E",
+      "irrep_weights": {
+        "A1": 3.747089299799806e-30,
+        "A2": 1.2942249226282225e-31,
+        "E": 0.9999999999999998
+      },
+      "nitrogen_weight": 0.0022318213433463008,
+      "Q_zpf_A_sqrt_amu": 0.15942149528468796,
+      "rows": [
+        {
+          "dq": 0.05,
+          "status": "PASS",
+          "dA_N14_iso_dQ": -0.00023999999999801958,
+          "dA_N14_dip_par_dQ": 1.0000000000010001e-05,
+          "dA_C13_iso_dQ_per_atom": [
+            5.017884999999893,
+            -85.76469499999988,
+            80.75412499999985
+          ],
+          "dA_C13_dip_major_dQ_per_atom": [
+            -0.8258672872830175,
+            14.12983023275018,
+            -13.306342099036286
+          ],
+          "d2A_N14_iso_dQ2": 0.24520000000016745,
+          "N14_inplane_anisotropy_plus_mhz": 0.001948927425819414,
+          "C13_iso_spread_plus_mhz": 8.322225499999988
+        }
+      ],
+      "linearity": null,
+      "c3v_selection_rule": {
+        "expect": "E: 13C equivalence broken at first order (dA_iso/dQ differs between atoms)",
+        "C13_dAdQ_spread": 166.51881999999972,
+        "status": "PASS"
+      },
+      "zero_point_N14_modulation_mhz": 3.826115886800939e-05
+    }
+  },
+  "campaign_log": [
+    {
+      "tag": "nv63_paw_60ry",
+      "output": "nv63_paw_60ry_scf.out",
+      "status": "DONE",
+      "wall_s": 238
+    },
+    {
+      "tag": "nv63_paw_60ry",
+      "output": "nv63_paw_60ry_hf.out",
+      "status": "DONE",
+      "wall_s": 277
+    },
+    {
+      "tag": "nv63_paw_75ry",
+      "output": "nv63_paw_75ry_scf.out",
+      "status": "DONE",
+      "wall_s": 390
+    },
+    {
+      "tag": "nv63_paw_75ry",
+      "output": "nv63_paw_75ry_hf.out",
+      "status": "DONE",
+      "wall_s": 395
+    },
+    {
+      "tag": "nv63_paw45_m0_p050",
+      "output": "nv63_paw45_m0_p050_scf.out",
+      "status": "DONE",
+      "wall_s": 209
+    },
+    {
+      "tag": "nv63_paw45_m0_p050",
+      "output": "nv63_paw45_m0_p050_hf.out",
+      "status": "DONE",
+      "wall_s": 189
+    },
+    {
+      "tag": "nv63_paw45_m0_m050",
+      "output": "nv63_paw45_m0_m050_scf.out",
+      "status": "DONE",
+      "wall_s": 216
+    },
+    {
+      "tag": "nv63_paw45_m0_m050",
+      "output": "nv63_paw45_m0_m050_hf.out",
+      "status": "DONE",
+      "wall_s": 208
+    },
+    {
+      "tag": "nv63_paw45_m0_p100",
+      "output": "nv63_paw45_m0_p100_scf.out",
+      "status": "DONE",
+      "wall_s": 192
+    },
+    {
+      "tag": "nv63_paw45_m0_p100",
+      "output": "nv63_paw45_m0_p100_hf.out",
+      "status": "DONE",
+      "wall_s": 192
+    },
+    {
+      "tag": "nv63_paw45_m0_m100",
+      "output": "nv63_paw45_m0_m100_scf.out",
+      "status": "DONE",
+      "wall_s": 205
+    },
+    {
+      "tag": "nv63_paw45_m0_m100",
+      "output": "nv63_paw45_m0_m100_hf.out",
+      "status": "DONE",
+      "wall_s": 186
+    },
+    {
+      "tag": "nv63_paw45_m3_p050",
+      "output": "nv63_paw45_m3_p050_scf.out",
+      "status": "DONE",
+      "wall_s": 217
+    },
+    {
+      "tag": "nv63_paw45_m3_p050",
+      "output": "nv63_paw45_m3_p050_hf.out",
+      "status": "DONE",
+      "wall_s": 158
+    },
+    {
+      "tag": "nv63_paw45_m3_m050",
+      "output": "nv63_paw45_m3_m050_scf.out",
+      "status": "DONE",
+      "wall_s": 162
+    },
+    {
+      "tag": "nv63_paw45_m3_m050",
+      "output": "nv63_paw45_m3_m050_hf.out",
+      "status": "DONE",
+      "wall_s": 154
+    },
+    {
+      "tag": "nv63_paw45_m3_p100",
+      "output": "nv63_paw45_m3_p100_scf.out",
+      "status": "DONE",
+      "wall_s": 150
+    },
+    {
+      "tag": "nv63_paw45_m3_p100",
+      "output": "nv63_paw45_m3_p100_hf.out",
+      "status": "DONE",
+      "wall_s": 152
+    },
+    {
+      "tag": "nv63_paw45_m3_m100",
+      "output": "nv63_paw45_m3_m100_scf.out",
+      "status": "DONE",
+      "wall_s": 144
+    },
+    {
+      "tag": "nv63_paw45_m3_m100",
+      "output": "nv63_paw45_m3_m100_hf.out",
+      "status": "DONE",
+      "wall_s": 153
+    },
+    {
+      "tag": "nv63_paw45_m1_p050",
+      "output": "nv63_paw45_m1_p050_scf.out",
+      "status": "DONE",
+      "wall_s": 144
+    },
+    {
+      "tag": "nv63_paw45_m1_p050",
+      "output": "nv63_paw45_m1_p050_hf.out",
+      "status": "DONE",
+      "wall_s": 154
+    },
+    {
+      "tag": "nv63_paw45_m1_m050",
+      "output": "nv63_paw45_m1_m050_scf.out",
+      "status": "DONE",
+      "wall_s": 147
+    },
+    {
+      "tag": "nv63_paw45_m1_m050",
+      "output": "nv63_paw45_m1_m050_hf.out",
+      "status": "DONE",
+      "wall_s": 155
+    },
+    {
+      "tag": "nv63_nc_45ry_gt",
+      "output": "nv63_nc_45ry_gt_scf.out",
+      "status": "DONE",
+      "wall_s": 80
+    },
+    {
+      "tag": "nv63_nc_45ry_gt",
+      "output": "nv63_nc_45ry_gt_g.out",
+      "status": "FAIL_RC_2",
+      "wall_s": 1586
+    },
+    {
+      "tag": "nv63_paw_60ry",
+      "output": "nv63_paw_60ry_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw_60ry",
+      "output": "nv63_paw_60ry_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw_75ry",
+      "output": "nv63_paw_75ry_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw_75ry",
+      "output": "nv63_paw_75ry_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_p050",
+      "output": "nv63_paw45_m0_p050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_p050",
+      "output": "nv63_paw45_m0_p050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_m050",
+      "output": "nv63_paw45_m0_m050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_m050",
+      "output": "nv63_paw45_m0_m050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_p100",
+      "output": "nv63_paw45_m0_p100_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_p100",
+      "output": "nv63_paw45_m0_p100_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_m100",
+      "output": "nv63_paw45_m0_m100_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m0_m100",
+      "output": "nv63_paw45_m0_m100_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_p050",
+      "output": "nv63_paw45_m3_p050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_p050",
+      "output": "nv63_paw45_m3_p050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_m050",
+      "output": "nv63_paw45_m3_m050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_m050",
+      "output": "nv63_paw45_m3_m050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_p100",
+      "output": "nv63_paw45_m3_p100_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_p100",
+      "output": "nv63_paw45_m3_p100_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_m100",
+      "output": "nv63_paw45_m3_m100_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m3_m100",
+      "output": "nv63_paw45_m3_m100_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m1_p050",
+      "output": "nv63_paw45_m1_p050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m1_p050",
+      "output": "nv63_paw45_m1_p050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m1_m050",
+      "output": "nv63_paw45_m1_m050_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_paw45_m1_m050",
+      "output": "nv63_paw45_m1_m050_hf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_nc_45ry_gt",
+      "output": "nv63_nc_45ry_gt_scf.out",
+      "status": "CACHED",
+      "wall_s": 0
+    },
+    {
+      "tag": "nv63_nc_45ry_gt",
+      "output": "nv63_nc_45ry_gt_g.out",
+      "status": "DONE",
+      "wall_s": 141
+    }
+  ],
+  "wall_seconds": {
+    "nv63_nc_45ry_gt_scf.out": 80.38,
+    "nv63_paw45_m0_m050_scf.out": 215.95,
+    "nv63_paw45_m0_m100_scf.out": 205.43,
+    "nv63_paw45_m0_p050_scf.out": 209.67000000000002,
+    "nv63_paw45_m0_p100_scf.out": 192.19,
+    "nv63_paw45_m1_m050_scf.out": 147.32999999999998,
+    "nv63_paw45_m1_p050_scf.out": 143.71,
+    "nv63_paw45_m3_m050_scf.out": 162.07999999999998,
+    "nv63_paw45_m3_m100_scf.out": 144.31,
+    "nv63_paw45_m3_p050_scf.out": 216.46,
+    "nv63_paw45_m3_p100_scf.out": 149.77,
+    "nv63_paw_60ry_scf.out": 237.62,
+    "nv63_paw_75ry_scf.out": 390.73,
+    "nv63_paw45_m0_m050_hf.out": 207.68,
+    "nv63_paw45_m0_m100_hf.out": 185.76,
+    "nv63_paw45_m0_p050_hf.out": 188.56,
+    "nv63_paw45_m0_p100_hf.out": 191.76,
+    "nv63_paw45_m1_m050_hf.out": 154.17000000000002,
+    "nv63_paw45_m1_p050_hf.out": 153.77,
+    "nv63_paw45_m3_m050_hf.out": 154.27,
+    "nv63_paw45_m3_m100_hf.out": 153.19,
+    "nv63_paw45_m3_p050_hf.out": 158.57,
+    "nv63_paw45_m3_p100_hf.out": 151.9,
+    "nv63_paw_60ry_hf.out": 276.44,
+    "nv63_paw_75ry_hf.out": 394.99
+  },
+  "units": {
+    "A": "MHz",
+    "Q": "A*sqrt(amu) mass-weighted normal coordinate",
+    "dA/dQ": "MHz/(A*sqrt(amu))"
+  },
+  "limitations": [
+    "PBE functional, 63-atom supercell, Gamma-only, clamped-core 4-atom modes (not full defect phonons).",
+    "Experimental 14N reference is a CALIBRATION record; no independent-validation claim is made.",
+    "dA/dQ are derivatives of GIPAW hyperfine tensors; spin-phonon relaxation rates are NOT computed here."
+  ],
+  "assembly_runtime_s": 0.36406439999700524
+}

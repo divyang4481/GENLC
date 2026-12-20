@@ -32,3 +32,4 @@
 - D030: Freeze-manifest integrity is checked on line-ending-normalized content because committed manifests mix CRLF and LF hashes; frozen YAML pinned `eol=crlf`; manifests left untouched.
 - D031: Quantum-information stages use the all-order dressed manifold Hamiltonian (secular model fails by 64 kHz) and T2* computed in the NV frame; concurrence (not mode weights) is the entanglement measure.
 - D032: T-G10A uses a density-matched diamond control and a held-out external benchmark (Seo 2016, not fitted); material superiority is limited to the preregistered gate scope and is not claimed when the held-out benchmark fails.
+- D033: Patch the 6th qe-gipaw 7.6 FORMAT bug (`suscept_crystal.f90:337`) in the isolated build only, validated by the official KCl:O2⁻ g-tensor test; report GIPAW g-tensors for S=1 NV⁻ as executed but not physically validated.

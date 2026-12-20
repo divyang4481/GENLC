@@ -1287,3 +1287,37 @@ stages:
       hash: md5
       md5: a051609403084b85ada324cde53432c0
       size: 8239
+  g06h:
+    cmd: python -m genlc.run --stage g06h --params params.yaml
+    deps:
+    - path: artifacts/g06h/qe_work
+      hash: md5
+      md5: 3684b7d4cd939402a56955f90ac52768.dir
+      size: 4384839
+      nfiles: 54
+    - path: src/genlc/g06h.py
+      hash: md5
+      md5: b9ed96ccaa1fa610af12b8dffad334a0
+      size: 16780
+    - path: src/genlc/gipaw_normalization.py
+      hash: md5
+      md5: 7f3868f73c6baef7931f19c06fa206d4
+      size: 1595
+    - path: src/genlc/qe_campaign.py
+      hash: md5
+      md5: dc5b42925a599e55e4aa82148d8dbb44
+      size: 6658
+    params:
+      params.yaml:
+        g06h:
+          active_profile: standard
+          work_dir: artifacts/g06h/qe_work
+    outs:
+    - path: artifacts/g06h/g06h_results.json
+      hash: md5
+      md5: 2c056ad7f635cee79a35c92545c6d48b
+      size: 21727
+    - path: reports/g06dr2_g06h_hyperfine_phonon.json
+      hash: md5
+      md5: 2c056ad7f635cee79a35c92545c6d48b
+      size: 21727
