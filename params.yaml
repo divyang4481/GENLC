@@ -388,3 +388,47 @@ g08a:
 g08b:
   active_profile: standard
   registry_path: "data/materials/candidate_registry.yaml"
+g06dr:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06dr/qe_work"
+  n_threads: 4
+g06er:
+  active_profile: standard
+  pseudo_dir: "data/pseudopotentials"
+  pseudo_c: "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  pseudo_n: "N.pbe-n-kjpaw_psl.1.0.0.UPF"
+  work_dir: "artifacts/g06er/qe_work"
+  run_live_m0_check: true
+  n_threads: 4
+g06g:
+  active_profile: standard
+  broadening_sigma_mev: 4.0
+g06fr:
+  active_profile: standard
+  seed: 42
+g07c:
+  active_profile: standard
+g08c:
+  active_profile: standard
+  seed: 42
+g09a:
+  active_profile: standard
+  export_dir: "artifacts/g09a/structures"
+g05dr4:
+  active_profile: standard
+  seed: 42
+  omega_e: 1.15
+  omega_n: 1.00
+  g_en: 0.25
+  kappa_ref: 0.35
+  target_omega_p: 1.10
+  g_e: 0.40
+  g_n: 0.12
+  gamma_ph: 0.05
+  gamma_phi: 0.02
+  t_max: 30.0
+  n_times: 61
+  cache_dir: "artifacts/g05dr4/cache"

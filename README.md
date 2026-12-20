@@ -69,7 +69,7 @@ $$
 J(\omega) = \sum_k |g_k|^2 \delta(\omega - \omega_k)
 $$
 
-Full derivations, units, assumptions, validity limits, and code mappings live in **[docs/theory/00–06](docs/index.md#theory-chapters)**.
+Full derivations, units, assumptions, validity limits, and code mappings live in **[docs/theory/00–16](docs/index.md#theory-chapters)**.
 
 ---
 
@@ -126,6 +126,14 @@ flowchart TD
 | **G07B validation** | Expanded non-circular splits | `47/47` CrossRef DOIs resolved; `0` leakage; `BLIND`/`DATA_UNAVAILABLE` isolated | Frozen SHA-256 manifest | **PARTIAL** [`g07b_independent_validation.json`](reports/g07b_independent_validation.json) |
 | **G08A inverse design** | 5-layer graph + SciPy Pareto (300 K) | $T_1$ knee at **`0.186%` $^{13}\text{C}$** (`η_AC = 15.4` vs nat. `39.0 nT/√Hz`) | Matched 300 K controls | **SCOPED_BASELINE** [`g08a_inverse_design.json`](reports/g08a_inverse_design.json) |
 | **G08B screening** | Literature-supported registry | **`7`** stable-isotope hosts validated (`0` schema errors; no secondary DFT) | Schema complete | **PASS** [`g08b_material_screening.json`](reports/g08b_material_screening.json) |
+| **T-G06DR QE-GIPAW** | Isolated `q-e/qe-gipaw 7.6` (`45 Ry`) | `KCl:O2-` `-0.16%/-1.63%`; NV⁻ PAW `14N` **`-2.305 MHz`** (`-8.3%`), `13C A_dip` **`+54.24 MHz`** (`+10.9%`); NC `-2.750 MHz` | Exp `-2.51` / `+48.9 MHz` | **PARTIAL** (`g_tensor` deferred) [`g06dr_gipaw_hyperfine.json`](reports/g06dr_gipaw_hyperfine.json) |
+| **T-G06ER `C3v` tensors** | Pure-`C3v` `m0` + `63`-at bulk FC embed | `|dE/dD|` **`0.2675→0.00723/0.00307`** (`37×/87×`); SO(3) `5.92e-16`; `0` imag modes | `≤ 0.05`, `ASR ≤ 1e-12` | **PARTIAL** (`dA/dQ` pending) [`g06er_spin_phonon_tensors.json`](reports/g06er_spin_phonon_tensors.json) |
+| **T-G06G spin–phonon** | SymPy `C3v` + `J_α(ω)` + QuTiP GKSL | `6/6` allowed, `3/3` forbidden; `E` peak **`70.0 meV`**; `TD=1.77e-16` | Orbach `73±4 meV` | **PASS_SCOPED** [`g06g_advanced_spin_phonon.json`](reports/g06g_advanced_spin_phonon.json) |
+| **T-G06FR decoherence** | Live PyCCE DD + separated channels | `0.001→1.377 ms` (`1.1%`); P1/surface/`T₁`/B-noise separated | `+47.2%` gap preserved | **PARTIAL** [`g06fr_decoherence_budget.json`](reports/g06fr_decoherence_budget.json) |
+| **T-G07C frozen matrix** | SHA-256 non-circular predictive tests | **`28`** records (`16` indep., `0` leakage): **`6 PASS / 1 UNRES / 1 UNAVAIL`** | Separated uncertainties | **PARTIAL** [`g07c_independent_validation.json`](reports/g07c_independent_validation.json) |
+| **T-G08C geom. vs iso.** | Live PyCCE `6`-realization controls | **`0/3`** core-depletion wins (`p<0.05`); Sobol `S_T`: P1 `0.635`, `13C` `0.617`, `R_dep` `0.003` | `>10%` & `p<0.05` | **NULL_RESULT** [`g08c_geometry_vs_isotope.json`](reports/g08c_geometry_vs_isotope.json) |
+| **T-G09A spec** | `GENLC-DIA-NV-ISO-01` + ASE/pymatgen | Exported 63-at NV⁻ CIF, POSCAR & JSON | Non-fabrication proposal | **PASS** [`g09a_engineering_spec.json`](reports/g09a_engineering_spec.json) |
+| **T-G05DR4 MCWF** | `1000`-traj adaptive MCWF (`CI95` stop) | `[4,4]→[5,4]` `Δp_e=0.01141`, `CI95=0.00340` (`ub=0.01481`) | `≤ 0.01` | **UNRESOLVED** [`g05dr4_quantum_closure.json`](reports/g05dr4_quantum_closure.json) |
 
 ![G06D First-Principles PyZFS Benchmark](docs/assets/plots/g06d_pyzfs_benchmark.svg)
 ![G06E Ab Initio Spin-Phonon Coupling](docs/assets/plots/g06e_spin_phonon_modes.svg)
@@ -189,7 +197,7 @@ GENLC/
 ├── docs/
 │   ├── index.md               # Documentation hub
 │   ├── architecture.md        # System & data-flow guide
-│   ├── theory/00..06_*.md     # 7 interconnected physics & math chapters
+│   ├── theory/00..16_*.md     # 17 interconnected physics & math chapters
 │   └── assets/{svg,mermaid,plots}/
 ├── research/
 │   ├── HYPOTHESIS.md          # Original, refined & null hypotheses
@@ -201,7 +209,7 @@ GENLC/
 ├── scripts/                   # sync_agent_skills.py, generate_research_figures.py, validate_documentation.py
 ├── configs/                   # Material registries, QE & Phonopy YAML configs
 ├── data/                      # Versioned calibration/validation YAMLs (+ gitignored UPFs)
-├── notebooks/                 # 01–17 thin exploration & report notebooks
+├── notebooks/                 # 01–28 thin exploration & report notebooks
 ├── reports/                   # Compact Git-tracked JSON metrics
 ├── tests/                     # Lightweight unit & validation test suite
 └── memory/                    # Shared Git-tracked agent memory
@@ -264,6 +272,7 @@ Stages gracefully return `NOT_RUN` when external binaries or UPFs are absent, ke
 | 25 | [`25_pycce_coherence.ipynb`](notebooks/25_pycce_coherence.ipynb) | PyCCE $^{13}\text{C}$ bath $T_2$, Ramsey $T_2^*$ & CCE convergence (G06F) |
 | 26 | [`26_inverse_design_pareto.ipynb`](notebooks/26_inverse_design_pareto.ipynb) | 5-layer graph Pareto design & candidate screening (G08A / G08B) |
 | 27 | [`27_ab_initio_spin_phonon.ipynb`](notebooks/27_ab_initio_spin_phonon.ipynb) | Central FD `∂D/∂Qₖ`, linearity & $C_{3v}$ selection rules (G06E) |
+| 28 | [`28_g06dr_to_g09a_validation.ipynb`](notebooks/28_g06dr_to_g09a_validation.ipynb) | T-G06DR–G09A & T-G05DR4 synthesis, SymPy C₃ᵥ & G08C matched controls |
 
 ---
 
@@ -285,13 +294,14 @@ All agent clients share canonical policy in [`AGENTS.md`](AGENTS.md) and Git-tra
 
 - PBE Kohn–Sham band gaps underestimate quasiparticle gaps (`4.137 eV` vs `5.47 eV` in diamond).
 - Harmonic Phonopy omits anharmonicity, zero-point renormalization, and thermal expansion.
-- Bulk diamond phonons do not yield $\text{NV}^-$ spin–phonon coupling; `gipaw.x`, HSE06, and charged-defect FNV corrections are not yet installed/executed.
-- Open-system joint `(M, N_ph)` convergence at `M ≥ 5` remains `UNRESOLVED` within laptop memory limits.
+- Bulk diamond phonons do not yield $\text{NV}^-$ spin–phonon coupling; isolated `qe-gipaw 7.6` is now built for hyperfine (`45 Ry`), while `g_tensor` on 63-atom NV⁻, `dA/dQ` FD sweep, HSE06, `phono3py`, and charged-defect FNV corrections remain pending/deferred.
+- Controlled spatial core-depletion tests (`T-G08C`) show no statistically significant advantage over matched uniform isotopic dilution (`0/3` at `p < 0.05`).
+- Open-system joint `(M, N_ph)` convergence at `M ≥ 5` remains `UNRESOLVED` within laptop memory limits (`T-G05DR4`: `[4,4]→[5,4]` `Δp_e = 0.01141`, `CI95 = 0.00340`).
 - Magnetometry sensitivities use literature-supplied $T_2^*, T_2$, not ab initio predictions.
 - No novel material discovery, device superiority, or energy generation is claimed.
 
 ---
 
-- Theory chapters: **`docs/theory/00..13_*.md`** (14 chapters), [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md), [`docs/materials/README.md`](docs/materials/README.md), [`docs/mathematics/README.md`](docs/mathematics/README.md), and separate nuclear-transition literature track [`research/nuclear_track/T_GN01_nuclear_transitions.md`](research/nuclear_track/T_GN01_nuclear_transitions.md).
+- Theory chapters: **`docs/theory/00..16_*.md`** (17 chapters, adding `C3v` spin–phonon symmetry, decoherence budget & controlled geometry vs isotope design), [`docs/materials/ENGINEERING_SPEC_G09A.md`](docs/materials/ENGINEERING_SPEC_G09A.md), [`docs/EQUATION_TRACEABILITY.md`](docs/EQUATION_TRACEABILITY.md), [`docs/materials/README.md`](docs/materials/README.md), [`docs/mathematics/README.md`](docs/mathematics/README.md), and separate nuclear-transition literature track [`research/nuclear_track/T_GN01_nuclear_transitions.md`](research/nuclear_track/T_GN01_nuclear_transitions.md).
 - CI workflows: [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (lightweight unit tests & non-DFT stages), [`docs-validation.yml`](.github/workflows/docs-validation.yml) (docs & consistency), [`local-dft-manual.yml`](.github/workflows/local-dft-manual.yml) (manual self-hosted DFT reproduction).
 - Alternative host literature comparison: [`research/literature/MATERIAL_COMPARISON.md`](research/literature/MATERIAL_COMPARISON.md) (Diamond $\text{NV}^-$, 4H-SiC, hBN).

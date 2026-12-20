@@ -1,0 +1,18 @@
+name: genlc-qe-gipaw
+# Isolated WSL2 Ubuntu environment for compiling and running QE 7.6 + qe-gipaw 7.6
+# Installed to ~/qe_gipaw_env (leaving /opt/qe_env QE 7.6 untouched).
+channels:
+  - conda-forge
+dependencies:
+  - gfortran
+  - gcc
+  - gxx
+  - make
+  - cmake
+  - pkg-config
+  - openmpi
+  - openblas
+  - fftw
+  - hdf5
+  - git
+  - curl

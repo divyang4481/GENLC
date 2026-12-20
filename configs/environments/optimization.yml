@@ -1,0 +1,21 @@
+name: genlc-optimization
+# Isolated environment manifest for multi-objective inverse design & sensitivity analysis (T-G08C / T-ENG03)
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - "numpy>=2.0,<3"
+  - "scipy>=1.13"
+  - sympy>=1.13
+  - pandas>=2.2
+  - ase>=3.24
+  - pymatgen>=2025.1
+  - spglib>=2.5
+  - scikit-learn>=1.5
+  - optuna>=4.0
+  - pip
+  - pip:
+      - SALib>=1.5
+      - highspy>=1.7
+      # Optional Bayesian multi-objective optimization (heavy PyTorch stack):
+      # - botorch>=0.12

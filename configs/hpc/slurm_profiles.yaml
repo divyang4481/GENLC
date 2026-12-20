@@ -1,0 +1,36 @@
+# Optional HPC execution profiles (manual submission only; NO paid cloud provisioning)
+profiles:
+  local_workstation:
+    mode: local_windows_plus_wsl2
+    host_ram_gb: 28.0
+    host_threads: 16
+    wsl2_ram_cap_gb: 8.0
+    wsl2_swap_gb: 16.0
+    wsl2_vcpus: 4
+    gpu_name: "NVIDIA GeForce RTX 4050 Laptop GPU"
+    gpu_vram_gb: 6.0
+    notes: "Primary execution target; CPU-first with CUDA FFT acceleration for PyZFS."
+
+  hpc_cpu_dft:
+    mode: hpc_slurm
+    partition: cpu
+    nodes: 1
+    ntasks: 32
+    mem_gb: 128
+    walltime: "12:00:00"
+    suitable_for:
+      - "128-atom 4x4x4 bulk diamond phonon supercell (G06B-R3)"
+      - "Full 63-atom NV- defect Hessian (189 displacements -> 378 SCFs)"
+      - "Hybrid-functional HSE06 + all-electron GIPAW hyperfine convergence"
+
+  hpc_gpu_quantum:
+    mode: hpc_slurm
+    partition: gpu
+    nodes: 1
+    ntasks: 8
+    gpus: 1
+    mem_gb: 64
+    walltime: "08:00:00"
+    suitable_for:
+      - "Joint open-system Krylov-Fock frontier (5,5) and (6,4) (T-G05DR4)"
+      - "Large-bath CCE-3/4 convergence studies with GPU linear algebra"

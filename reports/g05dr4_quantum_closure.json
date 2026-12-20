@@ -1,0 +1,257 @@
+{
+  "milestone": "G05DR4",
+  "profile": "standard",
+  "status": "UNRESOLVED",
+  "provenance": {
+    "timestamp_utc": "2026-12-19T20:18:13.190893+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "079dac61c5d6c2521cfcaba1d64f11a97e69147b",
+      "branch": "g06dr-g06g-material-validation",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 166.72351630000048,
+    "peak_traced_mb": 159.6252613067627,
+    "rss_after_mb": 233.0625
+  },
+  "scientific_gates": {
+    "G05DR4_1_frontier_44_to_54": {
+      "status": "UNRESOLVED_EXCEEDS_TOL",
+      "detail": "delta_p_e=0.01141, CI95_hw=0.00340, upper_bound=0.01481 vs tol=0.01."
+    },
+    "G05DR4_2_memory_guards_enforced": {
+      "status": "PASS",
+      "detail": "Resource-limited points explicitly guarded: 2 ([(5, 5), (6, 4)])."
+    }
+  },
+  "prior_g05dr3_44_to_54": {
+    "from": [
+      4,
+      4
+    ],
+    "to": [
+      5,
+      4
+    ],
+    "delta_p_e_trapz": 0.01019099912976712,
+    "sem_diff_p_e": 0.0024055028502767872,
+    "ci95_halfwidth_diff": 0.004714785586542503,
+    "upper_bound_abs_diff_plus_ci95": 0.014905784716309623,
+    "delta_bell_c_trapz": 0.0015772193675805957,
+    "tolerance": 0.01,
+    "classification": "UNRESOLVED_EXCEEDS_TOL"
+  },
+  "frontier_points": [
+    {
+      "n_modes": 4,
+      "n_ph_max": 4,
+      "dim_phonon": 70,
+      "dim_hilbert": 280,
+      "dim_liouville": 78400,
+      "est_dense_liouvillian_mb": 93789.0625,
+      "est_matrix_free_mb": 7.177734375,
+      "status": "OK",
+      "solver": "matrix_free_rk4_sub10",
+      "fingerprint": "816e418454a35a7be9d13f0fec27a5623a12cdf6ed33c9a53189c4848cc70255",
+      "settings": {
+        "code_version": "g05dr3-v1",
+        "M": 4,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "matrix_free_rk4_sub10",
+        "n_substeps": 10,
+        "rtol": 0.0,
+        "atol": 0.0,
+        "n_traj": 0,
+        "seed": 42
+      },
+      "cache_hit": false,
+      "p_e_trapz_mean": 0.2924765318999006,
+      "p_e_trapz_sem": 0.0,
+      "p_e_trapz_ci95_halfwidth": 0.0,
+      "bell_c_trapz_mean": 0.06519270103871125,
+      "max_trace_error": 9.992007221626409e-16,
+      "operator_bytes": 170840,
+      "is_stochastic": false,
+      "runtime_s": 68.57171840000228,
+      "peak_traced_mb": 159.6252613067627,
+      "rss_after_mb": 232.15234375
+    },
+    {
+      "n_modes": 5,
+      "n_ph_max": 4,
+      "dim_phonon": 126,
+      "dim_hilbert": 504,
+      "dim_liouville": 254016,
+      "est_dense_liouvillian_mb": 984560.0625,
+      "est_matrix_free_mb": 23.255859375,
+      "status": "OK",
+      "solver": "adaptive_mcwf_sub8",
+      "fingerprint": "34f4d95e468fabe508ffd07a415fbe344fc30e20232cd6adc3286265c9687df8",
+      "settings": {
+        "code_version": "g05dr3-v1",
+        "M": 5,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "adaptive_mcwf_sub8",
+        "n_substeps": 10,
+        "rtol": 0.0,
+        "atol": 0.0,
+        "n_traj": 1000,
+        "seed": 42
+      },
+      "cache_hit": false,
+      "p_e_trapz_mean": 0.2810673860323134,
+      "p_e_trapz_sem": 0.0017339365921414682,
+      "p_e_trapz_ci95_halfwidth": 0.0033985157205972776,
+      "mcwf_n_traj_q": 1000,
+      "mcwf_stop_reason_q": "max_trajectories_reached",
+      "bell_c_trapz_mean": 0.068367334448982,
+      "mcwf_n_traj_b": 1000,
+      "max_trace_error": 2.220446049250313e-14,
+      "operator_bytes": 326080,
+      "is_stochastic": true,
+      "runtime_s": 98.14439739999943,
+      "peak_traced_mb": 159.6252613067627,
+      "rss_after_mb": 233.0625
+    },
+    {
+      "n_modes": 5,
+      "n_ph_max": 5,
+      "dim_phonon": 252,
+      "dim_hilbert": 1008,
+      "dim_liouville": 1016064,
+      "est_dense_liouvillian_mb": 15752961.0,
+      "est_matrix_free_mb": 93.0234375,
+      "status": "RESOURCE_LIMITED",
+      "reason": "dim=1008 > 520 or est_mb=93.0 > 600.0"
+    },
+    {
+      "n_modes": 6,
+      "n_ph_max": 4,
+      "dim_phonon": 210,
+      "dim_hilbert": 840,
+      "dim_liouville": 705600,
+      "est_dense_liouvillian_mb": 7596914.0625,
+      "est_matrix_free_mb": 64.599609375,
+      "status": "RESOURCE_LIMITED",
+      "reason": "dim=840 > 520 or est_mb=64.6 > 600.0"
+    }
+  ],
+  "comparison_44_to_54": {
+    "from": [
+      4,
+      4
+    ],
+    "to": [
+      5,
+      4
+    ],
+    "delta_p_e_trapz": 0.011409145867587178,
+    "sem_diff_p_e": 0.0017339365921414682,
+    "ci95_halfwidth_diff": 0.0033985157205972776,
+    "upper_bound_abs_diff_plus_ci95": 0.014807661588184456,
+    "delta_bell_c_trapz": 0.003174633410270758,
+    "tolerance": 0.01,
+    "classification": "UNRESOLVED_EXCEEDS_TOL"
+  },
+  "resource_limited_points": [
+    {
+      "modes": 5,
+      "n_ph_max": 5,
+      "dim_hilbert": 1008,
+      "reason": "dim=1008 > 520 or est_mb=93.0 > 600.0"
+    },
+    {
+      "modes": 6,
+      "n_ph_max": 4,
+      "dim_hilbert": 840,
+      "reason": "dim=840 > 520 or est_mb=64.6 > 600.0"
+    }
+  ],
+  "dimension_estimates": [
+    {
+      "n_modes": 4,
+      "n_ph_max": 4,
+      "dim_phonon": 70,
+      "dim_hilbert": 280,
+      "dim_liouville": 78400,
+      "est_dense_liouvillian_mb": 93789.0625,
+      "est_matrix_free_mb": 7.177734375
+    },
+    {
+      "n_modes": 5,
+      "n_ph_max": 4,
+      "dim_phonon": 126,
+      "dim_hilbert": 504,
+      "dim_liouville": 254016,
+      "est_dense_liouvillian_mb": 984560.0625,
+      "est_matrix_free_mb": 23.255859375
+    },
+    {
+      "n_modes": 5,
+      "n_ph_max": 5,
+      "dim_phonon": 252,
+      "dim_hilbert": 1008,
+      "dim_liouville": 1016064,
+      "est_dense_liouvillian_mb": 15752961.0,
+      "est_matrix_free_mb": 93.0234375
+    },
+    {
+      "n_modes": 6,
+      "n_ph_max": 4,
+      "dim_phonon": 210,
+      "dim_hilbert": 840,
+      "dim_liouville": 705600,
+      "est_dense_liouvillian_mb": 7596914.0625,
+      "est_matrix_free_mb": 64.599609375
+    }
+  ],
+  "preserved_historical_reports": [
+    "reports/g05d_convergence.json",
+    "reports/g05dr_joint_convergence.json",
+    "reports/g05dr2_quantum_closure.json",
+    "reports/g05dr3_quantum_closure.json"
+  ]
+}

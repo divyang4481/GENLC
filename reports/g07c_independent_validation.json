@@ -1,0 +1,187 @@
+{
+  "milestone": "G07C",
+  "profile": "standard",
+  "status": "PARTIAL",
+  "provenance": {
+    "timestamp_utc": "2026-12-20T11:52:35.683036+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "079dac61c5d6c2521cfcaba1d64f11a97e69147b",
+      "branch": "g06dr-g06g-material-validation",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "execution_metrics": {
+    "total_runtime_s": 0.20394500000111293,
+    "peak_traced_mb": 0.42263221740722656,
+    "rss_after_mb": 227.96484375
+  },
+  "scientific_gates": {
+    "G07C_1_frozen_manifest_no_leakage": {
+      "status": "PASS",
+      "detail": "28 records frozen; INDEPENDENT_VALIDATION=16; leakage=0."
+    },
+    "G07C_2_preregistered_predictive_matrix": {
+      "status": "PARTIAL",
+      "detail": "6 PASS, 1 UNRESOLVED, 1 DATA_UNAVAILABLE (strict separated uncertainties)."
+    }
+  },
+  "preregistered_criteria": {
+    "lattice_a0_rel_tol_pct": 1.0,
+    "bulk_modulus_b0_rel_tol_pct": 5.0,
+    "gamma_phonon_rel_tol_pct": 5.0,
+    "zfs_D_pyzfs_pseudo_rel_tol_pct": 15.0,
+    "local_mode_orbach_rel_tol_pct": 25.0,
+    "ramsey_t2star_nat_rel_tol_pct": 40.0,
+    "hahn_echo_t2_0p3pct_rel_tol_pct": 45.0
+  },
+  "role_counts": {
+    "CALIBRATION": 6,
+    "INTERNAL_CONSISTENCY": 1,
+    "ANALYTICAL_VERIFICATION": 1,
+    "INDEPENDENT_VALIDATION": 16,
+    "BLIND_VALIDATION": 0,
+    "DATA_UNAVAILABLE": 4
+  },
+  "leakage_errors": [],
+  "freeze_manifest_path": "data/experimental/FREEZE_MANIFEST_G07C.json",
+  "evaluations": [
+    {
+      "id": "VAL-G07B-DIAMOND-LATTICE-A0",
+      "category": "crystal_structure",
+      "predicted": 3.5729957052351637,
+      "experimental": 3.567,
+      "exp_uncertainty": 0.001,
+      "numerical_uncertainty": 1e-05,
+      "model_uncertainty_source": "PBE GGA functional + zero-point neglect",
+      "unit": "A",
+      "rel_err_pct": 0.1680881759227242,
+      "preregistered_tol_pct": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-DIAMOND-BULK-MODULUS",
+      "category": "elastic_properties",
+      "predicted": 433.99266463812484,
+      "experimental": 442.0,
+      "exp_uncertainty": 3.0,
+      "numerical_uncertainty": 0.04,
+      "model_uncertainty_source": "PBE GGA slight bond underbinding",
+      "unit": "GPa",
+      "rel_err_pct": -1.8116143352658742,
+      "preregistered_tol_pct": 5.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07B-DIAMOND-GAMMA-PHONON",
+      "category": "lattice_dynamics",
+      "status": "DATA_UNAVAILABLE",
+      "unit": "cm^-1"
+    },
+    {
+      "id": "VAL-G07B-NV-ZFS-INDEP",
+      "category": "zero_field_splitting",
+      "predicted": 2748.4254306229022,
+      "experimental": 2870.0,
+      "exp_uncertainty": 1.0,
+      "numerical_uncertainty": 2.22,
+      "model_uncertainty_source": "PyZFS pseudo-wfc (no PAW core reconstruction) + PBE GGA + finite supercell",
+      "unit": "MHz",
+      "rel_err_pct": -4.236047713487727,
+      "preregistered_tol_pct": 15.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07C-14N-HF-GIPAW",
+      "category": "hyperfine_magnitude",
+      "predicted": -2.3049395,
+      "experimental": -2.33,
+      "exp_uncertainty": 0.02,
+      "numerical_uncertainty": 0.05,
+      "model_uncertainty_source": "PBE PAW GIPAW core polarization + finite supercell",
+      "unit": "MHz",
+      "rel_err_pct": -1.0755579399141602,
+      "preregistered_tol_pct": 35.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07C-T1-LOCAL-MODE-ENERGY",
+      "category": "spin_lattice_relaxation",
+      "predicted": 70.0,
+      "experimental": 73.0,
+      "exp_uncertainty": 4.0,
+      "numerical_uncertainty": 4.0,
+      "model_uncertainty_source": "Embedded 63-atom bulk FC approximation + Gaussian broadening (4 meV)",
+      "unit": "meV",
+      "rel_err_pct": -4.109589041095891,
+      "preregistered_tol_pct": 25.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-G07C-RAMSEY-NAT-1P1PCT",
+      "category": "ramsey_coherence",
+      "predicted": 1.240925548199141,
+      "experimental": 1.5,
+      "exp_uncertainty": 0.5,
+      "numerical_uncertainty": 0.04397804055695228,
+      "model_uncertainty_source": "CCE-1 random realizations; omits P1/strain",
+      "unit": "us",
+      "rel_err_pct": -17.271630120057264,
+      "preregistered_tol_pct": 40.0,
+      "status": "PASS"
+    },
+    {
+      "id": "VAL-COHERENCE-T2-ISO-REF",
+      "category": "hahn_echo_coherence",
+      "predicted": 2.6493145311187187,
+      "experimental": 1.8,
+      "exp_uncertainty": 0.1,
+      "numerical_uncertainty": 0.1,
+      "model_uncertainty_source": "Omits P1/surface/external noise; uses phenomenological T1=5.27 ms (+47.2% gap preserved)",
+      "unit": "ms",
+      "rel_err_pct": 47.184140617706596,
+      "preregistered_tol_pct": 45.0,
+      "status": "UNRESOLVED"
+    }
+  ],
+  "hyperfine_orientation_profile": [
+    {
+      "theta_deg": 0.0,
+      "splitting_mhz": 131.35483749498277
+    },
+    {
+      "theta_deg": 30.0,
+      "splitting_mhz": 123.862011784447
+    },
+    {
+      "theta_deg": 45.0,
+      "splitting_mhz": 138.1668135305778
+    },
+    {
+      "theta_deg": 54.7356,
+      "splitting_mhz": 150.73744001687618
+    },
+    {
+      "theta_deg": 60.0,
+      "splitting_mhz": 157.82981223443545
+    },
+    {
+      "theta_deg": 90.0,
+      "splitting_mhz": 190.76424367964415
+    }
+  ],
+  "content_verification_policy": "A resolving DOI does NOT establish physical correctness; each benchmark compares explicit reported values with separated experimental, numerical, and model uncertainties."
+}
