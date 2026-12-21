@@ -1,0 +1,217 @@
+{
+  "milestone": "AUDIT06",
+  "status": "PASS_WITH_CORRECTIONS",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T12:19:39.282473+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "d6dbf489c86661e355534d0cccb60434d511a62d",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "checks": [
+    {
+      "id": "A06-01",
+      "area": "implementation",
+      "status": "PASS",
+      "finding": "PyCCE Hahn-echo timespace is the total evolution time (tau = t/2); A in kHz (x2pi internally).",
+      "rms_vs_exact_tau_half": 1.8165054282784803e-15,
+      "rms_vs_exact_tau_full": 0.6282327767858806
+    },
+    {
+      "id": "A06-02",
+      "area": "tensor_validation",
+      "status": "PASS",
+      "criteria": "1/(2S) applied once (ratio 0.5); |tr A_dip| < 0.01 MHz; symmetric; R A_i R^T = A_perm(i) within 0.05 MHz for all 6 C3v ops; 14N tensor axial along [111] (< 0.01 MHz).",
+      "per_cutoff": {
+        "45": {
+          "normalization_ratio": 0.5,
+          "max_dipolar_trace_mhz": 0.0,
+          "max_asymmetry_mhz": 0.0,
+          "max_c3v_covariance_error_mhz": 1.3999999993075107e-05,
+          "n14_offaxis_component_mhz": 3.8459253727671276e-16,
+          "status": "PASS"
+        },
+        "60": {
+          "normalization_ratio": 0.5,
+          "max_dipolar_trace_mhz": 0.0,
+          "max_asymmetry_mhz": 0.0,
+          "max_c3v_covariance_error_mhz": 1.9999999949504854e-06,
+          "n14_offaxis_component_mhz": 9.155133597044475e-16,
+          "status": "PASS"
+        },
+        "75": {
+          "normalization_ratio": 0.5,
+          "max_dipolar_trace_mhz": 5.00000000069889e-07,
+          "max_asymmetry_mhz": 0.0,
+          "max_c3v_covariance_error_mhz": 1.0000000003174137e-05,
+          "n14_offaxis_component_mhz": 9.155133597044475e-16,
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "id": "A06-03",
+      "area": "tensor_validation",
+      "status": "CORRECTED_FORWARD",
+      "finding": "G06H m1 (E, 663.29 cm^-1) is degenerate with m2 (splitting 2.27e-13 cm^-1); numpy.eigh returns an arbitrary vector of the 2-D E subspace, so the per-atom 13C derivatives (+5.0/-85.8/+80.8) are basis-dependent.",
+      "fix": "G06HR recovers the exact vector used from the pw.x inputs, predicts the orthogonal partner by C3 symmetry, computes it by DFT, and reports basis-invariant sums.",
+      "g06h_m1_norm_in_E_subspace": 1.0
+    },
+    {
+      "id": "A06-04",
+      "area": "implementation",
+      "status": "CORRECTED_FORWARD",
+      "finding": "g07c.py read phonons.ph54.gamma_optical_cm1 (non-existent; AUDIT05 C1 fixed only the ledger).",
+      "resolved_value_cm1": 1291.4609477180165,
+      "historical_report": "reports/g07c_independent_validation.json untouched"
+    },
+    {
+      "id": "A06-05",
+      "area": "statistical_acceptance",
+      "status": "FLAGGED_REQUIRES_RUN",
+      "items": {
+        "g08d_superiority_rule": {
+          "status": "FLAGGED_REQUIRES_RUN",
+          "finding": "G08D superiority = Holm p<0.05 for ratio != 1, POINT ratio > 1.10 and CI lower > 1.00. The 10% margin is tested only on the point estimate; H2 survives only in a post-hoc revival re-analysis.",
+          "action": "G08E preregisters the same primary rule (continuity, not relaxed) plus a stricter secondary margin test (CI lower > 1.10) on a revival-sampled grid with fresh seeds.",
+          "g08d_robust_hypotheses": [
+            "H2"
+          ]
+        },
+        "g06fr2_percentile_uncertainty": {
+          "status": "FLAGGED_REQUIRES_RUN",
+          "measurement_percentile": 3.0,
+          "n_realizations": 200,
+          "exact_binomial_ci95_pct": [
+            1.411437999754266,
+            6.383711854966894
+          ],
+          "finding": "Monte-Carlo uncertainty of the percentile straddles 5%: verdict sensitive to sampling."
+        },
+        "g10a_multiplicity": {
+          "status": "PASS",
+          "finding": "G10A tested H1-H3 without multiplicity correction; Bonferroni x3 on H1.",
+          "h1_p": 0.0028187494332468817,
+          "h1_p_bonferroni3": 0.008456248299740645
+        },
+        "g05dr5_secondary_reading": {
+          "status": "PASS",
+          "finding": "G05DR5 keeps the preregistered all-pairs gate UNRESOLVED and labels one-step frontier closure as a secondary reading.",
+          "gate": "UNRESOLVED",
+          "action": "G05DR6 preregisters the two-step 2-D refinement criterion before running [6,5] and [7,4]."
+        }
+      }
+    },
+    {
+      "id": "A06-06",
+      "area": "scientific_rule",
+      "status": "PASS",
+      "rule": "The unvalidated S=1 GIPAW g-tensor must not be used as a predictive parameter.",
+      "hits": [],
+      "enforced_by": "genlc.guards.assert_no_gtensor + this static scan (unit-tested)"
+    },
+    {
+      "id": "A06-07",
+      "area": "reproducibility",
+      "status": "CORRECTED_FORWARD",
+      "stages_with_whole_package_dependency": [
+        "coupling",
+        "g05b",
+        "g05c",
+        "g05d",
+        "g05dr",
+        "g05dr2",
+        "g05dr3",
+        "g06a",
+        "g06ar",
+        "g06b",
+        "g06br",
+        "g06br2",
+        "g06br3",
+        "g06c",
+        "g06cr",
+        "g06d",
+        "g06e",
+        "g06f",
+        "g07a",
+        "g07b",
+        "g08a",
+        "g08b",
+        "geometry",
+        "hybrid",
+        "manybody",
+        "open"
+      ],
+      "stages_missing_from_dvc_lock": [
+        "g05dr",
+        "g05dr2",
+        "g05dr3",
+        "g06br",
+        "g06br2",
+        "g06br3",
+        "g06c",
+        "g06cr",
+        "g06d",
+        "g06e",
+        "g06f",
+        "g07a",
+        "g07b",
+        "g08a",
+        "g08b"
+      ],
+      "checkpoints_without_settings_fingerprint": [
+        "g08d.py",
+        "g06fr2.py",
+        "g10a.py"
+      ],
+      "fix": "New stages declare module-level deps derived from the import graph (genlc.dvc_deps, unit-tested) and are executed through `dvc repro -s` so that dvc.lock is produced by DVC itself; new checkpoints use genlc.resources.FingerprintedCheckpoint. Historical stages are not re-run (DFT cost) and are listed here.",
+      "policy": "dvc.lock is never hand-written or `dvc commit`-ed for stages whose code changed since their last run."
+    },
+    {
+      "id": "A06-08",
+      "area": "reproducibility",
+      "status": "PASS",
+      "n_entries": 14,
+      "n_content_mismatch": 0,
+      "frozen_eol_counts": {
+        "LF": 3,
+        "CRLF": 11
+      }
+    },
+    {
+      "id": "A06-09",
+      "area": "implementation",
+      "status": "PASS",
+      "n_chains": 43,
+      "unresolved": [],
+      "note": "AUDIT05 left 1 unresolved chain (g07c ph54); it resolves after the A06-04 fix."
+    }
+  ],
+  "status_counts": {
+    "PASS": 5,
+    "CORRECTED_FORWARD": 3,
+    "FLAGGED_REQUIRES_RUN": 1
+  },
+  "blocking": [],
+  "p0_gate": {
+    "status": "PASS",
+    "rule": "Dependent confirmation experiments (G08E, G06FR3) start only if no check is FAIL/AUDIT_ERROR."
+  },
+  "policy": "Historical reports are never rewritten; corrections apply forward.",
+  "runtime_s": 7.019414000009419
+}

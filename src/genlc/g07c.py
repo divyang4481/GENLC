@@ -134,7 +134,8 @@ def run_g07c_suite(cfg: dict[str, Any] | None = None, profile_override: str | No
     eos = br.get("eos", {}).get("birch_murnaghan_fit", {})
     _add("VAL-G07B-DIAMOND-LATTICE-A0", "crystal_structure", eos.get("a0_angstrom"), 3.567, 0.001, 0.00001, "PBE GGA functional + zero-point neglect", "A", PREREGISTERED_CRITERIA["lattice_a0_rel_tol_pct"])
     _add("VAL-G07B-DIAMOND-BULK-MODULUS", "elastic_properties", eos.get("b0_gpa"), 442.0, 3.0, 0.04, "PBE GGA slight bond underbinding", "GPa", PREREGISTERED_CRITERIA["bulk_modulus_b0_rel_tol_pct"])
-    _add("VAL-G07B-DIAMOND-GAMMA-PHONON", "lattice_dynamics", br.get("phonons", {}).get("ph54", {}).get("gamma_optical_cm1"), 1332.5, 0.5, 0.3, "PBE harmonic softening (no anharmonic/ZPVE)", "cm^-1", PREREGISTERED_CRITERIA["gamma_phonon_rel_tol_pct"])
+    # AUDIT05 C1 / AUDIT06 A06-04 forward fix: the 54-atom Gamma value lives in phonons.best_summary
+    _add("VAL-G07B-DIAMOND-GAMMA-PHONON", "lattice_dynamics", br.get("phonons", {}).get("best_summary", {}).get("optical_gamma_mean_cm_inv"), 1332.5, 0.5, 0.3, "PBE harmonic softening (no anharmonic/ZPVE)", "cm^-1", PREREGISTERED_CRITERIA["gamma_phonon_rel_tol_pct"])
     _add("VAL-G07B-NV-ZFS-INDEP", "zero_field_splitting", g6d.get("independent_zfs_benchmark", {}).get("computed_best_D_mhz"), 2870.0, 1.0, 2.22, "PyZFS pseudo-wfc (no PAW core reconstruction) + PBE GGA + finite supercell", "MHz", PREREGISTERED_CRITERIA["zfs_D_pyzfs_pseudo_rel_tol_pct"])
 
     # Hyperfine 14N from live QE-GIPAW (if G06DR completed!)
