@@ -2,13 +2,13 @@
   "milestone": "AUDIT06",
   "status": "PASS_WITH_CORRECTIONS",
   "provenance": {
-    "timestamp_utc": "2026-12-21T12:19:39.282473+00:00",
+    "timestamp_utc": "2026-12-21T13:07:57.487163+00:00",
     "python_version": "3.11.14",
     "platform": "Windows-10-10.0.26300-SP0",
     "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
     "cpu_count": 16,
     "git": {
-      "commit": "d6dbf489c86661e355534d0cccb60434d511a62d",
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
       "branch": "genlc-predictive-physics-quantum-processor",
       "dirty": true
     },
@@ -158,9 +158,11 @@
         "open"
       ],
       "stages_missing_from_dvc_lock": [
+        "eng04",
         "g05dr",
         "g05dr2",
         "g05dr3",
+        "g05dr6",
         "g06br",
         "g06br2",
         "g06br3",
@@ -169,6 +171,7 @@
         "g06d",
         "g06e",
         "g06f",
+        "g06hr",
         "g07a",
         "g07b",
         "g08a",
@@ -197,7 +200,7 @@
       "id": "A06-09",
       "area": "implementation",
       "status": "PASS",
-      "n_chains": 43,
+      "n_chains": 47,
       "unresolved": [],
       "note": "AUDIT05 left 1 unresolved chain (g07c ph54); it resolves after the A06-04 fix."
     }
@@ -213,5 +216,5 @@
     "rule": "Dependent confirmation experiments (G08E, G06FR3) start only if no check is FAIL/AUDIT_ERROR."
   },
   "policy": "Historical reports are never rewritten; corrections apply forward.",
-  "runtime_s": 7.019414000009419
+  "runtime_s": 14.654492800007574
 }

@@ -33,3 +33,10 @@
 - D031: Quantum-information stages use the all-order dressed manifold Hamiltonian (secular model fails by 64 kHz) and T2* computed in the NV frame; concurrence (not mode weights) is the entanglement measure.
 - D032: T-G10A uses a density-matched diamond control and a held-out external benchmark (Seo 2016, not fitted); material superiority is limited to the preregistered gate scope and is not claimed when the held-out benchmark fails.
 - D033: Patch the 6th qe-gipaw 7.6 FORMAT bug (`suscept_crystal.f90:337`) in the isolated build only, validated by the official KCl:O2⁻ g-tensor test; report GIPAW g-tensors for S=1 NV⁻ as executed but not physically validated.
+- D034: Confirmation datasets are frozen by SHA-256 of the preregistration and the module source (LF-normalized) before the first standard realization; `g08e.verify_freeze` refuses a standard run on mismatch, so g08e.py is not edited after the freeze.
+- D035: Long runs use `genlc.resources.ResourceGuard` (runtime + free-memory) and `FingerprintedCheckpoint` (records keyed by settings SHA-256; stale records ignored). A guard stop is reported RESOURCE_LIMITED and resumed under the same prereg; budgets are never raised to finish a run (G05DR6 kept 7200 s/point).
+- D036: New DVC stages declare the transitive genlc import closure (`genlc.dvc_deps.module_closure`) plus `run.py` and their data inputs; checkpoint/cache outs use `persist: true`; locks come only from `dvc repro -s`. Historical whole-tree deps are listed by ENG04, not rewritten.
+- D037: Gates added after a smoke run (Q06_1b) or post-hoc designs (Q04 sync 14N init) are labelled and never replace the preregistered gate.
+- D038: GPU is adopted only if the benchmark shows > 1.5× at dim ≥ 256 (Q05: 1.4× → CPU retained).
+- D039: Engineering proposals (G09B) carry readiness computed mechanically from cited gate statuses, a falsification criterion and a not_claimed statement; claim language is scanned.
+- D040: G05DR6 copies G05DR5 cache files read-only into `artifacts/g05dr6/cache` instead of writing into the G05DR5 DVC output.

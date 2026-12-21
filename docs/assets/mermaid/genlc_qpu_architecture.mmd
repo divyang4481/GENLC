@@ -1,0 +1,38 @@
+classDiagram
+    class NVRegister {
+      +tensors_hz
+      +positions_a
+      +b_tesla
+      +nn_dipolar
+      +hamiltonian(delta_hz)
+      +dd_unit(j, tau)
+      +dd_gate_unitary(tau, n_rep)
+    }
+    class q04 {
+      +lie_closure_dimension()
+      +optimize_grape()
+      +bb1 / corpse sequences
+      +n14_initialization()
+    }
+    class qpu {
+      +design_dd_gate(reg, j)
+      +gate_fidelity_target(u4)
+      +qutip_crosscheck(reg, t)
+      +gpu_benchmark()
+    }
+    class q06 {
+      +evaluate(sites, depleted, nn)
+      +pareto(rows)
+    }
+    class resources {
+      +ResourceGuard
+      +FingerprintedCheckpoint
+    }
+    class guards {
+      +assert_no_gtensor(params)
+    }
+    qpu --> NVRegister
+    q06 --> qpu
+    q04 --> guards
+    qpu --> guards
+    q06 --> guards

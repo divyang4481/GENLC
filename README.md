@@ -134,7 +134,17 @@ flowchart TD
 | **T-G08C geom. vs iso.** | Live PyCCE `6`-realization controls | **`0/3`** core-depletion wins (`p<0.05`); Sobol `S_T`: P1 `0.635`, `13C` `0.617`, `R_dep` `0.003` | `>10%` & `p<0.05` | **NULL_RESULT** [`g08c_geometry_vs_isotope.json`](reports/g08c_geometry_vs_isotope.json) |
 | **T-G09A spec** | `GENLC-DIA-NV-ISO-01` + ASE/pymatgen | Exported 63-at NV⁻ CIF, POSCAR & JSON | Non-fabrication proposal | **PASS** [`g09a_engineering_spec.json`](reports/g09a_engineering_spec.json) |
 | **T-G05DR4 MCWF** | `1000`-traj adaptive MCWF (`CI95` stop) | `[4,4]→[5,4]` `Δp_e=0.01141`, `CI95=0.00340` (`ub=0.01481`) | `≤ 0.01` | **UNRESOLVED** [`g05dr4_quantum_closure.json`](reports/g05dr4_quantum_closure.json) |
+| **T-AUDIT06 (P0)** | PyCCE convention, tensors, stats, g-tensor guard, report keys | PyCCE vs exact ESEEM **`1.8e-15`** RMS; 3 fixes forward (E-mode basis, G07C key, Q04 key); P0 gate PASS | No FAIL / AUDIT_ERROR | **PASS_WITH_CORRECTIONS** [`audit06_corrections.json`](reports/audit06_corrections.json) |
+| **T-G08E frozen confirmation** | Depleted core vs uniform, exact counts, n=300 pairs, revival-sampled | H2E `1.1%`, `R=15 Å`: **`1.143×` [1.123, 1.164]**, Holm p `4e-37`; H1E/H3E equivalent within 10% | ratio > 1.10, CI > 1 | **PASS (primary); secondary FAIL** [`g08e_revival_geometry_confirmation.json`](reports/g08e_revival_geometry_confirmation.json) |
+| **T-G06FR3 physical noise** | ¹³C bath + T₁ + P1, n=1000 | B1 PI90 **`[1.85, 4.01] ms`** vs `1.8 ± 0.1 ms` (4.3rd pct, CI contains 5%); P1 at bound `−0.06%` | Held-out B1/B2 | **CONSISTENT_MARGINAL; noise-closes-gap FAIL** [`g06fr3_physical_noise_coherence.json`](reports/g06fr3_physical_noise_coherence.json) |
+| **T-G06I spin–phonon T₁** | Golden rule + Van Vleck Raman; telegraph nuclear flips | T₁(300 K) **`2.8e7 s`** vs `5.27 ms` (×5.3e9); flip `sin²θ/2` MC `1.07%` | Factor 3 | **INCONSISTENT (model gap)** [`g06i_spin_phonon_relaxation.json`](reports/g06i_spin_phonon_relaxation.json) |
+| **T-Q04 universal control** | Lie closure; GRAPE vs BB1/CORPSE (2% amp. error, hold-out) | dim **15** = su(4); GRAPE **`0.99899`** > CORPSE `0.99804`; ¹⁴N init `0.929` | 0.999 / 0.95 | **3 PASS / 2 FAIL** [`q04_universal_gates.json`](reports/q04_universal_gates.json) |
+| **T-Q05 GENLC-QPU** | NVRegister + DD gates, QuTiP cross-check, GPU benchmark | QuTiP `1.2e-9`; target gates `0.995–0.9999`; spectator error **`0.138`**; GPU `1.4×` → CPU kept | spectator ≤ 0.01 | **Q05_3b FAIL** [`q05_qpu_register.json`](reports/q05_qpu_register.json) |
+| **T-Q06 geometry search** | 160 triples vs 60 disjoint baselines | best F `0.9435` vs median `0.904` (**`1.044×`**); hold-out nn `+8e-5`; N₁/ₑ ≥ 137 | ratio > 1.10 | **FAIL (primary)** [`q06_geometry_optimization.json`](reports/q06_geometry_optimization.json) |
+| **T-G09B proposals** | 8 evidence-linked proposals, mechanical readiness | 1 READY (depleted core, 1.1%), 1 NOT_SUPPORTED, 1 MODEL_GAP, 5 NEEDS_MODEL_WORK | traceable, no claims | **PASS** [`g09b_engineering_proposals.json`](reports/g09b_engineering_proposals.json) |
 
+![G08E Revival-Sampled Confirmation](docs/assets/plots/g08e_revival_confirmation.svg)
+![AUDIT06-DOC05 Gate Outcomes](docs/assets/plots/audit06_to_doc05_gate_summary.svg)
 ![G06D First-Principles PyZFS Benchmark](docs/assets/plots/g06d_pyzfs_benchmark.svg)
 ![G06E Ab Initio Spin-Phonon Coupling](docs/assets/plots/g06e_spin_phonon_modes.svg)
 ![G06F PyCCE Nuclear-Spin Bath Coherence](docs/assets/plots/g06f_pycce_coherence.svg)
@@ -274,6 +284,7 @@ Stages gracefully return `NOT_RUN` when external binaries or UPFs are absent, ke
 | 27 | [`27_ab_initio_spin_phonon.ipynb`](notebooks/27_ab_initio_spin_phonon.ipynb) | Central FD `∂D/∂Qₖ`, linearity & $C_{3v}$ selection rules (G06E) |
 | 28 | [`28_g06dr_to_g09a_validation.ipynb`](notebooks/28_g06dr_to_g09a_validation.ipynb) | T-G06DR–G09A & T-G05DR4 synthesis, SymPy C₃ᵥ & G08C matched controls |
 | 29 | [`29_quantum_information_package.ipynb`](notebooks/29_quantum_information_package.ipynb) | T-AUDIT05–T-G10A synthesis: exact-count geometry, register/gates/storage, diamond vs 4H-SiC |
+| 30 | [`30_predictive_physics_qpu.ipynb`](notebooks/30_predictive_physics_qpu.ipynb) | T-AUDIT06–T-ENG04 synthesis: frozen G08E confirmation, physical-noise coherence, spin-phonon T1, GENLC-QPU register, evidence-linked proposals |
 
 ---
 

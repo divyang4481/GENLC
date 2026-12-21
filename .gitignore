@@ -49,3 +49,10 @@ __pycache__/
 /artifacts/g06fr2/realizations_standard.jsonl
 /artifacts/g06hr/qe_work/
 /artifacts/g06hr/campaign_stdout*.log
+# AUDIT06-DOC05 package: run logs, worker logs, checkpoints and caches (DVC-tracked outs listed in artifacts/.gitignore)
+/artifacts/*_run[0-9].log
+/artifacts/dvc_repro_*.log
+/artifacts/g05dr6/*.log
+/artifacts/g05dr6/cache/
+/artifacts/g08e/
+/artifacts/g06fr3/

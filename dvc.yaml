@@ -518,3 +518,375 @@ stages:
     metrics:
       - reports/g10a_diamond_vs_sic.json:
           cache: false
+  # ---- AUDIT06 -> DOC05 package: code deps = transitive genlc import closure (genlc.dvc_deps) + runner ----
+  audit06:
+    cmd: python -m genlc.run --stage audit06 --params params.yaml
+    deps:
+      - src/genlc/audit05.py
+      - src/genlc/audit06.py
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/first_principles/crystal.py
+      - src/genlc/first_principles/nv_defect_analysis.py
+      - src/genlc/first_principles/pyzfs_runner.py
+      - src/genlc/first_principles/qe_runner.py
+      - src/genlc/g05b.py
+      - src/genlc/g06d.py
+      - src/genlc/g06dr.py
+      - src/genlc/g06e.py
+      - src/genlc/g06er.py
+      - src/genlc/g06f.py
+      - src/genlc/g06h.py
+      - src/genlc/g06hr.py
+      - src/genlc/geometry.py
+      - src/genlc/gipaw_normalization.py
+      - src/genlc/hybrid.py
+      - src/genlc/manybody.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/qe_campaign.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - data/experimental
+      - reports/g05dr5_quantum_closure.json
+      - reports/g06br_convergence.json
+      - reports/g06fr2_coherence_prediction.json
+      - reports/g07c_independent_validation.json
+      - reports/g08d_exact_count_geometry.json
+      - reports/g10a_diamond_vs_sic.json
+      - artifacts/g06h/qe_work
+    params:
+      - audit06
+    outs:
+      - artifacts/audit06
+    metrics:
+      - reports/audit06_corrections.json:
+          cache: false
+  g06hr:
+    cmd: python -m genlc.run --stage g06hr --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/first_principles/crystal.py
+      - src/genlc/first_principles/nv_defect_analysis.py
+      - src/genlc/first_principles/pyzfs_runner.py
+      - src/genlc/first_principles/qe_runner.py
+      - src/genlc/g05b.py
+      - src/genlc/g06d.py
+      - src/genlc/g06dr.py
+      - src/genlc/g06e.py
+      - src/genlc/g06er.py
+      - src/genlc/g06h.py
+      - src/genlc/g06hr.py
+      - src/genlc/geometry.py
+      - src/genlc/gipaw_normalization.py
+      - src/genlc/hybrid.py
+      - src/genlc/manybody.py
+      - src/genlc/open_systems.py
+      - src/genlc/qe_campaign.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - artifacts/g06h/qe_work
+      - artifacts/g06hr/qe_work
+    params:
+      - g06hr
+    outs:
+      - artifacts/g06hr/g06hr_results.json
+    metrics:
+      - reports/g06hr_tensor_derivatives.json:
+          cache: false
+  g08e:
+    cmd: python -m genlc.run --stage g08e --params params.yaml
+    deps:
+      - src/genlc/audit05.py
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g06f.py
+      - src/genlc/g08d.py
+      - src/genlc/g08e.py
+      - src/genlc/geometry.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/materials.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/quantum_register.py
+      - src/genlc/resources.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - research/experiments/G08E_PREREG.json
+    params:
+      - g08e
+    outs:
+      - artifacts/g08e:
+          persist: true
+    metrics:
+      - reports/g08e_revival_geometry_confirmation.json:
+          cache: false
+  g06i:
+    cmd: python -m genlc.run --stage g06i --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g06i.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/manybody.py
+      - src/genlc/open_systems.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - reports/g06dr2_g06h_hyperfine_phonon.json
+      - reports/g06g_advanced_spin_phonon.json
+    params:
+      - g06i
+    outs:
+      - artifacts/g06i
+    metrics:
+      - reports/g06i_spin_phonon_relaxation.json:
+          cache: false
+  g06fr3:
+    cmd: python -m genlc.run --stage g06fr3 --params params.yaml
+    deps:
+      - src/genlc/audit05.py
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g06f.py
+      - src/genlc/g06fr3.py
+      - src/genlc/g08d.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/materials.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/quantum_register.py
+      - src/genlc/resources.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - data/experimental
+    params:
+      - g06fr3
+    outs:
+      - artifacts/g06fr3:
+          persist: true
+    metrics:
+      - reports/g06fr3_physical_noise_coherence.json:
+          cache: false
+  g05dr6:
+    cmd: python -m genlc.run --stage g05dr6 --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g05c.py
+      - src/genlc/g05d.py
+      - src/genlc/g05dr.py
+      - src/genlc/g05dr2.py
+      - src/genlc/g05dr3.py
+      - src/genlc/g05dr5.py
+      - src/genlc/g05dr6.py
+      - src/genlc/geometry.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/matrix_free_solver.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/quantum_trajectories.py
+      - src/genlc/solver_validation.py
+      - src/genlc/sparse_solver.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - artifacts/g05dr5
+    params:
+      - g05dr6
+    outs:
+      - artifacts/g05dr6:
+          persist: true
+    metrics:
+      - reports/g05dr6_2d_refinement.json:
+          cache: false
+  q04:
+    cmd: python -m genlc.run --stage q04 --params params.yaml
+    deps:
+      - src/genlc/audit05.py
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g06f.py
+      - src/genlc/g08d.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/materials.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/q04.py
+      - src/genlc/quantum_gates.py
+      - src/genlc/quantum_register.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - reports/q02_gates_fidelity.json
+    params:
+      - q04
+    outs:
+      - artifacts/q04
+    metrics:
+      - reports/q04_universal_gates.json:
+          cache: false
+  q05:
+    cmd: python -m genlc.run --stage q05 --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/materials.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/qpu.py
+      - src/genlc/quantum_register.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+    params:
+      - q05
+    outs:
+      - artifacts/q05
+    metrics:
+      - reports/q05_qpu_register.json:
+          cache: false
+  q06:
+    cmd: python -m genlc.run --stage q06 --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/hyperfine_tensor.py
+      - src/genlc/manybody.py
+      - src/genlc/materials.py
+      - src/genlc/nv_center.py
+      - src/genlc/open_systems.py
+      - src/genlc/q06.py
+      - src/genlc/qpu.py
+      - src/genlc/quantum_register.py
+      - src/genlc/quantum_storage.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - reports/g08e_revival_geometry_confirmation.json
+    params:
+      - q06
+    outs:
+      - artifacts/q06
+    metrics:
+      - reports/q06_geometry_optimization.json:
+          cache: false
+  g09b:
+    cmd: python -m genlc.run --stage g09b --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/g05b.py
+      - src/genlc/g09b.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/manybody.py
+      - src/genlc/open_systems.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - reports/g06i_spin_phonon_relaxation.json
+      - reports/g06fr3_physical_noise_coherence.json
+      - reports/g08e_revival_geometry_confirmation.json
+      - reports/q04_universal_gates.json
+      - reports/q05_qpu_register.json
+      - reports/q06_geometry_optimization.json
+      - reports/g10a_diamond_vs_sic.json
+    params:
+      - g09b
+    outs:
+      - artifacts/g09b
+    metrics:
+      - reports/g09b_engineering_proposals.json:
+          cache: false
+  eng04:
+    cmd: python -m genlc.run --stage eng04 --params params.yaml
+    deps:
+      - src/genlc/convergence.py
+      - src/genlc/coupling.py
+      - src/genlc/dvc_deps.py
+      - src/genlc/eng04.py
+      - src/genlc/g05b.py
+      - src/genlc/geometry.py
+      - src/genlc/guards.py
+      - src/genlc/hybrid.py
+      - src/genlc/manybody.py
+      - src/genlc/open_systems.py
+      - src/genlc/solver_validation.py
+      - src/genlc/spectral.py
+      - src/genlc/statistics.py
+      - src/genlc/thermodynamics.py
+      - src/genlc/run.py
+      - reports/audit06_corrections.json
+      - reports/g06hr_tensor_derivatives.json
+      - reports/g08e_revival_geometry_confirmation.json
+      - reports/g06i_spin_phonon_relaxation.json
+      - reports/g06fr3_physical_noise_coherence.json
+      - reports/g05dr6_2d_refinement.json
+      - reports/q04_universal_gates.json
+      - reports/q05_qpu_register.json
+      - reports/q06_geometry_optimization.json
+      - reports/g09b_engineering_proposals.json
+      - artifacts/g08e
+      - artifacts/g06fr3
+    params:
+      - eng04
+    outs:
+      - artifacts/eng04
+    metrics:
+      - reports/eng04_engineering.json:
+          cache: false

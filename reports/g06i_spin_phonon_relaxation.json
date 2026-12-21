@@ -1,0 +1,186 @@
+{
+  "milestone": "G06I",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T12:44:35.385981+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "registered": "2026-12-21",
+    "t1_registry_ms_300k": 5.27,
+    "t1_registry_class": "CALIBRATION-derived (Jarmola 2012 phenomenological fit)",
+    "consistency_factor": 3.0,
+    "orbach_delta_mev": 73.0,
+    "orbach_sigma_mev": 4.0,
+    "telegraph_mc_rel_tol": 0.05,
+    "telegraph_mc_trials": 4000,
+    "telegraph_mc_seed": 31000000,
+    "B_tesla": 0.05,
+    "temperatures_k": [
+      10,
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500
+    ]
+  },
+  "inputs": {
+    "g_E_hz": 92160161.43950787,
+    "f_loc_hz": 16925924694594.428,
+    "sigma_hz": 967195696833.9673,
+    "source": "G06E/G06G (DFT, SYNTHETIC)",
+    "dA_C13_dQ_hz": 90039821.66666658
+  },
+  "electron_raman_first_order": {
+    "g2_hz": 501.8039197154582,
+    "temperature_sweep": [
+      {
+        "T_K": 10,
+        "raman_rate_per_s": 5.309446796914978e-40,
+        "T1_s": 1.8834353902576894e+39
+      },
+      {
+        "T_K": 50,
+        "raman_rate_per_s": 5.0351693445251143e-14,
+        "T1_s": 19860305216692.047
+      },
+      {
+        "T_K": 100,
+        "raman_rate_per_s": 1.4453748573678948e-10,
+        "T1_s": 6918620418.104225
+      },
+      {
+        "T_K": 150,
+        "raman_rate_per_s": 2.122224835254747e-09,
+        "T1_s": 471203608.30192727
+      },
+      {
+        "T_K": 200,
+        "raman_rate_per_s": 8.351861493330386e-09,
+        "T1_s": 119733786.38984592
+      },
+      {
+        "T_K": 250,
+        "raman_rate_per_s": 1.959145522311805e-08,
+        "T1_s": 51042660.61971717
+      },
+      {
+        "T_K": 300,
+        "raman_rate_per_s": 3.563980746079176e-08,
+        "T1_s": 28058512.97317262
+      },
+      {
+        "T_K": 350,
+        "raman_rate_per_s": 5.6136509401751976e-08,
+        "T1_s": 17813718.92654214
+      },
+      {
+        "T_K": 400,
+        "raman_rate_per_s": 8.079065345096621e-08,
+        "T1_s": 12377669.412055492
+      },
+      {
+        "T_K": 450,
+        "raman_rate_per_s": 1.0940076221201216e-07,
+        "T1_s": 9140704.139355626
+      },
+      {
+        "T_K": 500,
+        "raman_rate_per_s": 1.418325269747713e-07,
+        "T1_s": 7050568.873935925
+      }
+    ]
+  },
+  "inverse_problem": {
+    "g2_required_hz": 36615171.039890826,
+    "d2E_dQ2_required_mhz_per_Q2": 2882.13572539832,
+    "label": "MODEL_INFERENCE (what a quadratic coupling would need to be; not a prediction)"
+  },
+  "nuclear_relaxation": {
+    "13C_register_Q01": {
+      "larmor_hz": 535420.0,
+      "tilt_deg": 4.838385549819407,
+      "flip_prob_per_ms_minus1_visit": 0.0035570757058081075,
+      "electron_mediated_rate_per_s_300K": 0.6749669270983127,
+      "direct_hyperfine_phonon_raman_rate_per_s_300K": 0.0,
+      "dominant": "electron_T1_mediated"
+    },
+    "13C_first_shell": {
+      "larmor_hz": 535420.0,
+      "tilt_deg": 8.577640471276855,
+      "flip_prob_per_ms_minus1_visit": 0.011122782568220316,
+      "electron_mediated_rate_per_s_300K": 2.1105849275560375,
+      "direct_hyperfine_phonon_raman_rate_per_s_300K": 2.0963037666012186e-11,
+      "dominant": "electron_T1_mediated"
+    },
+    "14N": {
+      "larmor_hz": 153850.0,
+      "tilt_deg": 0.0,
+      "flip_prob_per_ms_minus1_visit": 0.0,
+      "electron_mediated_rate_per_s_300K": 0.0,
+      "direct_hyperfine_phonon_raman_rate_per_s_300K": 0.0,
+      "dominant": "none_secular_A_perp_zero"
+    }
+  },
+  "scientific_gates": {
+    "G06I_1_golden_rule_detailed_balance": {
+      "status": "PASS",
+      "max_abs_error": 0.0
+    },
+    "G06I_2_first_order_raman_T1_300K": {
+      "status": "INCONSISTENT",
+      "predicted_T1_s": 28058512.97317262,
+      "registry_T1_s": 0.0052699999999999995,
+      "factor": 5324196010.089682,
+      "interpretation": "First-order (dE/dQ) couplings taken to second order inside the triplet cannot produce the observed room-temperature T1; quadratic (d2D/dQ2-type) couplings or electronic intermediate states are required."
+    },
+    "G06I_3_activation_energy_shape": {
+      "status": "CONSISTENT",
+      "dft_mev": 70.0,
+      "z": -0.75,
+      "note": "Consistency with a CALIBRATION record; already reported in G06G/G07C."
+    },
+    "G06I_4_telegraph_nuclear_flip_analytic_vs_mc": {
+      "analytic": 0.0035570757058081075,
+      "flip_prob_per_visit_mc": 0.0035191504133261185,
+      "rel_diff": 0.01066193008489062,
+      "status": "PASS"
+    },
+    "G06I_5_nuclear_relaxation_hierarchy": {
+      "status": "PASS",
+      "statement": "Electron-T1-mediated nuclear depolarization dominates direct hyperfine-phonon Raman for all register nuclei at 300 K."
+    }
+  },
+  "limitations": [
+    "Single quasi-local E band with Gaussian width (G06G broadening, MODEL_ASSUMPTION); no full defect phonon bath.",
+    "Quadratic couplings d2D/dQ2 not computed (requires a 2-D displacement grid of PyZFS runs).",
+    "Direct one-phonon acoustic process omitted (needs spin-strain tensors; not computed here).",
+    "Registry T1 is a phenomenological CALIBRATION-derived value: comparisons are consistency checks only.",
+    "Electron-mediated nuclear rates use the dark-state T1 jump rate; optical pumping during readout is not modelled."
+  ],
+  "runtime_s": 1.1242707000055816
+}

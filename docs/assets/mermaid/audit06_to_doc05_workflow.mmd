@@ -1,0 +1,17 @@
+flowchart LR
+    A["T-AUDIT06 (P0)<br/>PyCCE convention, tensors,<br/>stats, g-tensor guard"] --> B["T-G08E<br/>Frozen prereg, n=300 pairs<br/>revival-sampled CCE-2"]
+    A --> C["T-G06HR<br/>C3v partner prediction<br/>cutoff + linearity DFT"]
+    A --> D["T-G06FR3<br/>Bath + T1 + P1<br/>held-out B1/B2"]
+    C --> E["T-G06I<br/>Golden-rule / Van Vleck<br/>T1 and nuclear flips"]
+    A --> F["T-G05DR6<br/>2-D (M, N_ph)<br/>error budget"]
+    G["T-Q04<br/>Lie closure, GRAPE vs<br/>BB1/CORPSE, 14N init"] --> H["T-Q05 GENLC-QPU<br/>NVRegister, DD gates,<br/>QuTiP cross-check, GPU bench"]
+    H --> I["T-Q06<br/>Register geometry search<br/>disjoint hold-out baseline"]
+    B --> I
+    B --> J["T-G09B<br/>Evidence-linked proposals<br/>readiness rule"]
+    D --> J
+    E --> J
+    G --> J
+    H --> J
+    I --> J
+    J --> K["T-ENG04<br/>import-closure DVC deps,<br/>fingerprinted checkpoints, guards"]
+    K --> L["T-DOC05<br/>docs, memory, agent sync"]

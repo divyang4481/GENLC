@@ -1,0 +1,262 @@
+{
+  "milestone": "Q05",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T13:03:23.116435+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "registered": "2026-12-21",
+    "register_seed": 50000000,
+    "n_nuclei": 3,
+    "shell_a": [
+      6.0,
+      12.0
+    ],
+    "b_tesla": 0.05,
+    "target_cr_fidelity": 0.99,
+    "crosscheck_tol": 1e-08,
+    "t2_dd_s": 0.001377,
+    "t2_dd_source": "G06FR PyCCE DD (SYNTHETIC)",
+    "dd_stretch": 3.0,
+    "max_spectator_error": 0.01
+  },
+  "register": {
+    "labels": [
+      "C0",
+      "C1",
+      "C2"
+    ],
+    "positions_nv_frame_a": [
+      [
+        -5.626408410199396,
+        1.5075915898006047,
+        3.6039647178489416
+      ],
+      [
+        4.219806307649548,
+        -1.130693692350453,
+        -10.811894153546826
+      ],
+      [
+        1.5075915898006056,
+        -5.626408410199395,
+        -8.75248574334743
+      ]
+    ],
+    "A_par_hz": [
+      -10487.358161988008,
+      19800.201842836384,
+      18465.04573702059
+    ],
+    "A_perp_hz": [
+      83055.63921842666,
+      13067.466525803187,
+      23676.25642076151
+    ],
+    "freqs": [
+      {
+        "omega0_hz": 535420.0,
+        "omega1_hz": 531462.621143779
+      },
+      {
+        "omega0_hz": 535420.0,
+        "omega1_hz": 555373.9561915044
+      },
+      {
+        "omega0_hz": 535420.0,
+        "omega1_hz": 554390.84499043
+      }
+    ]
+  },
+  "dd_gate_designs": [
+    {
+      "target": 0,
+      "k": 5,
+      "tau_s": 4.217896056058781e-06,
+      "n_rep": 5,
+      "t_gate_s": 8.435792112117561e-05,
+      "score": 0.020395495550672882,
+      "target_metrics": {
+        "theta0": 1.5670454650972188,
+        "theta1": 1.567045465097219,
+        "n0_dot_n1": -0.9877131917730879,
+        "unconditional_overlap": 0.009871214010866627
+      },
+      "max_spectator_entangling_error": 0.000151740982101356,
+      "spectator_errors": [
+        3.857525362027658e-06,
+        0.000151740982101356
+      ]
+    },
+    {
+      "target": 1,
+      "k": 12,
+      "tau_s": 1.054277935326313e-05,
+      "n_rep": 42,
+      "t_gate_s": 0.001771186931348206,
+      "score": 0.1635512345332314,
+      "target_metrics": {
+        "theta0": 1.5604201926113486,
+        "theta1": 1.5604201926113486,
+        "n0_dot_n1": -0.9997231516765775,
+        "unconditional_overlap": 0.010512935874729961
+      },
+      "max_spectator_entangling_error": 0.03563052946067824,
+      "spectator_errors": [
+        0.03563052946067824,
+        0.0009811262715608837
+      ]
+    },
+    {
+      "target": 2,
+      "k": 12,
+      "tau_s": 1.0552289925231002e-05,
+      "n_rep": 23,
+      "t_gate_s": 0.0009708106731212522,
+      "score": 0.5894546701931693,
+      "target_metrics": {
+        "theta0": 1.5890910731647692,
+        "theta1": 1.5890910731647685,
+        "n0_dot_n1": -0.9990876486183302,
+        "unconditional_overlap": 0.017829205008028946
+      },
+      "max_spectator_entangling_error": 0.13798820651793875,
+      "spectator_errors": [
+        0.019750636270705058,
+        0.13798820651793875
+      ]
+    }
+  ],
+  "scaling": {
+    "2": {
+      "dim": 8,
+      "dd_gate_unitary_s": 0.0010215999791398644
+    },
+    "3": {
+      "dim": 16,
+      "dd_gate_unitary_s": 0.0020309000101406127
+    },
+    "4": {
+      "dim": 32,
+      "dd_gate_unitary_s": 0.0043187999981455505
+    },
+    "5": {
+      "dim": 64,
+      "dd_gate_unitary_s": 0.012646799994399771
+    },
+    "6": {
+      "dim": 128,
+      "dd_gate_unitary_s": 0.13902000000234693
+    }
+  },
+  "scientific_gates": {
+    "Q05_1_qutip_crosscheck": {
+      "status": "PASS",
+      "statevector_max_abs_diff": 1.2107322536923691e-09,
+      "density_matrix_max_abs_diff": 4.378466664838286e-10
+    },
+    "Q05_2_hermiticity_trace": {
+      "status": "PASS",
+      "hermiticity": 0.0,
+      "trace_err": 4.0079051387563356e-13
+    },
+    "Q05_3_dd_gate_addressability": {
+      "status": "PASS",
+      "fidelities": [
+        0.9953488491992534,
+        0.9999151724851293,
+        0.9997177283225229
+      ],
+      "per_target": [
+        {
+          "target": 0,
+          "fidelity_target_e_n": 0.9953488491992534,
+          "nn_dipolar_effect_max_abs_dU": 0.0027113052198189345,
+          "t_gate_s": 8.435792112117561e-05,
+          "max_spectator_entangling_error": 0.000151740982101356,
+          "electron_dephasing_factor": 0.9997701069406788
+        },
+        {
+          "target": 1,
+          "fidelity_target_e_n": 0.9999151724851293,
+          "nn_dipolar_effect_max_abs_dU": 0.05627293123029321,
+          "t_gate_s": 0.001771186931348206,
+          "max_spectator_entangling_error": 0.03563052946067824,
+          "electron_dephasing_factor": 0.11906368157278442
+        },
+        {
+          "target": 2,
+          "fidelity_target_e_n": 0.9997177283225229,
+          "nn_dipolar_effect_max_abs_dU": 0.03801722582361465,
+          "t_gate_s": 0.0009708106731212522,
+          "max_spectator_entangling_error": 0.13798820651793875,
+          "electron_dephasing_factor": 0.704384839123679
+        }
+      ]
+    },
+    "Q05_3b_spectator_crosstalk": {
+      "status": "FAIL",
+      "max_spectator_entangling_error": 0.13798820651793875,
+      "threshold": 0.01
+    },
+    "Q05_4_entangling_circuit": {
+      "status": "REPORTED",
+      "fidelity_noise_free": 0.9699999332326366,
+      "fidelity_with_electron_dephasing": 0.5271008733343889,
+      "circuit": "Ry(pi/2)_e then CR_x(+/-pi/2) on each nucleus (GHZ-type e-n entanglement)"
+    },
+    "Q05_5_gpu_benchmark": {
+      "status": "CPU_RETAINED",
+      "64": {
+        "cpu_s": 0.0003415950006456114,
+        "gpu_s": 0.00942916499916464,
+        "speedup": 0.0362274921136574
+      },
+      "128": {
+        "cpu_s": 0.0011501699991640635,
+        "gpu_s": 0.0010025149997090921,
+        "speedup": 1.1472845787821804
+      },
+      "256": {
+        "cpu_s": 0.004213494999567047,
+        "gpu_s": 0.0047600749996490775,
+        "speedup": 0.8851740781138269
+      },
+      "512": {
+        "cpu_s": 0.021381809999002143,
+        "gpu_s": 0.02592098999884911,
+        "speedup": 0.8248840032711519
+      },
+      "cuda_available": true,
+      "adopt_gpu": false,
+      "rule": "Adopt the GPU back-end only for register dimensions where it is > 1.5x faster than CPU (complex128)."
+    }
+  },
+  "labels": "SYNTHETIC simulator results for a model register; not device measurements.",
+  "limitations": [
+    "Instantaneous ideal electron pi pulses in DD gates.",
+    "Point-dipole tensors (no Fermi contact) for r >= 6 A.",
+    "Electron dephasing during DD as a stretched-exponential channel from a CCE-derived T2_DD.",
+    "14N assumed initialized (T-Q04) and omitted."
+  ],
+  "runtime_s": 12.82901379998657
+}

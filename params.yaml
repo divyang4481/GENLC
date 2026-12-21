@@ -461,3 +461,32 @@ q03:
 g10a:
   active_profile: standard
   seed: 42
+# AUDIT06 -> DOC05 package (branch genlc-predictive-physics-quantum-processor).
+# Preregistered constants live in each module's PREREG dict (frozen); only run-control keys are here.
+audit06:
+  active_profile: standard
+g06hr:
+  active_profile: standard
+g08e:
+  active_profile: standard
+  checkpoint_dir: "artifacts/g08e"
+g06i:
+  active_profile: standard
+g06fr3:
+  active_profile: standard
+  checkpoint_dir: "artifacts/g06fr3"
+g05dr6:
+  active_profile: standard
+  cache_dir: "artifacts/g05dr6/cache"
+  seed_cache_dir: "artifacts/g05dr5/cache"
+  max_point_s: 7200.0
+q04:
+  active_profile: standard
+q05:
+  active_profile: standard
+q06:
+  active_profile: standard
+g09b:
+  active_profile: standard
+eng04:
+  active_profile: standard
