@@ -1,0 +1,226 @@
+{
+  "milestone": "ENG04",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-23T02:57:46.621616+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "20c3b059b56b11656660e6f74ac9b1e8e39d7fe7",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "scientific_gates": {
+    "ENG04_1_precise_dvc_deps": {
+      "status": "PASS",
+      "stages": {
+        "audit06": {
+          "closure_size": 27,
+          "missing": [],
+          "broad": false
+        },
+        "g06hr": {
+          "closure_size": 23,
+          "missing": [],
+          "broad": false
+        },
+        "g08e": {
+          "closure_size": 20,
+          "missing": [],
+          "broad": false
+        },
+        "g06i": {
+          "closure_size": 13,
+          "missing": [],
+          "broad": false
+        },
+        "g06fr3": {
+          "closure_size": 21,
+          "missing": [],
+          "broad": false
+        },
+        "g05dr6": {
+          "closure_size": 23,
+          "missing": [],
+          "broad": false
+        },
+        "q04": {
+          "closure_size": 21,
+          "missing": [],
+          "broad": false
+        },
+        "q05": {
+          "closure_size": 17,
+          "missing": [],
+          "broad": false
+        },
+        "q06": {
+          "closure_size": 19,
+          "missing": [],
+          "broad": false
+        },
+        "g09b": {
+          "closure_size": 13,
+          "missing": [],
+          "broad": false
+        }
+      },
+      "absent_from_dvc_yaml": [],
+      "legacy_stages_with_whole_tree_dep": [
+        "geometry",
+        "hybrid",
+        "coupling",
+        "manybody",
+        "open",
+        "g05b",
+        "g05c",
+        "g06a",
+        "g06ar",
+        "g05d",
+        "g06b",
+        "g06br",
+        "g05dr",
+        "g06c",
+        "g06cr",
+        "g05dr2",
+        "g06br2",
+        "g07a",
+        "g05dr3",
+        "g06br3",
+        "g06d",
+        "g06e",
+        "g06f",
+        "g07b",
+        "g08a",
+        "g08b"
+      ],
+      "note": "Legacy stages keep their historical deps (changing them would invalidate locked evidence); flagged, not rewritten."
+    },
+    "ENG04_2_checkpoint_fingerprints": {
+      "status": "PASS",
+      "files": {
+        "artifacts/g08e/g08e_standard_c0.003.jsonl": {
+          "records": 300,
+          "fingerprinted": 300,
+          "distinct_fingerprints": 1
+        },
+        "artifacts/g08e/g08e_standard_c0.011.jsonl": {
+          "records": 300,
+          "fingerprinted": 300,
+          "distinct_fingerprints": 1
+        },
+        "artifacts/g06fr3/g06fr3_standard.jsonl": {
+          "records": 1460,
+          "fingerprinted": 1460,
+          "distinct_fingerprints": 1
+        }
+      }
+    },
+    "ENG04_3_resource_guards": {
+      "status": "PARTIAL",
+      "stages": {
+        "g08e": {
+          "uses_guard": true,
+          "report_records_guard": "PASS"
+        },
+        "g06fr3": {
+          "uses_guard": true,
+          "report_records_guard": "PASS"
+        },
+        "g05dr6": {
+          "uses_guard": true,
+          "report_records_guard": "BUDGET_EXCEEDED_DISCLOSED"
+        },
+        "g06hr": {
+          "uses_guard": true,
+          "report_records_guard": false
+        }
+      },
+      "guards_not_pass": [
+        "g05dr6"
+      ],
+      "note": "g06hr: per-job QE timeout and free-memory guard in the WSL campaign driver (qe_campaign.py)."
+    },
+    "ENG04_4_gpu_benchmark_before_adoption": {
+      "status": "PASS",
+      "decision": "CPU_RETAINED",
+      "benchmark": {
+        "64": {
+          "cpu_s": 0.0003415950006456114,
+          "gpu_s": 0.00942916499916464,
+          "speedup": 0.0362274921136574
+        },
+        "128": {
+          "cpu_s": 0.0011501699991640635,
+          "gpu_s": 0.0010025149997090921,
+          "speedup": 1.1472845787821804
+        },
+        "256": {
+          "cpu_s": 0.004213494999567047,
+          "gpu_s": 0.0047600749996490775,
+          "speedup": 0.8851740781138269
+        },
+        "512": {
+          "cpu_s": 0.021381809999002143,
+          "gpu_s": 0.02592098999884911,
+          "speedup": 0.8248840032711519
+        },
+        "cuda_available": true,
+        "adopt_gpu": false,
+        "rule": "Adopt the GPU back-end only for register dimensions where it is > 1.5x faster than CPU (complex128)."
+      }
+    },
+    "ENG04_5_dvc_lock_coverage": {
+      "status": "PASS",
+      "new_stages_missing_lock": [],
+      "legacy_stages_missing_lock": [
+        "g05dr",
+        "g05dr2",
+        "g05dr3",
+        "g06br",
+        "g06br2",
+        "g06br3",
+        "g06c",
+        "g06cr",
+        "g06d",
+        "g06e",
+        "g06f",
+        "g07a",
+        "g07b",
+        "g08a",
+        "g08b"
+      ],
+      "note": "Snapshot when eng04 runs. Locks are written only by dvc repro; none are hand-written."
+    }
+  },
+  "stage_runtimes_s": {
+    "audit06": 14.654492800007574,
+    "g06hr": 0.879052700009197,
+    "g08e": null,
+    "g06i": 1.1242707000055816,
+    "g06fr3": null,
+    "g05dr6": null,
+    "q04": 694.7660609000013,
+    "q05": 12.82901379998657,
+    "q06": 157.1644360999926,
+    "g09b": 1.049351453781128
+  },
+  "limitations": [
+    "Static checks; they do not prove numerical correctness of the stages.",
+    "Historical whole-tree deps are reported but intentionally not rewritten."
+  ],
+  "runtime_s": 2.3640103340148926
+}

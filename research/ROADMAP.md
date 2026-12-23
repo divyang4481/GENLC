@@ -52,10 +52,10 @@
 | T-G10A | Diamond vs 4H-SiC (initiation) | 40 seeds/arm, `0.1 T`: SiC/density-matched diamond `1.62×` (p `0.003`); natural abundance `1.15×` (p `0.37`); held-out Seo 2016 `1.3 ms` vs `0.91 ms` → **INCONSISTENT** |
 | T-AUDIT06 | P0 implementation audit | PASS_WITH_CORRECTIONS; PyCCE convention exact (1.8e-15); E-mode basis, G07C and Q04 keys fixed forward; P0 gate PASS |
 | T-G08E | Frozen revival-sampled confirmation | n=300 exact-count pairs: H2E 1.1%/15 Å **1.143×** SUPPORTED; H1E/H3E equivalent (secondary FAIL) |
-| T-G06HR | E-mode partner, cutoff, linearity | Partner predicted by C3v to 0.016 MHz/(Å√amu) PASS; cutoff/linearity: see AUDIT06_TO_DOC05.md |
+| T-G06HR | E-mode partner, cutoff, linearity | 4/4 PASS: partner 0.016 MHz/(Å√amu); 45→60 Ry within 0.05; linearity 0.13% |
 | T-G06I | Spin–phonon T1 and nuclear relaxation | First-order Raman T1 ×5.3e9 too long (INCONSISTENT, model gap); telegraph flips PASS |
 | T-G06FR3 | Physical-noise coherence | B1 CONSISTENT_MARGINAL; B2 needs ~0.1 ppm P1; P1 does not close the gap (FAIL) |
-| T-G05DR6 | 2-D basis refinement | See AUDIT06_TO_DOC05.md (per-point budget 7200 s kept) |
+| T-G05DR6 | 2-D basis refinement | Two-step M/N_ph + mixed PASS, budget 0.0033 at [5,4]; historical [4,4] gate UNRESOLVED; [5,6] ran 9178 s > 7200 s (disclosed) |
 | T-Q04 | Universal control | su(4) PASS; GRAPE 0.99899 < 0.999 FAIL; 14N init 0.929 FAIL |
 | T-Q05 | GENLC-QPU register | QuTiP 1.2e-9; spectator crosstalk 0.138 FAIL; CPU retained (GPU 1.4×) |
 | T-Q06 | Register geometry optimization | 1.044× < 1.10 FAIL; hold-out and memory PASS |

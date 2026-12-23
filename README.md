@@ -142,6 +142,9 @@ flowchart TD
 | **T-Q05 GENLC-QPU** | NVRegister + DD gates, QuTiP cross-check, GPU benchmark | QuTiP `1.2e-9`; target gates `0.995–0.9999`; spectator error **`0.138`**; GPU `1.4×` → CPU kept | spectator ≤ 0.01 | **Q05_3b FAIL** [`q05_qpu_register.json`](reports/q05_qpu_register.json) |
 | **T-Q06 geometry search** | 160 triples vs 60 disjoint baselines | best F `0.9435` vs median `0.904` (**`1.044×`**); hold-out nn `+8e-5`; N₁/ₑ ≥ 137 | ratio > 1.10 | **FAIL (primary)** [`q06_geometry_optimization.json`](reports/q06_geometry_optimization.json) |
 | **T-G09B proposals** | 8 evidence-linked proposals, mechanical readiness | 1 READY (depleted core, 1.1%), 1 NOT_SUPPORTED, 1 MODEL_GAP, 5 NEEDS_MODEL_WORK | traceable, no claims | **PASS** [`g09b_engineering_proposals.json`](reports/g09b_engineering_proposals.json) |
+| **T-G06HR dA/dQ** | C3v partner prediction, 45→60 Ry cutoff, E linearity | Partner **`0.016 MHz/(Å√amu)`**; cutoff m0 ¹⁴N `−2.315→−2.305`, m3 ¹³C `90.04→90.00`; linearity `0.13%` | `1 MHz` / `5%` / `10%` | **4/4 PASS** [`g06hr_tensor_derivatives.json`](reports/g06hr_tensor_derivatives.json) |
+| **T-G05DR6 2-D basis** | Two-step M and N_ph refinement + mixed term | Budget at `[5,4]` **`0.0033`** (M tail `1.5e-7`, N tail `3.7e-4`); `[4,4]→[5,4]` `0.01207` | `tol 0.01` | **PASS (gates 1–4); historical gate UNRESOLVED; [5,6] over budget (disclosed)** [`g05dr6_2d_refinement.json`](reports/g05dr6_2d_refinement.json) |
+| **T-ENG04 engineering** | Import-closure deps, fingerprints, guards, GPU, locks | 10/10 new stages closure-complete and locked; CPU retained | — | **4 PASS / 1 PARTIAL** [`eng04_engineering.json`](reports/eng04_engineering.json) |
 
 ![G08E Revival-Sampled Confirmation](docs/assets/plots/g08e_revival_confirmation.svg)
 ![AUDIT06-DOC05 Gate Outcomes](docs/assets/plots/audit06_to_doc05_gate_summary.svg)

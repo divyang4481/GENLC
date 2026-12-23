@@ -2182,3 +2182,373 @@ stages:
       hash: md5
       md5: 1b4202346e453678f7eee61ca1b22dfc
       size: 10518
+  g06hr:
+    cmd: python -m genlc.run --stage g06hr --params params.yaml
+    deps:
+    - path: artifacts/g06h/qe_work
+      hash: md5
+      md5: 3684b7d4cd939402a56955f90ac52768.dir
+      size: 4384839
+      nfiles: 54
+    - path: artifacts/g06hr/qe_work
+      hash: md5
+      md5: ca5ab31ba6ece4af45cfc1f5f5ecc904.dir
+      size: 2888572
+      nfiles: 34
+    - path: src/genlc/convergence.py
+      hash: md5
+      md5: e3aae06cfe139a3f00fe19a7d7049fa4
+      size: 27345
+    - path: src/genlc/coupling.py
+      hash: md5
+      md5: 7d1a9ee9f8b44850078246c5e55f925c
+      size: 16695
+    - path: src/genlc/first_principles/crystal.py
+      hash: md5
+      md5: 8cb96714c4a0125a6d170d4d2da72014
+      size: 3460
+    - path: src/genlc/first_principles/nv_defect_analysis.py
+      hash: md5
+      md5: 6f454181c02349e527186469403f8ba2
+      size: 26375
+    - path: src/genlc/first_principles/pyzfs_runner.py
+      hash: md5
+      md5: 65331d6186f7bc29732d58d760b55c94
+      size: 22770
+    - path: src/genlc/first_principles/qe_runner.py
+      hash: md5
+      md5: 6474fcb6fc7933b143b47d5a28e84bfc
+      size: 14042
+    - path: src/genlc/g05b.py
+      hash: md5
+      md5: d78eae9c117e7a0cc3a1303a9c0673c0
+      size: 11243
+    - path: src/genlc/g06d.py
+      hash: md5
+      md5: 0fcc2e179f9830761d4f8e2b0078643a
+      size: 16897
+    - path: src/genlc/g06dr.py
+      hash: md5
+      md5: 6aba77ccac75ecf84603e735fdb1ab31
+      size: 17288
+    - path: src/genlc/g06e.py
+      hash: md5
+      md5: f4cd943996d6ad030d04235552bf12eb
+      size: 15258
+    - path: src/genlc/g06er.py
+      hash: md5
+      md5: 5f56b4ad495edd64cba2399a187795d1
+      size: 36345
+    - path: src/genlc/g06h.py
+      hash: md5
+      md5: b9ed96ccaa1fa610af12b8dffad334a0
+      size: 16780
+    - path: src/genlc/g06hr.py
+      hash: md5
+      md5: d3a2994fb76a0781ad15a377868738e1
+      size: 15842
+    - path: src/genlc/geometry.py
+      hash: md5
+      md5: 6ec353e3746f1312617b1865acfbd81c
+      size: 8770
+    - path: src/genlc/gipaw_normalization.py
+      hash: md5
+      md5: d56e066779949cb31862c6c55da36d09
+      size: 1631
+    - path: src/genlc/hybrid.py
+      hash: md5
+      md5: cac36232677080dc2e48eb51cbcad45c
+      size: 999
+    - path: src/genlc/manybody.py
+      hash: md5
+      md5: db1c0d0dd3ae990a9096d152079dea6d
+      size: 14784
+    - path: src/genlc/open_systems.py
+      hash: md5
+      md5: 7719d6fd41ac21e139dbf8d722c1ed32
+      size: 26703
+    - path: src/genlc/qe_campaign.py
+      hash: md5
+      md5: 2d0032ded2324fa899deb158f596782e
+      size: 6809
+    - path: src/genlc/run.py
+      hash: md5
+      md5: 8fbca53f6f0df73575f02fafe5caf073
+      size: 23471
+    - path: src/genlc/solver_validation.py
+      hash: md5
+      md5: 665819b7ed699eb3519b8d7c4aaf3991
+      size: 15049
+    - path: src/genlc/spectral.py
+      hash: md5
+      md5: ba61f4a034021e9da42fe59043a6f769
+      size: 18547
+    - path: src/genlc/statistics.py
+      hash: md5
+      md5: 60d4ef9322c6a2db7614b9f36874e487
+      size: 20274
+    - path: src/genlc/thermodynamics.py
+      hash: md5
+      md5: 7ba8e48ae561baa3892b0abef021c3bc
+      size: 21372
+    params:
+      params.yaml:
+        g06hr:
+          active_profile: standard
+    outs:
+    - path: artifacts/g06hr/g06hr_results.json
+      hash: md5
+      md5: 77ccc6f9646d343a866147f28da2b4af
+      size: 33423
+    - path: reports/g06hr_tensor_derivatives.json
+      hash: md5
+      md5: 77ccc6f9646d343a866147f28da2b4af
+      size: 33423
+  g05dr6:
+    cmd: python -m genlc.run --stage g05dr6 --params params.yaml
+    deps:
+    - path: artifacts/g05dr5
+      hash: md5
+      md5: 99a59696f5d5f28aa65d4ec0882d90c8.dir
+      size: 17114
+      nfiles: 9
+    - path: src/genlc/convergence.py
+      hash: md5
+      md5: e3aae06cfe139a3f00fe19a7d7049fa4
+      size: 27345
+    - path: src/genlc/coupling.py
+      hash: md5
+      md5: 7d1a9ee9f8b44850078246c5e55f925c
+      size: 16695
+    - path: src/genlc/g05b.py
+      hash: md5
+      md5: d78eae9c117e7a0cc3a1303a9c0673c0
+      size: 11243
+    - path: src/genlc/g05c.py
+      hash: md5
+      md5: 8bd4ca1b519a0fabd1aaba55b9858020
+      size: 57935
+    - path: src/genlc/g05d.py
+      hash: md5
+      md5: c9780a8da91985324109c9a31d229bd1
+      size: 28608
+    - path: src/genlc/g05dr.py
+      hash: md5
+      md5: 8f1b360be9258a8888b1e066e1ab5a68
+      size: 29307
+    - path: src/genlc/g05dr2.py
+      hash: md5
+      md5: bfdc0a49ab4ccfaf85d1711d8146b907
+      size: 36378
+    - path: src/genlc/g05dr3.py
+      hash: md5
+      md5: c73ad81886b179125caa937f77c70981
+      size: 24414
+    - path: src/genlc/g05dr5.py
+      hash: md5
+      md5: e6623b0f8b589872a024677b10810cda
+      size: 11196
+    - path: src/genlc/g05dr6.py
+      hash: md5
+      md5: df1f79e195cdbbf0cf65d19bc05ae354
+      size: 8314
+    - path: src/genlc/geometry.py
+      hash: md5
+      md5: 6ec353e3746f1312617b1865acfbd81c
+      size: 8770
+    - path: src/genlc/hybrid.py
+      hash: md5
+      md5: cac36232677080dc2e48eb51cbcad45c
+      size: 999
+    - path: src/genlc/hyperfine_tensor.py
+      hash: md5
+      md5: 21fb22b902ff4b3a71f93178c954642a
+      size: 12683
+    - path: src/genlc/manybody.py
+      hash: md5
+      md5: db1c0d0dd3ae990a9096d152079dea6d
+      size: 14784
+    - path: src/genlc/matrix_free_solver.py
+      hash: md5
+      md5: e4e3a5d306aab5b6bd975e259a8a0dc6
+      size: 13577
+    - path: src/genlc/nv_center.py
+      hash: md5
+      md5: 32c1cbb508bb7a1b907fb080c8e60e92
+      size: 7815
+    - path: src/genlc/open_systems.py
+      hash: md5
+      md5: 7719d6fd41ac21e139dbf8d722c1ed32
+      size: 26703
+    - path: src/genlc/quantum_trajectories.py
+      hash: md5
+      md5: 16571aae2bbf1e5b09804f43db1c6dc8
+      size: 8599
+    - path: src/genlc/run.py
+      hash: md5
+      md5: 8fbca53f6f0df73575f02fafe5caf073
+      size: 23471
+    - path: src/genlc/solver_validation.py
+      hash: md5
+      md5: 665819b7ed699eb3519b8d7c4aaf3991
+      size: 15049
+    - path: src/genlc/sparse_solver.py
+      hash: md5
+      md5: 4bf1e6164589d505bbe421d9a8bf1f61
+      size: 25448
+    - path: src/genlc/spectral.py
+      hash: md5
+      md5: ba61f4a034021e9da42fe59043a6f769
+      size: 18547
+    - path: src/genlc/statistics.py
+      hash: md5
+      md5: 60d4ef9322c6a2db7614b9f36874e487
+      size: 20274
+    - path: src/genlc/thermodynamics.py
+      hash: md5
+      md5: 7ba8e48ae561baa3892b0abef021c3bc
+      size: 21372
+    params:
+      params.yaml:
+        g05dr6:
+          active_profile: standard
+          cache_dir: artifacts/g05dr6/cache
+          seed_cache_dir: artifacts/g05dr5/cache
+          max_point_s: 7200.0
+    outs:
+    - path: artifacts/g05dr6
+      hash: md5
+      md5: 892b0f9cbcdaa4780de3dbd171fdf17d.dir
+      size: 22765
+      nfiles: 14
+    - path: reports/g05dr6_2d_refinement.json
+      hash: md5
+      md5: 2cb894744d20f81aa440fb2754fa2569
+      size: 13496
+  eng04:
+    cmd: python -m genlc.run --stage eng04 --params params.yaml
+    deps:
+    - path: artifacts/g06fr3
+      hash: md5
+      md5: 09b55b61365dd24e955bac690610bf30.dir
+      size: 408504
+      nfiles: 2
+    - path: artifacts/g08e
+      hash: md5
+      md5: 84afe9f76c49125385ffe9ec55f001a6.dir
+      size: 384947
+      nfiles: 3
+    - path: reports/audit06_corrections.json
+      hash: md5
+      md5: 4fa172c982dcd92be9c895907c77baf7
+      size: 7733
+    - path: reports/g05dr6_2d_refinement.json
+      hash: md5
+      md5: 2cb894744d20f81aa440fb2754fa2569
+      size: 13496
+    - path: reports/g06fr3_physical_noise_coherence.json
+      hash: md5
+      md5: e58970e0baa6c0450cc352411a234012
+      size: 9768
+    - path: reports/g06hr_tensor_derivatives.json
+      hash: md5
+      md5: 77ccc6f9646d343a866147f28da2b4af
+      size: 33423
+    - path: reports/g06i_spin_phonon_relaxation.json
+      hash: md5
+      md5: 0924916b822f99bc54872059f322f5d6
+      size: 6072
+    - path: reports/g08e_revival_geometry_confirmation.json
+      hash: md5
+      md5: 1593d983c0a65d87b071fe152c5a0f7c
+      size: 9606
+    - path: reports/g09b_engineering_proposals.json
+      hash: md5
+      md5: 1b4202346e453678f7eee61ca1b22dfc
+      size: 10518
+    - path: reports/q04_universal_gates.json
+      hash: md5
+      md5: 12462e2b5f9782bc1d5cabd20711a968
+      size: 6211
+    - path: reports/q05_qpu_register.json
+      hash: md5
+      md5: 7c08c71d79083a126d6267d7285aa2d2
+      size: 7497
+    - path: reports/q06_geometry_optimization.json
+      hash: md5
+      md5: 63f17d77e9f2ea7d0a088a0c58cba668
+      size: 28662
+    - path: src/genlc/convergence.py
+      hash: md5
+      md5: e3aae06cfe139a3f00fe19a7d7049fa4
+      size: 27345
+    - path: src/genlc/coupling.py
+      hash: md5
+      md5: 7d1a9ee9f8b44850078246c5e55f925c
+      size: 16695
+    - path: src/genlc/dvc_deps.py
+      hash: md5
+      md5: c05a405e66c23ea0f1c117dcb343db86
+      size: 2345
+    - path: src/genlc/eng04.py
+      hash: md5
+      md5: 9f7615dee0b6ce44b8fc8eb3669eac31
+      size: 7722
+    - path: src/genlc/g05b.py
+      hash: md5
+      md5: d78eae9c117e7a0cc3a1303a9c0673c0
+      size: 11243
+    - path: src/genlc/geometry.py
+      hash: md5
+      md5: 6ec353e3746f1312617b1865acfbd81c
+      size: 8770
+    - path: src/genlc/guards.py
+      hash: md5
+      md5: 3f1433ec3c6e6774fea786c32b189087
+      size: 987
+    - path: src/genlc/hybrid.py
+      hash: md5
+      md5: cac36232677080dc2e48eb51cbcad45c
+      size: 999
+    - path: src/genlc/manybody.py
+      hash: md5
+      md5: db1c0d0dd3ae990a9096d152079dea6d
+      size: 14784
+    - path: src/genlc/open_systems.py
+      hash: md5
+      md5: 7719d6fd41ac21e139dbf8d722c1ed32
+      size: 26703
+    - path: src/genlc/run.py
+      hash: md5
+      md5: 8fbca53f6f0df73575f02fafe5caf073
+      size: 23471
+    - path: src/genlc/solver_validation.py
+      hash: md5
+      md5: 665819b7ed699eb3519b8d7c4aaf3991
+      size: 15049
+    - path: src/genlc/spectral.py
+      hash: md5
+      md5: ba61f4a034021e9da42fe59043a6f769
+      size: 18547
+    - path: src/genlc/statistics.py
+      hash: md5
+      md5: 60d4ef9322c6a2db7614b9f36874e487
+      size: 20274
+    - path: src/genlc/thermodynamics.py
+      hash: md5
+      md5: 7ba8e48ae561baa3892b0abef021c3bc
+      size: 21372
+    params:
+      params.yaml:
+        eng04:
+          active_profile: standard
+    outs:
+    - path: artifacts/eng04
+      hash: md5
+      md5: 205d0e379faa7469f43391f633f34922.dir
+      size: 6003
+      nfiles: 1
+    - path: reports/eng04_engineering.json
+      hash: md5
+      md5: 1a10c14c06e49adc443c241e416d11cd
+      size: 6003

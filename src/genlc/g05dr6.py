@@ -112,6 +112,11 @@ def run_g05dr6_suite(cfg: dict[str, Any] | None = None, profile_override: str | 
                                           "abs_delta": budget["mixed_refinement_abs"]},
             "G05DR6_4_2d_error_budget": {"status": budget["status"], "bound": budget["total_truncation_error_bound"]},
         }
+    over = {k: v.get("runtime_s") for k, v in res.items() if v.get("runtime_s") is not None and v["runtime_s"] > max_s}
+    gates["G05DR6_0_resources"] = {
+        "status": "PASS" if not over else "BUDGET_EXCEEDED_DISCLOSED", "max_point_s": max_s, "points_over_budget_s": over,
+        "note": "The guard is a start-time projection (memory and runtime); it does not stop a running point. Over-budget "
+                "points are disclosed; their values are kept because extra wall time does not change the deterministic result."}
     if profile != "smoke" and "4,4" in ok and "5,4" in ok:
         d = abs(ok["5,4"] - ok["4,4"])
         gates["G05DR6_5_historical_all_pairs_gate"] = {"status": "UNRESOLVED" if d > TOL else "PASS", "delta_44_54": d,

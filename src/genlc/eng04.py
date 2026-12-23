@@ -28,7 +28,7 @@ NEW_STAGES = {"audit06": "audit06", "g06hr": "g06hr", "g08e": "g08e", "g06i": "g
               "g05dr6": "g05dr6", "q04": "q04", "q05": "qpu", "q06": "q06", "g09b": "g09b"}
 LONG_RUNNING = {"g08e": ("reports/g08e_revival_geometry_confirmation.json", "G08E_2_resources"),
                 "g06fr3": ("reports/g06fr3_physical_noise_coherence.json", "G06FR3_1_resources"),
-                "g05dr6": ("reports/g05dr6_2d_refinement.json", None),
+                "g05dr6": ("reports/g05dr6_2d_refinement.json", "G05DR6_0_resources"),
                 "g06hr": ("reports/g06hr_tensor_derivatives.json", None)}
 REPORTS = {"audit06": "reports/audit06_corrections.json", "g06hr": "reports/g06hr_tensor_derivatives.json",
            "g08e": "reports/g08e_revival_geometry_confirmation.json", "g06i": "reports/g06i_spin_phonon_relaxation.json",
@@ -78,14 +78,17 @@ def check_guards() -> dict[str, Any]:
     rows = {}
     for st, (rep, gate) in LONG_RUNNING.items():
         src = Path(f"src/genlc/{st}.py").read_text(encoding="utf-8")
-        uses = "ResourceGuard" in src or "max_point_s" in src or "max_runtime" in src
+        uses = any(t in src for t in ("ResourceGuard", "max_point_s", "max_runtime", "job_timeout_s"))
         rec = None
         if Path(rep).exists():
             r = json.loads(Path(rep).read_text(encoding="utf-8"))
             rec = r.get("scientific_gates", {}).get(gate, {}).get("status") if gate else ("resources" in json.dumps(r) or "RESOURCE" in json.dumps(r))
         rows[st] = {"uses_guard": uses, "report_records_guard": rec}
     ok = all(v["uses_guard"] for v in rows.values())
-    return {"status": "PASS" if ok else "FAIL", "stages": rows}
+    tripped = [k for k, v in rows.items() if isinstance(v["report_records_guard"], str) and v["report_records_guard"] != "PASS"]
+    status = "FAIL" if not ok else ("PARTIAL" if tripped else "PASS")
+    return {"status": status, "stages": rows, "guards_not_pass": tripped,
+            "note": "g06hr: per-job QE timeout and free-memory guard in the WSL campaign driver (qe_campaign.py)."}
 
 
 def check_gpu() -> dict[str, Any]:

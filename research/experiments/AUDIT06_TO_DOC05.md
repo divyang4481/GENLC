@@ -110,7 +110,7 @@ design).
   - The symmetry-predicted m2b derivative matches DFT to 0.016 MHz/(Å√amu).
   - Iso derivatives, predicted versus DFT: 96.135/−43.731/−52.418 versus 96.120/−43.745/−52.429 MHz/(Å√amu).
   - The basis-invariant E norm is about 28180 per first-shell C.
-- **G06HR_3 / G06HR_4:** see the Results update at the end of this file.
+- **G06HR_3 PASS and G06HR_4 PASS:** see the Results update at the end of this file.
 
 ## T-G06I: spin–phonon relaxation
 - **Output.** `reports/g06i_spin_phonon_relaxation.json`. Inputs come from G06G/G06H.
@@ -147,7 +147,7 @@ design).
     `artifacts/g05dr6/cache`.
   - The first parallel attempt at [5,6] and [6,5] was RESOURCE_LIMITED: projected 7840 s and 8581 s under CPU
     contention. Both were re-run sequentially within the same budget.
-- **Results:** see the Results update at the end of this file.
+- **Results:** gates 1–4 PASS, the historical gate stays UNRESOLVED and one point overran its budget (disclosed); see the Results update at the end of this file.
 
 ## T-Q04: universal control
 - **Gates.**
@@ -205,3 +205,48 @@ design).
 - P1 enters through an EXTERNAL scaling law, not a CCE bath.
 - Register gates use ideal π pulses with electron dephasing only.
 - No hardware fidelity or device superiority is claimed.
+
+---
+
+## Results update (completed after the long DFT and solver jobs, 2026-12-21/22)
+
+### T-G06HR gates 3–4 (`reports/g06hr_tensor_derivatives.json`, SYNTHETIC, PBE PAW)
+- **G06HR_3 PASS (cutoff 45 → 60 Ry).**
+  - m0: the ¹⁴N dA_iso/dQ is −2.315 → −2.305 (max tensor diff 0.010, limit 0.116). First-shell ¹³C is −10.923 → −10.917
+    (max 0.008, limit 1.0).
+  - m3: first-shell ¹³C is 90.040 → 89.996 (max 0.052, limit 1.0). ¹⁴N max diff is 0.005. All in MHz/(Å√amu).
+- **G06HR_4 PASS (E-mode linearity, dq 0.05 vs 0.10).** First-shell ¹³C dA_iso: 5.018/5.020, −85.765/−85.656 and
+  80.754/80.668. The maximum relative difference is 0.13%, against the 10% limit.
+- Campaign: 16 QE jobs. SCF/HF wall times were 221–2135 s; the 60 Ry jobs ran slowly under CPU contention.
+
+### T-G05DR6 (`reports/g05dr6_2d_refinement.json`, SYNTHETIC, dimensionless G04–G05 model)
+| point | p_e (time-mean) | wall time (s) |
+|---|---|---|
+| [4,4] | 0.29248 | 75 (cached) |
+| [5,4] | 0.28041 | 328 (cached) |
+| [6,4] | 0.27813 | 897 (cached) |
+| [7,4] | 0.27815 | 4717 |
+| [5,5] | 0.27993 | 1201 (cached) |
+| [5,6] | 0.27966 | **9178** |
+| [6,5] | 0.27783 | 3911 |
+
+- **G05DR6_1 PASS (M direction).** Δ1 is 0.00228 and Δ2 is 1.8e-5, so r = 0.008 and the tail is 1.5e-7.
+- **G05DR6_2 PASS (N_ph direction).** Δ1 is 0.00048 and Δ2 is 0.00027, so r = 0.58 and the tail is 3.7e-4.
+- **G05DR6_3 PASS.** |p[6,5] − p[5,4]| = 0.0026.
+- **G05DR6_4 PASS.** The 2-D truncation-error bound at [5,4] is 0.0033, within tol 0.01.
+- **G05DR6_5 UNRESOLVED.** This is the historical all-pairs gate, unchanged: [4,4] → [5,4] Δ is 0.01207.
+- **G05DR6_0 BUDGET_EXCEEDED_DISCLOSED.**
+  - [5,6] ran 9178 s, over the preregistered 7200 s per-point budget. The guard is a start-time projection and cannot
+    stop a running point, and the run shared the CPU with the QE campaign.
+  - The value is kept because the solver is deterministic. The budget was not raised.
+  - The first parallel attempts at [5,6] and [6,5] were refused by the projection guard (RESOURCE_LIMITED).
+- **Reading.** The basis is converged at [5,4] in both directions on the preregistered two-step criterion. [4,4] remains
+  under-resolved.
+
+### T-ENG04 (`reports/eng04_engineering.json`)
+- **ENG04_1 PASS:** all 10 new stages declare their import closure.
+- **ENG04_2 PASS:** checkpoints are fingerprinted.
+- **ENG04_3 PARTIAL:** the G05DR6 guard did not prevent the [5,6] overrun.
+- **ENG04_4 PASS:** CPU retained.
+- **ENG04_5 PASS:** all new stages are in `dvc.lock`. The 15 legacy stages without locks are listed in the report.
+

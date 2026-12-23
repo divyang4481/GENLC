@@ -40,3 +40,4 @@
 - D038: GPU is adopted only if the benchmark shows > 1.5× at dim ≥ 256 (Q05: 1.4× → CPU retained).
 - D039: Engineering proposals (G09B) carry readiness computed mechanically from cited gate statuses, a falsification criterion and a not_claimed statement; claim language is scanned.
 - D040: G05DR6 copies G05DR5 cache files read-only into `artifacts/g05dr6/cache` instead of writing into the G05DR5 DVC output.
+- D041: A deterministic point that finishes over its runtime budget is kept and disclosed (G05DR6_0 BUDGET_EXCEEDED_DISCLOSED); stochastic or guard-truncated results would not be. A hard in-loop runtime stop for the streaming solver is future work.

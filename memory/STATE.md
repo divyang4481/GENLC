@@ -4,13 +4,13 @@
 - Key results, AUDIT06–DOC05 package (SYNTHETIC unless noted):
   - **T-AUDIT06** PASS_WITH_CORRECTIONS, P0 gate PASS: PyCCE `timespace` = total time, A in kHz (exact ESEEM 1.8e-15); G06H E-mode per-atom derivatives basis-dependent (fixed by G06HR); g07c.py phonon key fixed forward; q04.py report key fixed forward (values unchanged).
   - **T-G08E** (frozen prereg, n=300): H2E 1.1%/R=15 Å **1.143 [1.123,1.164]** SUPERIORITY_SUPPORTED (primary PASS); H1E 1.056, H3E 1.030 equivalent within 10% (secondary FAIL). First run interrupted by memory guard, resumed from checkpoints.
-  - **T-G06HR**: partner prediction PASS (0.016 MHz/(Å√amu)); cutoff/linearity gates pending DFT.
+  - **T-G06HR** 4/4 PASS: partner 0.016 MHz/(Å√amu); 45→60 Ry dA/dQ within 0.052; E linearity 0.13%.
   - **T-G06FR3**: B1 CONSISTENT_MARGINAL (4.3rd pct, CI [3.2,5.7]%); B2 needs ~0.1 ppm P1; P1 at bound does not close the gap (FAIL).
   - **T-G06I**: first-order Raman T1 under-predicts by 5.3e9 (INCONSISTENT, model gap); telegraph flip sin²θ/2 MC PASS.
   - **T-Q04**: su(4) controllable; GRAPE 0.99899 < 0.999 (FAIL, beats CORPSE 0.99804); 14N init 0.929 < 0.95 (FAIL).
   - **T-Q05 GENLC-QPU** (`genlc.qpu`): QuTiP 1.2e-9; target gates 0.995–0.9999; spectator crosstalk 0.138 (FAIL); GPU 1.4× → CPU retained.
   - **T-Q06**: geometry search 1.044× < 1.10 (FAIL); hold-out nn and memory PASS.
-  - **T-G05DR6**: 2-D refinement running/pending ([7,4], [5,6], [6,5]).
+  - **T-G05DR6**: two-step M/N_ph + mixed PASS, 2-D budget 0.0033 at [5,4]; historical [4,4] gate UNRESOLVED; [5,6] 9178 s > 7200 s budget (disclosed). ENG04_3 PARTIAL for that reason.
   - **T-G09B**: 8 evidence-linked proposals; only the 1.1% depleted core is READY_FOR_EXPERIMENT_DESIGN. **T-ENG04**: import-closure DVC deps, fingerprinted checkpoints, dvc.lock written by `dvc repro -s`.
 - Previous milestone: **T-AUDIT05 → T-G10A** on `genlc-next-quantum-materials-information` (kept intact).
 - Key results, AUDIT05–G10A package (all SYNTHETIC unless noted):
