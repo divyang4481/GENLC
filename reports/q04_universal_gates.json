@@ -1,0 +1,214 @@
+{
+  "milestone": "Q04",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T13:19:56.613453+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "registered": "2026-12-21",
+    "b_tesla": 0.05,
+    "omega_max_mw_hz": 20000000.0,
+    "grape": {
+      "n_seg": 24,
+      "t_total_s": 6e-08,
+      "maxiter": 300,
+      "seed": 40000000
+    },
+    "amp_error_sigma": 0.02,
+    "train_quadrature": {
+      "n_detuning": 7,
+      "n_amp": 5
+    },
+    "holdout": {
+      "n": 4000,
+      "seed": 41000000
+    },
+    "target_fidelity_e": 0.999,
+    "train_holdout_tol": 0.001,
+    "rf": {
+      "omega_rabi_hz": 20000.0,
+      "dt_s": 2e-09
+    },
+    "target_fidelity_n": 0.99,
+    "n14_init": {
+      "omega_mw_hz": 300000.0,
+      "omega_rf_hz": 20000.0,
+      "reset_error": 0.02,
+      "cycles": 5,
+      "target_p0": 0.95
+    }
+  },
+  "register": {
+    "site": "C13_gipaw_atom5",
+    "b_tesla": 0.05,
+    "branch_offsets_hz": [
+      4659393.554593358,
+      -4659393.554593358
+    ],
+    "t2star_s": 2.1386144106125705e-06
+  },
+  "grape": {
+    "params": [
+      5.424885371586212,
+      5.588261671889911,
+      5.038442700397583,
+      5.113923045124575,
+      4.787103834659592,
+      4.722336999062258,
+      4.439607511103506,
+      4.6204559790689625,
+      5.385607771951085,
+      4.149780191041591,
+      4.707747314197717,
+      4.265696091736239,
+      4.470490411499211,
+      4.664992514044345,
+      4.515636336686561,
+      4.291996384384264,
+      5.104485383813684,
+      4.867803994942101,
+      5.788494974558464,
+      5.280103566987555,
+      5.126476438347103,
+      5.664033106472246,
+      5.151011087318799,
+      4.928317865378922,
+      5.933479343750437,
+      5.055478583505307,
+      4.0410340726046154,
+      3.332231817129991,
+      2.8489981123518886,
+      2.5442870547099394,
+      2.470555961059692,
+      2.5631049901063343,
+      2.8146722630826764,
+      3.1706798291508727,
+      3.510867560377894,
+      3.658869112010527,
+      3.8372438448794157,
+      3.7801647824621165,
+      3.62326612855815,
+      3.391615857151724,
+      3.0922054247668203,
+      2.7624925065351276,
+      2.441658956525828,
+      2.2333450388721894,
+      2.3241840376660363,
+      3.0717696468237934,
+      4.467931998322724,
+      -0.8134301310391749
+    ],
+    "train_fidelity": 0.9990325294362581,
+    "nit": 261
+  },
+  "n14_initialization": {
+    "p_mI0_by_cycle": [
+      0.3333333333333333,
+      0.8971887780999204,
+      0.9266041660918882,
+      0.9284508190688546,
+      0.9285483776104502,
+      0.9285512808189221
+    ],
+    "final_p_mI0": 0.9285512808189221,
+    "mw_lines_hz": {
+      "+1": 2146678.3096663356,
+      "0": 11628.48069280386,
+      "-1": -2135052.9770035744
+    },
+    "reset_error": 0.02,
+    "omega_mw_hz": 300000.0,
+    "note": "13C traced out (two-tone MW would address both 13C lines); reset is an ideal electron-only reset channel with error p_r."
+  },
+  "scientific_gates": {
+    "Q04_1_controllability_su4": {
+      "status": "PASS",
+      "lie_algebra_dimension": 15
+    },
+    "Q04_2_robust_electron_pi2_holdout": {
+      "status": "FAIL",
+      "holdout_fidelity": {
+        "square": 0.9782797982893033,
+        "BB1": 0.9827762836929302,
+        "CORPSE": 0.9980365480271944,
+        "GRAPE": 0.9989862274428885
+      },
+      "durations_s": {
+        "square": 1.25e-08,
+        "BB1": 1.125e-07,
+        "CORPSE": 1.0099732719186921e-07,
+        "GRAPE": 6.000000000000002e-08
+      },
+      "sigma_hz": 105245.28307784403,
+      "target": 0.999
+    },
+    "Q04_3_train_vs_holdout": {
+      "status": "PASS",
+      "train": 0.9990325294362581,
+      "holdout": 0.9989862274428885
+    },
+    "Q04_4_nuclear_rf_pi2": {
+      "status": "PASS",
+      "f_rf_hz": 509679.8442015648,
+      "omega_rabi_hz": 20000.0,
+      "t_gate_s": 1.25e-05,
+      "fidelity": 0.999683617412522,
+      "leakage": 1.854724469541047e-05,
+      "note": "Virtual-Z frame corrections on the 13C qubit are free (software frame updates)."
+    },
+    "Q04_5_n14_initialization": {
+      "status": "FAIL",
+      "final_p_mI0": 0.9285512808189221,
+      "by_cycle": [
+        0.3333333333333333,
+        0.8971887780999204,
+        0.9266041660918882,
+        0.9284508190688546,
+        0.9285483776104502,
+        0.9285512808189221
+      ],
+      "cnot_fidelity_with_this_init_estimate": 0.9543780686480812,
+      "post_hoc_design_sync_k1": {
+        "label": "POST_HOC_DESIGN (chosen after the preregistered design failed; not a gate result)",
+        "omega_mw_hz": 1232671.593491133,
+        "final_p_mI0": 0.9538207937979843,
+        "by_cycle": [
+          0.3333333333333333,
+          0.9717960321515244,
+          0.953915211951326,
+          0.9538212679337638,
+          0.9538207961886779,
+          0.9538207937979843
+        ],
+        "cnot_fidelity_estimate": 0.9693146102510647
+      },
+      "diagnosis": "Off-resonant excitation of the mI=0 line by the selective MW pulse, followed by the RF pi, pumps population out of mI=0."
+    }
+  },
+  "labels": "SYNTHETIC model-register simulations; no experimental fidelity claim.",
+  "limitations": [
+    "Quasi-static noise only; no T1, no MW heating, no pulse distortion/bandwidth model.",
+    "14N initialization simulated with 13C traced out and an idealized reset channel.",
+    "Hold-out set differs in sampling (Monte Carlo) but uses the same noise model family as training."
+  ],
+  "runtime_s": 694.7660609000013
+}

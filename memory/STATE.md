@@ -1,6 +1,18 @@
 # Shared research state
 - Hypothesis (refined post-G05C): Can real crystal geometry, defect arrangement, and isotopic configuration be engineered to produce a local quantum spectral environment $J(\omega)$ that improves electron–nuclear-spin coherence and sensing performance beyond matched-parameter conventional designs?
-- Current milestone (branch `genlc-next-quantum-materials-information`, off `main` `1195cae`, local commits only): **T-AUDIT05, T-G08D, T-G06DR2/T-G06H, T-G06FR2, T-G05DR5, T-Q01–Q03, T-G10A** — spec and results in `research/experiments/AUDIT05_TO_G10A.md`. Previous package (G06DR–G09A) is merged in `main`.
+- Current milestone (branch `genlc-predictive-physics-quantum-processor`, from `genlc-next-quantum-materials-information` `1ca9609`, local commits only): **T-AUDIT06 → T-DOC05** — spec and results in `research/experiments/AUDIT06_TO_DOC05.md`; theory ch. 18; notebook 30.
+- Key results, AUDIT06–DOC05 package (SYNTHETIC unless noted):
+  - **T-AUDIT06** PASS_WITH_CORRECTIONS, P0 gate PASS: PyCCE `timespace` = total time, A in kHz (exact ESEEM 1.8e-15); G06H E-mode per-atom derivatives basis-dependent (fixed by G06HR); g07c.py phonon key fixed forward; q04.py report key fixed forward (values unchanged).
+  - **T-G08E** (frozen prereg, n=300): H2E 1.1%/R=15 Å **1.143 [1.123,1.164]** SUPERIORITY_SUPPORTED (primary PASS); H1E 1.056, H3E 1.030 equivalent within 10% (secondary FAIL). First run interrupted by memory guard, resumed from checkpoints.
+  - **T-G06HR** 4/4 PASS: partner 0.016 MHz/(Å√amu); 45→60 Ry dA/dQ within 0.052; E linearity 0.13%.
+  - **T-G06FR3**: B1 CONSISTENT_MARGINAL (4.3rd pct, CI [3.2,5.7]%); B2 needs ~0.1 ppm P1; P1 at bound does not close the gap (FAIL).
+  - **T-G06I**: first-order Raman T1 under-predicts by 5.3e9 (INCONSISTENT, model gap); telegraph flip sin²θ/2 MC PASS.
+  - **T-Q04**: su(4) controllable; GRAPE 0.99899 < 0.999 (FAIL, beats CORPSE 0.99804); 14N init 0.929 < 0.95 (FAIL).
+  - **T-Q05 GENLC-QPU** (`genlc.qpu`): QuTiP 1.2e-9; target gates 0.995–0.9999; spectator crosstalk 0.138 (FAIL); GPU 1.4× → CPU retained.
+  - **T-Q06**: geometry search 1.044× < 1.10 (FAIL); hold-out nn and memory PASS.
+  - **T-G05DR6**: two-step M/N_ph + mixed PASS, 2-D budget 0.0033 at [5,4]; historical [4,4] gate UNRESOLVED; [5,6] 9178 s > 7200 s budget (disclosed). ENG04_3 PARTIAL for that reason.
+  - **T-G09B**: 8 evidence-linked proposals; only the 1.1% depleted core is READY_FOR_EXPERIMENT_DESIGN. **T-ENG04**: import-closure DVC deps, fingerprinted checkpoints, dvc.lock written by `dvc repro -s`.
+- Previous milestone: **T-AUDIT05 → T-G10A** on `genlc-next-quantum-materials-information` (kept intact).
 - Key results, AUDIT05–G10A package (all SYNTHETIC unless noted):
   - **T-AUDIT05** (`reports/audit05_corrections.json`): 12 corrections. C12: historical PyCCE runs (G06F, G06FR, G08C) applied B 54.74° off the NV axis → all new CCE work uses NV frame (`frame_version nv_frame_v2`). C1 G07C Γ-phonon key bug (1291.46 cm⁻¹, −3.08% PASS). C2 14N ref −2.33 MHz unsourced → consistency-only (−8.29% vs CAL-14N-HF −2.513). C3/C4 G08C under-powered → superseded by G08D. C10 freeze manifests mix CRLF/LF hashes; content verified; YAML pinned eol=crlf. C11 g06dr stage stored unscaled GIPAW values → `gipaw_normalization`. C8 14N dipolar anisotropy unresolved.
   - **T-G08D** (`reports/g08d_exact_count_geometry.json`): exact-count paired, 100+100 pairs, B ∥ NV. Preregistered grid confirms H1–H3, but ESEEM-revival re-estimation (post-hoc, 2×60 fresh pairs) keeps only H2 (1.1% ¹³C, R=15 Å): 1.11 [1.07,1.17] / 1.17 [1.12,1.23]. Needs fresh preregistered revival-sampled confirmation.

@@ -20,6 +20,7 @@ Welcome to the documentation for **GENLC (Geometric Electron–Nucleus–Lattice
 | [09](theory/09_spectral_density_and_decoherence.md) | Spectral Density & Decoherence | $J(\omega)$, LDOS, participation ratios, quadrature bias, joint $(M, N_{\text{ph}})$, mixed-state concurrence convexity | `src/genlc/g05dr2.py`, `src/genlc/matrix_free_solver.py` |
 | [10](theory/10_experimental_validation.md) | Experimental Validation | Anti-circularity taxonomy, SHA-256 frozen splits, scale-aware float64 tolerances, live CrossRef audit | `src/genlc/g07a.py`, `scripts/audit_references_crossref.py` |
 | [17](theory/17_quantum_register_gates_storage.md) | Register, Gates, Storage & Bath Comparisons | NV-frame CCE, exact-count paired design, exact $T_1$/$T_2$ composition, dressed manifolds, synchronized CNOT, reset channel, diamond vs 4H-SiC | `src/genlc/quantum_register.py`, `src/genlc/quantum_gates.py`, `src/genlc/quantum_storage.py`, `src/genlc/g08d.py`, `src/genlc/g10a.py` |
+| [18](theory/18_predictive_physics_and_qpu.md) | Predictive Physics & GENLC-QPU | PyCCE echo convention, C3v partner prediction, frozen revival confirmation, physical-noise coherence, spin-phonon T1 and telegraph flips, 2-D basis budget, Lie controllability, GRAPE, DD register gates, geometry search, evidence-linked proposals | `src/genlc/audit06.py`, `src/genlc/g06hr.py`, `src/genlc/g08e.py`, `src/genlc/g06fr3.py`, `src/genlc/g06i.py`, `src/genlc/g05dr6.py`, `src/genlc/q04.py`, `src/genlc/qpu.py`, `src/genlc/q06.py`, `src/genlc/g09b.py` |
 
 ## Platform Guides
 

@@ -51,6 +51,18 @@ NEXT_STAGES: dict[str, tuple[str, str, str, str]] = {
     "q02": ("quantum_gates", "run_q02_suite", "artifacts/q02/q02_results.json", "reports/q02_gates_fidelity.json"),
     "q03": ("quantum_storage", "run_q03_suite", "artifacts/q03/q03_results.json", "reports/q03_geometry_storage.json"),
     "g10a": ("g10a", "run_g10a_suite", "artifacts/g10a/g10a_results.json", "reports/g10a_diamond_vs_sic.json"),
+    # AUDIT06 -> DOC05 package (branch genlc-predictive-physics-quantum-processor)
+    "audit06": ("audit06", "run_audit06", "artifacts/audit06/audit06_results.json", "reports/audit06_corrections.json"),
+    "g06hr": ("g06hr", "run_g06hr", "artifacts/g06hr/g06hr_results.json", "reports/g06hr_tensor_derivatives.json"),
+    "g08e": ("g08e", "run_g08e_suite", "artifacts/g08e/g08e_results.json", "reports/g08e_revival_geometry_confirmation.json"),
+    "g06i": ("g06i", "run_g06i_suite", "artifacts/g06i/g06i_results.json", "reports/g06i_spin_phonon_relaxation.json"),
+    "g06fr3": ("g06fr3", "run_g06fr3_suite", "artifacts/g06fr3/g06fr3_results.json", "reports/g06fr3_physical_noise_coherence.json"),
+    "g05dr6": ("g05dr6", "run_g05dr6_suite", "artifacts/g05dr6/g05dr6_results.json", "reports/g05dr6_2d_refinement.json"),
+    "q04": ("q04", "run_q04_suite", "artifacts/q04/q04_results.json", "reports/q04_universal_gates.json"),
+    "q05": ("qpu", "run_q05_suite", "artifacts/q05/q05_results.json", "reports/q05_qpu_register.json"),
+    "q06": ("q06", "run_q06_suite", "artifacts/q06/q06_results.json", "reports/q06_geometry_optimization.json"),
+    "g09b": ("g09b", "run_g09b_suite", "artifacts/g09b/g09b_results.json", "reports/g09b_engineering_proposals.json"),
+    "eng04": ("eng04", "run_eng04_suite", "artifacts/eng04/eng04_results.json", "reports/eng04_engineering.json"),
 }
 
 def write(path, data):

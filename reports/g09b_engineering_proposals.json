@@ -1,0 +1,250 @@
+{
+  "milestone": "G09B",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T13:20:10.245621+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "readiness_rule": "(fixed before reading the AUDIT06..Q06 results; applied mechanically):\n  READY_FOR_EXPERIMENT_DESIGN  all \"support\" gates PASS/SUPPORTED/CONSISTENT* and no \"blocking\" gate FAIL;\n  NEEDS_MODEL_WORK             any support gate FAIL/INCONSISTENT/UNRESOLVED/PARTIAL/RESOURCE_LIMITED;\n  NOT_SUPPORTED                the gate that would justify the proposal reports NOT_SUPPORTED/EQUIVALENT.",
+  "proposals": [
+    {
+      "id": "P1_depleted_core_natural_abundance",
+      "title": "13C-depleted core (R = 15 A) around NVs in 1.1% 13C diamond",
+      "mechanism": "Removing the strongest-coupled 13C spins from the inner shell lengthens the revival-sampled Hahn-echo T2 of the central NV at fixed total 13C count.",
+      "prediction": "T2 ratio (depleted core / uniform) from G08E H2E, paired exact-count CCE-2.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "Measured revival-sampled T2 ratio (engineered vs uniform growth, same 13C fraction and P1 < 1e13 cm^-3) with CI95 entirely below 1.10.",
+      "not_claimed": "No fabrication route is validated; no claim that such a sample exists or that it beats existing sensors.",
+      "support": [
+        {
+          "report": "reports/g08e_revival_geometry_confirmation.json",
+          "gate": "G08E_3_primary_H2E",
+          "observed_status": "PASS"
+        },
+        {
+          "report": "reports/g08e_revival_geometry_confirmation.json",
+          "gate": "G08E_5_cce_robustness",
+          "observed_status": "PASS"
+        }
+      ],
+      "blocking": [],
+      "readiness": "READY_FOR_EXPERIMENT_DESIGN"
+    },
+    {
+      "id": "P2_no_depletion_at_0p3pct",
+      "title": "Do not invest in core depletion for 0.3% 13C material",
+      "mechanism": "At 0.3% the inner-shell contribution is small: G08E H3E is equivalent within 10%.",
+      "prediction": "T2 ratio within +/-10% of 1 (TOST).",
+      "evidence_class": "SYNTHETIC",
+      "negative": true,
+      "falsification": "Measured ratio CI95 excluding [0.9, 1.1].",
+      "not_claimed": "Negative engineering result; no device claim.",
+      "support": [
+        {
+          "report": "reports/g08e_revival_geometry_confirmation.json",
+          "gate": "G08E_4_secondary_confirmatory/H3E",
+          "observed_status": "EQUIVALENT_WITHIN_10PCT"
+        }
+      ],
+      "blocking": [],
+      "readiness": "NOT_SUPPORTED_AS_INTERVENTION"
+    },
+    {
+      "id": "P3_P1_characterisation_before_T2_engineering",
+      "title": "Measure P1 concentration before attributing natural-abundance T2 to the 13C bath",
+      "mechanism": "G06FR3 reproduces the 1.1% benchmark only with ~0.1 ppm P1; with <= 0.01 ppm it is inconsistent.",
+      "prediction": "Natural-abundance T2 consistent with the model only if [P1] is near 0.1 ppm.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "Sample with independently measured [P1] <= 0.01 ppm and T2 inside the model PI90.",
+      "not_claimed": "The P1 scaling is a literature-derived MODEL_ASSUMPTION, not a fit to new data.",
+      "support": [
+        {
+          "report": "reports/g06fr3_physical_noise_coherence.json",
+          "gate": "G06FR3_3_B2_natural_abundance_prediction",
+          "observed_status": "CONDITIONAL_0ppm:INCONSISTENT_0.01ppm:INCONSISTENT_0.1ppm:CONSISTENT"
+        }
+      ],
+      "blocking": [
+        {
+          "report": "reports/g06fr3_physical_noise_coherence.json",
+          "gate": "G06FR3_4_physical_noise_closes_B1_gap",
+          "observed_status": "FAIL"
+        }
+      ],
+      "readiness": "NEEDS_MODEL_WORK"
+    },
+    {
+      "id": "P4_robust_electron_pulses",
+      "title": "Use optimised (GRAPE-type) electron pi/2 pulses under 2% amplitude error",
+      "mechanism": "Piecewise-constant optimal control beats BB1/CORPSE/square on a disjoint hold-out ensemble.",
+      "prediction": "Hold-out mean fidelity ordering GRAPE > CORPSE > BB1 > square.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "Randomised-benchmarking fidelity of the GRAPE pulse not above CORPSE at matched amplitude error.",
+      "not_claimed": "Preregistered 0.999 target was missed (Q04_2 FAIL); no hardware fidelity claim.",
+      "support": [
+        {
+          "report": "reports/q04_universal_gates.json",
+          "gate": "Q04_3_train_vs_holdout",
+          "observed_status": "PASS"
+        },
+        {
+          "report": "reports/q04_universal_gates.json",
+          "gate": "Q04_1_controllability_su4",
+          "observed_status": "PASS"
+        }
+      ],
+      "blocking": [
+        {
+          "report": "reports/q04_universal_gates.json",
+          "gate": "Q04_2_robust_electron_pi2_holdout",
+          "observed_status": "FAIL"
+        }
+      ],
+      "readiness": "NEEDS_MODEL_WORK"
+    },
+    {
+      "id": "P5_14N_initialisation_redesign",
+      "title": "Re-preregister 14N initialisation with synchronised SWAP timing",
+      "mechanism": "Preregistered 5-cycle SWAP reached P(mI=0) = 0.929 < 0.95; a post-hoc sync design reached 0.954 (not confirmatory).",
+      "prediction": "Requires a new preregistered run.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "New preregistered sync design below 0.95 on an independent seed.",
+      "not_claimed": "The 0.954 post-hoc value is not evidence.",
+      "support": [
+        {
+          "report": "reports/q04_universal_gates.json",
+          "gate": "Q04_5_n14_initialization",
+          "observed_status": "FAIL"
+        }
+      ],
+      "blocking": [],
+      "readiness": "NEEDS_MODEL_WORK"
+    },
+    {
+      "id": "P6_spectator_aware_register_gates",
+      "title": "Spectator-aware DD gate design for multi-13C registers",
+      "mechanism": "Target e-n gate fidelities are high but spectator entangling error reaches 0.138 (Q05_3b FAIL); geometry search alone (Q06) did not reach the preregistered gain.",
+      "prediction": "Spectator error must enter the DD (tau, N) objective.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "Spectator-aware design still exceeding 0.01 spectator error on hold-out registers.",
+      "not_claimed": "Model register only; no device-superiority claim.",
+      "support": [
+        {
+          "report": "reports/q05_qpu_register.json",
+          "gate": "Q05_3_dd_gate_addressability",
+          "observed_status": "PASS"
+        },
+        {
+          "report": "reports/q05_qpu_register.json",
+          "gate": "Q05_1_qutip_crosscheck",
+          "observed_status": "PASS"
+        }
+      ],
+      "blocking": [
+        {
+          "report": "reports/q05_qpu_register.json",
+          "gate": "Q05_3b_spectator_crosstalk",
+          "observed_status": "FAIL"
+        },
+        {
+          "report": "reports/q06_geometry_optimization.json",
+          "gate": "Q06_1_optimized_vs_holdout_baseline",
+          "observed_status": "FAIL"
+        }
+      ],
+      "readiness": "NEEDS_MODEL_WORK"
+    },
+    {
+      "id": "P7_phonon_T1_model_gap",
+      "title": "Do not use the first-order Raman vertex for T1 engineering",
+      "mechanism": "Van Vleck first-order Raman with the DFT E-mode coupling under-predicts the 300 K T1 rate by ~5e9.",
+      "prediction": "A quadratic/second-order or Orbach-type mechanism must dominate.",
+      "evidence_class": "THEORETICAL",
+      "falsification": "N/A (model-gap statement); superseded once a second-order model reproduces T1 within a factor 3.",
+      "not_claimed": "No lattice-engineering prescription for T1 is made.",
+      "support": [
+        {
+          "report": "reports/g06i_spin_phonon_relaxation.json",
+          "gate": "G06I_2_first_order_raman_T1_300K",
+          "observed_status": "INCONSISTENT"
+        }
+      ],
+      "blocking": [],
+      "readiness": "MODEL_GAP_DOCUMENTED"
+    },
+    {
+      "id": "P8_binary_crystal_hosts",
+      "title": "Binary-crystal (SiC-like) hosts at matched nuclear density",
+      "mechanism": "G10A H1 supported at matched density, but the held-out SiC benchmark was inconsistent.",
+      "prediction": "Matched-density nuclear-bath T2 advantage only.",
+      "evidence_class": "SYNTHETIC",
+      "falsification": "Matched-density SiC divacancy T2 not above diamond NV.",
+      "not_claimed": "No material-superiority claim (G10A_5 OPEN).",
+      "support": [
+        {
+          "report": "reports/g10a_diamond_vs_sic.json",
+          "gate": "G10A_2_H1_binary_crystal_at_matched_density",
+          "observed_status": "SUPPORTED"
+        },
+        {
+          "report": "reports/g10a_diamond_vs_sic.json",
+          "gate": "G10A_3_H2_heldout_sic_benchmark",
+          "observed_status": "INCONSISTENT"
+        }
+      ],
+      "blocking": [],
+      "readiness": "NEEDS_MODEL_WORK"
+    }
+  ],
+  "readiness_counts": {
+    "READY_FOR_EXPERIMENT_DESIGN": 1,
+    "NOT_SUPPORTED_AS_INTERVENTION": 1,
+    "NEEDS_MODEL_WORK": 5,
+    "MODEL_GAP_DOCUMENTED": 1
+  },
+  "scientific_gates": {
+    "G09B_1_traceability": {
+      "status": "PASS",
+      "untraceable": [],
+      "n_proposals": 8
+    },
+    "G09B_2_no_gtensor_prediction": {
+      "status": "PASS",
+      "hits": []
+    },
+    "G09B_3_no_unsupported_claims": {
+      "status": "PASS",
+      "hits": []
+    },
+    "G09B_4_falsifiable": {
+      "status": "PASS",
+      "missing": []
+    }
+  },
+  "labels": {
+    "evidence": "SYNTHETIC/THEORETICAL model results; benchmarks are EXPERIMENTAL_REFERENCE literature values"
+  },
+  "limitations": [
+    "Proposals inherit every limitation of the cited reports.",
+    "Readiness is a documentation label, not a probability of experimental success."
+  ],
+  "runtime_s": 1.049351453781128
+}

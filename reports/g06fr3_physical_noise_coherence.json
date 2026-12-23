@@ -1,0 +1,344 @@
+{
+  "milestone": "G06FR3",
+  "profile": "standard",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-21T12:44:53.008674+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "3ba7d95a461a90baf3e861035c47f4746c596eb8",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "registered": "2026-12-21 (after AUDIT06; before any G06FR3 realization)",
+    "B_gauss": 300.0,
+    "frame_version": "nv_frame_v2",
+    "cce_order": 2,
+    "benchmarks": {
+      "B1": {
+        "record": "VAL-COHERENCE-T2-ISO-REF",
+        "c13": 0.003,
+        "t2_ms": 1.8,
+        "sigma_ms": 0.1,
+        "p1_ppm_upper": 5.681818181818182e-05,
+        "bath": {
+          "r_bath_a": 48.0,
+          "r_dipole_a": 8.0,
+          "t_max_ms": 10.0
+        },
+        "n": 1000
+      },
+      "B2": {
+        "record": "VAL-G07B-NV-T2-NATURAL-1P1PCT",
+        "c13": 0.011,
+        "t2_ms": 0.35,
+        "sigma_ms": 0.15,
+        "p1_ppm_upper": null,
+        "bath": {
+          "r_bath_a": 35.0,
+          "r_dipole_a": 6.0,
+          "t_max_ms": 3.0
+        },
+        "n": 300
+      }
+    },
+    "p1_scaling_us_ppm": [
+      160.0,
+      30.0
+    ],
+    "b2_p1_scenarios_ppm": [
+      0.0,
+      0.01,
+      0.1
+    ],
+    "t1_ms": 5.27,
+    "seed_base": 21000000,
+    "sensitivity": {
+      "n": 40,
+      "tilt_deg": [
+        2.0,
+        5.0
+      ],
+      "B_gauss": [
+        100.0,
+        1000.0
+      ]
+    },
+    "n_times": 41,
+    "smoke_n": 6,
+    "max_runtime_s": 5400,
+    "min_free_mb": 1500
+  },
+  "checkpoint": {
+    "path": "artifacts/g06fr3/g06fr3_standard.jsonl",
+    "fingerprint_sha256": "862b75e7bc9467e3706ee67d5332b3b113dd726f67312da078beb00a6ee0bb11",
+    "n_valid": 1460,
+    "n_stale_ignored": 0
+  },
+  "benchmarks": {
+    "B1": {
+      "record": "VAL-COHERENCE-T2-ISO-REF",
+      "bath_only": {
+        "p1_ppm": 0.0,
+        "t2_p1_ms": null,
+        "n": 1000,
+        "bath_only_geomean_ms": 3.3595694101941023,
+        "combined_median_ms": 3.4342129467283224,
+        "pi90_ms": [
+          2.055176118685534,
+          5.050956584769876
+        ]
+      },
+      "bath_plus_T1": {
+        "p1_ppm": 0.0,
+        "t2_p1_ms": null,
+        "n": 1000,
+        "bath_only_geomean_ms": 3.3595694101941023,
+        "combined_median_ms": 2.8554954570830313,
+        "pi90_ms": [
+          1.8479096093869172,
+          4.011140852987159
+        ]
+      },
+      "bath_plus_T1_plus_P1_at_bound": {
+        "p1_ppm": 5.681818181818182e-05,
+        "t2_p1_ms": 2816.0,
+        "n": 1000,
+        "bath_only_geomean_ms": 3.3595694101941023,
+        "combined_median_ms": 2.8537304972693462,
+        "pi90_ms": [
+          1.847167584676287,
+          4.007651630502939
+        ]
+      },
+      "verdict": {
+        "status": "CONSISTENT",
+        "pi90_ms": [
+          1.847167584676287,
+          4.007651630502939
+        ],
+        "measurement_ms": [
+          1.7,
+          1.9000000000000001
+        ],
+        "measurement_percentile": 4.3,
+        "median_rel_gap_pct": 58.540583181630346
+      },
+      "percentile_ci95_pct": [
+        3.2117198183855917,
+        5.742926513203179
+      ],
+      "p1_effect_at_bound_pct": -0.0618092320653884
+    },
+    "B2": {
+      "record": "VAL-G07B-NV-T2-NATURAL-1P1PCT",
+      "label": "CONDITIONAL (sample [P1] not documented)",
+      "scenarios": {
+        "0ppm": {
+          "prediction": {
+            "p1_ppm": 0.0,
+            "t2_p1_ms": null,
+            "n": 300,
+            "bath_only_geomean_ms": 0.8904447672636088,
+            "combined_median_ms": 0.8766347173544108,
+            "pi90_ms": [
+              0.6078938903828789,
+              1.1512878054688152
+            ]
+          },
+          "verdict": {
+            "status": "INCONSISTENT",
+            "pi90_ms": [
+              0.6078938903828789,
+              1.1512878054688152
+            ],
+            "measurement_ms": [
+              0.19999999999999998,
+              0.5
+            ],
+            "measurement_percentile": 0.6666666666666667,
+            "median_rel_gap_pct": 150.46706210126024
+          }
+        },
+        "0.01ppm": {
+          "prediction": {
+            "p1_ppm": 0.01,
+            "t2_p1_ms": 16.0,
+            "n": 300,
+            "bath_only_geomean_ms": 0.8904447672636088,
+            "combined_median_ms": 0.8530347142923065,
+            "pi90_ms": [
+              0.5922175228379526,
+              1.1189719966924114
+            ]
+          },
+          "verdict": {
+            "status": "INCONSISTENT",
+            "pi90_ms": [
+              0.5922175228379526,
+              1.1189719966924114
+            ],
+            "measurement_ms": [
+              0.19999999999999998,
+              0.5
+            ],
+            "measurement_percentile": 0.6666666666666667,
+            "median_rel_gap_pct": 143.72420408351616
+          }
+        },
+        "0.1ppm": {
+          "prediction": {
+            "p1_ppm": 0.1,
+            "t2_p1_ms": 1.6,
+            "n": 300,
+            "bath_only_geomean_ms": 0.8904447672636088,
+            "combined_median_ms": 0.6826806961908487,
+            "pi90_ms": [
+              0.47112070222179825,
+              0.8415166967191379
+            ]
+          },
+          "verdict": {
+            "status": "CONSISTENT",
+            "pi90_ms": [
+              0.47112070222179825,
+              0.8415166967191379
+            ],
+            "measurement_ms": [
+              0.19999999999999998,
+              0.5
+            ],
+            "measurement_percentile": 1.3333333333333335,
+            "median_rel_gap_pct": 95.05162748309964
+          }
+        }
+      }
+    }
+  },
+  "exploratory_sensitivity": {
+    "tilt_2deg": {
+      "p1_ppm": 0.0,
+      "t2_p1_ms": null,
+      "n": 40,
+      "bath_only_geomean_ms": 3.2324167060134035,
+      "combined_median_ms": 2.7783455790186835,
+      "pi90_ms": [
+        1.6131583955138902,
+        3.9429832211863047
+      ]
+    },
+    "tilt_5deg": {
+      "p1_ppm": 0.0,
+      "t2_p1_ms": null,
+      "n": 40,
+      "bath_only_geomean_ms": 3.2511745715189746,
+      "combined_median_ms": 2.7795991357191205,
+      "pi90_ms": [
+        1.6192833420583068,
+        3.8404211556963803
+      ]
+    },
+    "B_100G": {
+      "p1_ppm": 0.0,
+      "t2_p1_ms": null,
+      "n": 40,
+      "bath_only_geomean_ms": 3.222605477336436,
+      "combined_median_ms": 2.786166599676,
+      "pi90_ms": [
+        1.608488344107941,
+        3.968577356404723
+      ]
+    },
+    "B_1000G": {
+      "p1_ppm": 0.0,
+      "t2_p1_ms": null,
+      "n": 40,
+      "bath_only_geomean_ms": 3.3214042723145525,
+      "combined_median_ms": 2.8020523305096408,
+      "pi90_ms": [
+        1.7668420746429545,
+        3.9673947629807547
+      ]
+    },
+    "reference_same_seeds": {
+      "p1_ppm": 0.0,
+      "t2_p1_ms": null,
+      "n": 40,
+      "bath_only_geomean_ms": 3.251285401101776,
+      "combined_median_ms": 2.791818127108859,
+      "pi90_ms": [
+        1.6538440322329873,
+        3.9885688872689977
+      ]
+    }
+  },
+  "scientific_gates": {
+    "G06FR3_1_resources": {
+      "status": "PASS",
+      "limits": [],
+      "elapsed_s": 1.0367627143859863,
+      "peak_rss_mb": 293.66796875,
+      "min_free_mb_guard": 1500.0,
+      "deadline_s": 5400.0
+    },
+    "G06FR3_2_B1_isotopically_pure_prediction": {
+      "status": "CONSISTENT_MARGINAL",
+      "pi90_ms": [
+        1.847167584676287,
+        4.007651630502939
+      ],
+      "measurement_ms": [
+        1.7,
+        1.9000000000000001
+      ],
+      "measurement_percentile": 4.3,
+      "median_rel_gap_pct": 58.540583181630346,
+      "percentile_ci95_pct": [
+        3.2117198183855917,
+        5.742926513203179
+      ],
+      "note": "Marginal: the binomial CI95 of the benchmark percentile contains the 5% decision boundary."
+    },
+    "G06FR3_3_B2_natural_abundance_prediction": {
+      "status": "CONDITIONAL_0ppm:INCONSISTENT_0.01ppm:INCONSISTENT_0.1ppm:CONSISTENT"
+    },
+    "G06FR3_4_physical_noise_closes_B1_gap": {
+      "status": "FAIL",
+      "verdict_bath_plus_T1_only": "CONSISTENT",
+      "verdict_with_P1_at_bound": "CONSISTENT",
+      "p1_effect_at_documented_bound_pct": -0.0618092320653884,
+      "median_gap_pct": 58.540583181630346,
+      "note": "P1 at the documented bound shifts the prediction by < 0.1%; the B1 verdict is set by the 13C bath tail, not by the added noise channels."
+    }
+  },
+  "fitted_to_benchmarks": false,
+  "labels": {
+    "bath": "SYNTHETIC (PyCCE)",
+    "P1 scaling": "EXTERNAL measurement used as model input",
+    "T1": "CALIBRATION-derived",
+    "benchmarks": "EXTERNAL held-out measurements"
+  },
+  "limitations": [
+    "P1 treated by an empirical exponential channel, not an explicit electron-spin CCE bath.",
+    "Experimental field magnitude/orientation are not taken from the papers; sensitivity is exploratory only.",
+    "Surface noise irrelevant for bulk NVs and not modelled; strain/electric noise not modelled."
+  ],
+  "execution_metrics": {
+    "total_runtime_s": 4.291844599996693
+  }
+}

@@ -50,7 +50,21 @@
 | T-Q02 | CNOT, Bell state, fidelity | Synchronized π pulse: `F = 0.9966` noise-free, `0.9959` natural ¹³C (`T2* = 2.14 µs`, NV frame), Bell `C = 0.9968`; ¹⁴N must be polarized (`F_unpol = 0.60`) |
 | T-Q03 | Geometry-aware storage | Exact reset channel (MC-validated); H1 (>10× site effect in every A⊥ bin) **NOT_SUPPORTED**; depletion trade-off reported |
 | T-G10A | Diamond vs 4H-SiC (initiation) | 40 seeds/arm, `0.1 T`: SiC/density-matched diamond `1.62×` (p `0.003`); natural abundance `1.15×` (p `0.37`); held-out Seo 2016 `1.3 ms` vs `0.91 ms` → **INCONSISTENT** |
+| T-AUDIT06 | P0 implementation audit | PASS_WITH_CORRECTIONS; PyCCE convention exact (1.8e-15); E-mode basis, G07C and Q04 keys fixed forward; P0 gate PASS |
+| T-G08E | Frozen revival-sampled confirmation | n=300 exact-count pairs: H2E 1.1%/15 Å **1.143×** SUPPORTED; H1E/H3E equivalent (secondary FAIL) |
+| T-G06HR | E-mode partner, cutoff, linearity | 4/4 PASS: partner 0.016 MHz/(Å√amu); 45→60 Ry within 0.05; linearity 0.13% |
+| T-G06I | Spin–phonon T1 and nuclear relaxation | First-order Raman T1 ×5.3e9 too long (INCONSISTENT, model gap); telegraph flips PASS |
+| T-G06FR3 | Physical-noise coherence | B1 CONSISTENT_MARGINAL; B2 needs ~0.1 ppm P1; P1 does not close the gap (FAIL) |
+| T-G05DR6 | 2-D basis refinement | Two-step M/N_ph + mixed PASS, budget 0.0033 at [5,4]; historical [4,4] gate UNRESOLVED; [5,6] ran 9178 s > 7200 s (disclosed) |
+| T-Q04 | Universal control | su(4) PASS; GRAPE 0.99899 < 0.999 FAIL; 14N init 0.929 FAIL |
+| T-Q05 | GENLC-QPU register | QuTiP 1.2e-9; spectator crosstalk 0.138 FAIL; CPU retained (GPU 1.4×) |
+| T-Q06 | Register geometry optimization | 1.044× < 1.10 FAIL; hold-out and memory PASS |
+| T-G09B | Evidence-linked proposals | 8 proposals, 1 READY_FOR_EXPERIMENT_DESIGN; 4/4 gates PASS |
+| T-ENG04 | DVC closure, checkpoints, guards | Import-closure deps; fingerprinted checkpoints; locks from `dvc repro -s` |
+| T-DOC05 | Documentation | Theory ch. 18, Mermaid, 4 SVG plots, notebook 30, memory |
 
 G01–G05, G05B–G05D-R4, G06A–G06G, G07A–G07C, G08A–G08C, G09A, and T-GN01 are executed and documented on branch `g06dr-g06g-material-validation` (branched from `main` `079dac6`). No experiment assumes nuclear energy generation or claims unverified geometry/material superiority.
 
 AUDIT05–G10A (branch `genlc-next-quantum-materials-information`, from `main` `1195cae`): see [AUDIT05_TO_G10A.md](experiments/AUDIT05_TO_G10A.md). G08C and the historical PyCCE runs G06F/G06FR are flagged by AUDIT05 C3–C5 and C12.
+
+AUDIT06–DOC05 (branch `genlc-predictive-physics-quantum-processor`, from `1ca9609`): see [AUDIT06_TO_DOC05.md](experiments/AUDIT06_TO_DOC05.md).

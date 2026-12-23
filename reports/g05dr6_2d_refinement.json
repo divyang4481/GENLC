@@ -1,0 +1,467 @@
+{
+  "milestone": "G05DR6",
+  "profile": "standard",
+  "status": "EXECUTED_SEE_GATES",
+  "provenance": {
+    "timestamp_utc": "2026-12-23T02:57:37.437524+00:00",
+    "python_version": "3.11.14",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cpu_count": 16,
+    "git": {
+      "commit": "20c3b059b56b11656660e6f74ac9b1e8e39d7fe7",
+      "branch": "genlc-predictive-physics-quantum-processor",
+      "dirty": true
+    },
+    "dependencies": {
+      "numpy": "2.3.5",
+      "scipy": "1.17.1",
+      "qutip": "5.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.8",
+      "pandas": "2.3.3",
+      "psutil": "7.2.2",
+      "dvc": "3.67.1"
+    }
+  },
+  "preregistration": {
+    "tol": 0.01,
+    "points_standard": [
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        5
+      ]
+    ],
+    "points_smoke": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "n_substeps": 10,
+    "t_max": 30.0,
+    "n_times": 61,
+    "max_point_s": 7200.0,
+    "mem_fraction": 0.4
+  },
+  "physical_settings": {
+    "omega_e": 1.15,
+    "omega_n": 1.0,
+    "g_en": 0.25,
+    "kappa_ref": 0.35,
+    "target_omega_p": 1.1,
+    "g_e": 0.4,
+    "g_n": 0.12,
+    "gamma_ph": 0.05,
+    "gamma_phi": 0.02
+  },
+  "cache_dir": "artifacts/g05dr6/cache",
+  "seeded_from_g05dr5": [],
+  "points": {
+    "4,4": {
+      "n_modes": 4,
+      "n_ph_max": 4,
+      "dim_phonon": 70,
+      "dim_hilbert": 280,
+      "dim_liouville": 78400,
+      "est_dense_liouvillian_mb": 93789.0625,
+      "est_matrix_free_mb": 7.177734375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 4,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "4f78af174f72a5cf08c3cdcd80fcc48f7baaac00a2f2ba4776bfe267edcb011d",
+      "est_working_set_mb": 14.35546875,
+      "available_mb_at_start": 5519.828125,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2924765318999006,
+      "bell_c_trapz_mean": 0.06519270103871128,
+      "max_trace_error": 9.992007221626409e-16,
+      "projected_s": 74.31528000743128,
+      "runtime_s": 74.64916329999687,
+      "rss_after_mb": 229.97265625
+    },
+    "5,4": {
+      "n_modes": 5,
+      "n_ph_max": 4,
+      "dim_phonon": 126,
+      "dim_hilbert": 504,
+      "dim_liouville": 254016,
+      "est_dense_liouvillian_mb": 984560.0625,
+      "est_matrix_free_mb": 23.255859375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 5,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "67f29c3025958d0f0b3bb8cee13b86381518cac42b5d59f62e6bcea46f2f19cf",
+      "est_working_set_mb": 46.51171875,
+      "available_mb_at_start": 5668.640625,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.28040870074468194,
+      "bell_c_trapz_mean": 0.06595519474656504,
+      "max_trace_error": 5.551115123125783e-16,
+      "projected_s": 219.97931999503635,
+      "runtime_s": 328.0841847999982,
+      "rss_after_mb": 225.9140625
+    },
+    "6,4": {
+      "n_modes": 6,
+      "n_ph_max": 4,
+      "dim_phonon": 210,
+      "dim_hilbert": 840,
+      "dim_liouville": 705600,
+      "est_dense_liouvillian_mb": 7596914.0625,
+      "est_matrix_free_mb": 64.599609375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 6,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "f7a07ac7ae8eff568203f03e403d362ea88f28586190d64979e4f083b2c66424",
+      "est_working_set_mb": 129.19921875,
+      "available_mb_at_start": 5115.25,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.27813194730647367,
+      "bell_c_trapz_mean": 0.06575457521181512,
+      "max_trace_error": 6.661338147750939e-16,
+      "projected_s": 1236.1967999953777,
+      "runtime_s": 897.4261662999925,
+      "rss_after_mb": 222.51953125
+    },
+    "7,4": {
+      "n_modes": 7,
+      "n_ph_max": 4,
+      "dim_phonon": 330,
+      "dim_hilbert": 1320,
+      "dim_liouville": 1742400,
+      "est_dense_liouvillian_mb": 46325039.0625,
+      "est_matrix_free_mb": 159.521484375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 7,
+        "N_ph": 4,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "0013c4e13aafccacf8316025ede3894e3c2586faaa954b80c00d1ecef088ed2a",
+      "est_working_set_mb": 319.04296875,
+      "available_mb_at_start": 2314.5625,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2781501467156432,
+      "bell_c_trapz_mean": 0.06575351332682433,
+      "max_trace_error": 9.992007221626409e-16,
+      "projected_s": 5191.738319979049,
+      "runtime_s": 4717.053837600019,
+      "rss_after_mb": 43.546875
+    },
+    "5,5": {
+      "n_modes": 5,
+      "n_ph_max": 5,
+      "dim_phonon": 252,
+      "dim_hilbert": 1008,
+      "dim_liouville": 1016064,
+      "est_dense_liouvillian_mb": 15752961.0,
+      "est_matrix_free_mb": 93.0234375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 5,
+        "N_ph": 5,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "e9ca4d713140b6102591bf46589eb8474c88a73b6110f39e445eedd9c05afef0",
+      "est_working_set_mb": 186.046875,
+      "available_mb_at_start": 5533.484375,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2799333328349372,
+      "bell_c_trapz_mean": 0.0667791798979464,
+      "max_trace_error": 6.661338147750939e-16,
+      "projected_s": 1353.5854799905792,
+      "runtime_s": 1201.3891920000024,
+      "rss_after_mb": 253.86328125
+    },
+    "5,6": {
+      "n_modes": 5,
+      "n_ph_max": 6,
+      "dim_phonon": 462,
+      "dim_hilbert": 1848,
+      "dim_liouville": 3415104,
+      "est_dense_liouvillian_mb": 177962270.0625,
+      "est_matrix_free_mb": 312.662109375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 5,
+        "N_ph": 6,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "4316bcfe0ab8480353cdb513902ecf2d26ebe459761cc492d509e475917d42d4",
+      "est_working_set_mb": 625.32421875,
+      "available_mb_at_start": 3486.8671875,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.27965948238309885,
+      "bell_c_trapz_mean": 0.06690555096172182,
+      "max_trace_error": 5.551115123125783e-16,
+      "projected_s": 4291.891439992469,
+      "runtime_s": 9178.258612400008,
+      "rss_after_mb": 41.73046875
+    },
+    "6,5": {
+      "n_modes": 6,
+      "n_ph_max": 5,
+      "dim_phonon": 462,
+      "dim_hilbert": 1848,
+      "dim_liouville": 3415104,
+      "est_dense_liouvillian_mb": 177962270.0625,
+      "est_matrix_free_mb": 312.662109375,
+      "settings": {
+        "code_version": "g05dr5-v1",
+        "M": 6,
+        "N_ph": 5,
+        "omega_e": 1.15,
+        "omega_n": 1.0,
+        "g_en": 0.25,
+        "kappa_ref": 0.35,
+        "target_omega_p": 1.1,
+        "g_e": 0.4,
+        "g_n": 0.12,
+        "gamma_ph": 0.05,
+        "gamma_phi": 0.02,
+        "n_th": 0.0,
+        "bath_model": "local_uniform",
+        "t_max": 30.0,
+        "n_times": 61,
+        "quadrature": "trapezoid",
+        "solver": "stream_rk4_sub10"
+      },
+      "fingerprint": "0716662907727735ecccf9e070657731edc25833523dc08b56c24d6dd52fe915",
+      "est_working_set_mb": 625.32421875,
+      "available_mb_at_start": 7768.32421875,
+      "status": "OK",
+      "solver": "stream_rk4_sub10",
+      "cache_hit": true,
+      "p_e_trapz_mean": 0.2778331999220891,
+      "bell_c_trapz_mean": 0.06655810812707147,
+      "max_trace_error": 1.1102230246251565e-15,
+      "projected_s": 3816.3653999799863,
+      "runtime_s": 3910.5945493000036,
+      "rss_after_mb": 43.234375
+    }
+  },
+  "error_budget": {
+    "base": [
+      5,
+      4
+    ],
+    "M_direction": {
+      "delta_1": 0.0022767534382082677,
+      "delta_2": 1.8199409169528113e-05,
+      "ratio": 0.007993579306440169,
+      "geometric_tail_bound": 1.4665068440309726e-07,
+      "status": "PASS",
+      "richardson_limit": 0.27815029336632763
+    },
+    "N_direction": {
+      "delta_1": 0.0004753679097447283,
+      "delta_2": 0.00027385045183836443,
+      "ratio": 0.5760810652646318,
+      "geometric_tail_bound": 0.00037214676460896367,
+      "status": "PASS",
+      "richardson_limit": 0.2792873356184899
+    },
+    "mixed_interaction": 0.00017662052536016049,
+    "mixed_refinement_abs": 0.0025755008225928355,
+    "total_truncation_error_bound": 0.003301035288606523,
+    "status": "PASS"
+  },
+  "scientific_gates": {
+    "G05DR6_1_M_two_step": {
+      "status": "PASS",
+      "delta_1": 0.0022767534382082677,
+      "delta_2": 1.8199409169528113e-05,
+      "ratio": 0.007993579306440169,
+      "geometric_tail_bound": 1.4665068440309726e-07,
+      "richardson_limit": 0.27815029336632763
+    },
+    "G05DR6_2_N_two_step": {
+      "status": "PASS",
+      "delta_1": 0.0004753679097447283,
+      "delta_2": 0.00027385045183836443,
+      "ratio": 0.5760810652646318,
+      "geometric_tail_bound": 0.00037214676460896367,
+      "richardson_limit": 0.2792873356184899
+    },
+    "G05DR6_3_mixed_refinement": {
+      "status": "PASS",
+      "abs_delta": 0.0025755008225928355
+    },
+    "G05DR6_4_2d_error_budget": {
+      "status": "PASS",
+      "bound": 0.003301035288606523
+    },
+    "G05DR6_0_resources": {
+      "status": "BUDGET_EXCEEDED_DISCLOSED",
+      "max_point_s": 7200.0,
+      "points_over_budget_s": {
+        "5,6": 9178.258612400008
+      },
+      "note": "The guard is a start-time projection (memory and runtime); it does not stop a running point. Over-budget points are disclosed; their values are kept because extra wall time does not change the deterministic result."
+    },
+    "G05DR6_5_historical_all_pairs_gate": {
+      "status": "UNRESOLVED",
+      "delta_44_54": 0.012067831155218645,
+      "note": "Unchanged preregistered G05DR gate; [4,4] remains under-resolved."
+    }
+  },
+  "labels": "SYNTHETIC dimensionless (hbar = 1) G04-G05 lineage model; not physical units.",
+  "limitations": [
+    "RK4 substep error checked only at [4,4] (G05DR5: 1.3e-9).",
+    "Geometric tail bound assumes monotone geometric convergence beyond the computed points."
+  ],
+  "execution_metrics": {
+    "total_runtime_s": 0.5417807000339963,
+    "rss_after_mb": 226.984375
+  }
+}
